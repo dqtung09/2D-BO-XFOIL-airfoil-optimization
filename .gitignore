@@ -1,7 +1,91 @@
+# Python bytecode and caches
 __pycache__/
-*.pyc
-.ipynb_checkpoints/
-*.pkl
-.env
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
 venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing / coverage / type checking
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# ------------------------------------------------------------------
+# Project-specific generated files
+# ------------------------------------------------------------------
+
+# Ignore generated XFOIL runs, but keep folder structure
+data/raw/xfoil/*
+!data/raw/xfoil/.gitkeep
+
+# Ignore generated polars, datasets, and optimization results
+data/processed/polars/*
+!data/processed/polars/.gitkeep
+
+data/processed/dataset/*
+!data/processed/dataset/.gitkeep
+
+data/processed/results/*
+!data/processed/results/.gitkeep
+
+# Keep validation data by default because it is important
+# If validation files become large, ignore selectively.
+
+# Ignore generated figures unless you want to commit them
+figures/*
+!figures/.gitkeep
+
+# Ignore trained models / checkpoints
+models/*
+!models/.gitkeep
+
+# Large binary/data files
+*.h5
+*.hdf5
+*.nc
+*.pkl
+*.pickle
+*.joblib
+*.parquet

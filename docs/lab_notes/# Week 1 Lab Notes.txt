@@ -1,0 +1,25 @@
+# Week 1 Lab Notes
+
+## Date
+ 26/8/2026
+## Environment
+
+OPERATING SYSTEM USED: WINDOWS 11 POWERSHELL
+PYTHON: PYTHON 3.10
+XFOIL: XFOIL 6.99 (on Windows Terminal)
+
+## Commands Used
+LOAD data/raw/airfoils/xxx.dat: load the files coordinates data (source: airfoiltools.com)
+OPER
+VISC 150000:set up physics constants
+MACH 0.0
+ITER 400: tuned for finer, less buggy results graphically
+PACC: saved the files
+xxx_150k_polar.txt
+ASEQ 0 12 1: manually tested different angles of attack to find maximum C(L)
+
+## Observations: e387 has higher peak and avg of C(L) outperforming sd7003 under same condition (0<a<12, Re=150k)
+
+## Problems: needs more validation
+
+## Next Steps
