@@ -1,25 +1,27 @@
-# Week 1 Lab Notes
+# Week 1 + 2 Lab Notes
 
-## Date
- 26/8/2026
-## Environment
+Date:
+26/2/2026 - 15/8/26 (finally pick it back up)
 
-OPERATING SYSTEM USED: WINDOWS 11 POWERSHELL
+Environment
+OPERATING SYSTEM USED: git bash, windows terminal 
 PYTHON: PYTHON 3.10
 XFOIL: XFOIL 6.99 (on Windows Terminal)
 
-## Commands Used
-LOAD data/raw/airfoils/xxx.dat: load the files coordinates data (source: airfoiltools.com)
-OPER
-VISC 150000:set up physics constants
-MACH 0.0
-ITER 400: tuned for finer, less buggy results graphically
-PACC: saved the files
-xxx_150k_polar.txt
-ASEQ 0 12 1: manually tested different angles of attack to find maximum C(L)
+REPORT: 
+build python cst solver -> abstract ideas
+set up python environment 
+(15/8 - 31/8) transitioned from original idea of using openFOAM to Xfoil
+Finished and polished the CST model and metrics code
+Used Xfoil to analyze baseline airfoils from UIUC database, compared CL of different
+airfoils and saved polar files under the default condition (re=200k, M=0)
+(1/9) generated the first few airfoils, the design was good but the shape was really off - too bloated and thick and Cd too higher
+will fix that => calibration work on camber and thickness bounds
 
-## Observations: e387 has higher peak and avg of C(L) outperforming sd7003 under same condition (0<a<12, Re=150k)
+## Observations: e387 has higher peak and avg of C(L) outperforming sd7003 under same condition
+codes passed pytest
 
-## Problems: needs more validation
+## Problems: needs more validation, improvisation on math needed
 
-## Next Steps
+## Next Steps: XFOIL automatic wrapper and polar file parser, test generating airfoils and start working
+on optimization

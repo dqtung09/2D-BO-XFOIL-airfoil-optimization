@@ -1,7 +1,8 @@
 numpy
 scipy
-pandas
 matplotlib
-jupyterlab
+pandas
+jupyter
+ipykernel
 pytest
 scikit-learn
