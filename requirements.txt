@@ -4,5 +4,4 @@ pandas
 matplotlib
 jupyterlab
 pytest
-tqdm
 scikit-learn
