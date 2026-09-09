@@ -10,9 +10,9 @@ def cst_basis(x: np.ndarray, coeffs: Sequence[float]) -> np.ndarray:
 
     for i, a in enumerate(coeffs):
         K = comb(n,i)
-        y += a * K * (x**i)
+        y += a * K * (x ** i) * ((1.0 - x) ** (n - i))
 
-    C = np.sqrt(x) * (1 - x) #ts is for N1 = 0.5 btw
+    C = np.sqrt(x) * (1 - x) #ts is for N1 = 0.5 btw 
 
     return C * y 
 

@@ -28,8 +28,8 @@ def rngcoeffs(rng: np.random.Generator, cbounds: Bounds, tbounds: Bounds) -> Tup
 
     return ccoeffs, tcoeffs
 
-def calc1(ccoeffs: Sequence[float], tcoeffs: Sequence[float], n: int = 100) -> Dict[str, Any]:
-    coords, x, camber, thickness = new_airfoil(camber_coeffs=ccoeffs, thickness_coeffs=tcoeffs, n_points=n)
+def calc1(ccoeffs: Sequence[float], tcoeffs: Sequence[float], n_points: int = 100) -> Dict[str, Any]:
+    coords, x, camber, thickness = new_airfoil(camber_coeffs=ccoeffs, thickness_coeffs=tcoeffs, n_points=n_points)
     metrics = geo_metrics(camber=camber, thickness=thickness, coords=coords)
 
     metrics["x_min"] = float(np.min(coords[:, 0]))
@@ -43,11 +43,11 @@ def calc1(ccoeffs: Sequence[float], tcoeffs: Sequence[float], n: int = 100) -> D
     return metrics
 
 def defthreshold() -> Dict[str, float]:
-    return {"tmin": 0.06, "tmax": 0.12, "min_t": -1e-6, "min_Rle": 0.005}
+    return {"tmax_min": 0.06, "tmax_max": 0.12, "tmin_min": -1e-6, "min_Rle": 0.005}
     #note: what im trying to interpret is max thickness should be 0.06< (max t) < 0.12, and min thickness should be at least -1e-6
 
 def validcheck(metrics: Dict[str, Any], thresholds: Dict[str, float]) -> bool: 
-    required = ["max_t", "t_min", 'Rle']
+    required = ["t_max", "t_min", 'R_le']
     for key in required:
         if key not in metrics:
             return False
@@ -60,15 +60,15 @@ def validcheck(metrics: Dict[str, Any], thresholds: Dict[str, float]) -> bool:
         return False
     if not metrics.get("reachle", False):
         return False
-    if metrics["max_t"] < thresholds["tmin"]:
+    if metrics["t_max"] < thresholds["tmax_min"]:
         return False
-    if metrics["max_t"] > thresholds["tmax"]:
+    if metrics["t_max"] > thresholds["tmax_max"]:
         return False
-    if metrics["t_min"] < thresholds["min_t"]:
+    if metrics["t_min"] < thresholds["tmin_min"]:
         return False
-    if metrics["Rle"] < thresholds["min_Rle"]:
+    if metrics["R_le"] < thresholds["min_Rle"]:
         return False
-    if metrics.get("invalidthickess", 0) > 0:
+    if metrics.get("invalidthickness", 0) > 0:
         return False
 
     return True
@@ -89,7 +89,7 @@ def runcalibration(n_samples: int, cbounds: Bounds, tbounds: Bounds, thresholds:
         for j, value in enumerate(camber_coeffs):
             row[f"c{j}"] = value  
         for j, value in enumerate(thickness_coeffs):
-            row[f"c{j}"] = value
+            row[f"t{j}"] = value
 
         metrics = calc1(ccoeffs=camber_coeffs, tcoeffs=thickness_coeffs, n_points=n_points)
         row.update(metrics)
@@ -99,13 +99,13 @@ def runcalibration(n_samples: int, cbounds: Bounds, tbounds: Bounds, thresholds:
     df = pd.DataFrame(records)
     return df 
 
-def summarycalibtations(df: pd.DataFrame) -> Dict[str,float]:
+def summarycalibrations(df: pd.DataFrame) -> Dict[str,float]:
     if len(df) == 0:
         return {"total_n": 0, "n_valid": 0, "valid_ratio": 0.0}
 
     summary = {"total_n": int(len(df)), "n_valid": int(df["valid"].sum()), "valid_ratio": float(df["valid"].mean())}
 
-    numeric_cols = ["tmax", "tmin", "Rle"]
+    numeric_cols = ["t_max", "t_min", "R_le"]
     for col in numeric_cols:
         values = df[col].dropna()
 
