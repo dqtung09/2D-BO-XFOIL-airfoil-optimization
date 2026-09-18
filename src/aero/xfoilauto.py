@@ -31,7 +31,6 @@ class xfoilrunner:
     def runscript(self, dat_name: str, polar_name: str) -> str:
         lines = [
             f"load {dat_name}",
-            "pane",
             "oper",
             f"visc {self.re:.1f}",
             f"mach {self.mach:.4f}",
