@@ -16,7 +16,7 @@ class xfoilrunner:
         astart: float = 0.0,
         aend: float = 8.0,
         astep: float = 1,
-        iterations: int = 200,
+        iter: int = 200,
         timeout: float = 30.0,
     ):
         self.executable = str(executable)
@@ -25,16 +25,17 @@ class xfoilrunner:
         self.astart = float(astart)
         self.aend = float(aend)
         self.astep = float(astep)
-        self.iterations = int(iterations)
+        self.iter = int(iter)
         self.timeout = float(timeout)
 
     def runscript(self, dat_name: str, polar_name: str) -> str:
         lines = [
             f"load {dat_name}",
+            "pane",
             "oper",
             f"visc {self.re:.1f}",
             f"mach {self.mach:.4f}",
-            f"iter {self.iterations}",
+            f"iter {self.iter}",
             "PACC",
             polar_name,
             "",
