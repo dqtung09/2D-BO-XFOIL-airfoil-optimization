@@ -26,11 +26,84 @@ AOA = 4
 GEO_THR = {"tmin":0.06, "tmax":0.12, "min_t":-1e-6, "min_Rle":0.006}
 
 
-def bounds_arrays():
-    b = CAMBER_BOUNDS + THICK_BOUNDS
-    lo = np.array([x[0] for x in b], float)
-    hi = np.array([x[1] for x in b], float)
-    return lo, hi
+def bounds_arrays() -> Tuple[np.ndarray, np.ndarray]:
+    all_bounds = CAMBER_BOUNDS + THICK_BOUNDS
+
+    lower = np.array([b[0] for b in all_bounds], dtype=float)
+    upper = np.array([b[1] for b in all_bounds], dtype=float)
+
+    if len(lower) != N_VARS:
+        raise ValueError("lower bounds length does not match N_VARS")
+
+    if len(upper) != N_VARS:
+        raise ValueError("upper bounds length does not match N_VARS")
+
+    if np.any(upper < lower):
+        raise ValueError("upper bound must be >= lower bound")
+
+    return lower, upper
+
+def unit_to_physZ(z_unit: np.ndarray) -> np.ndarray:
+    z_unit = np.asarray(z_unit, dtype=float)
+
+    if not np.all(np.isfinite(z_unit)):
+        raise ValueError("z_unit contains non-finite values")
+
+    lower, upper = bounds_arrays()
+
+    if z_unit.ndim == 1:
+        if z_unit.shape[0] != N_VARS:
+            raise ValueError(
+                f"Expected 1D array of length {N_VARS}, "
+                f"got shape {z_unit.shape}"
+            )
+
+        return lower + z_unit * (upper - lower)
+
+    if z_unit.ndim == 2:
+        if z_unit.shape[1] != N_VARS:
+            raise ValueError(
+                f"Expected 2D array with {N_VARS} columns, "
+                f"got shape {z_unit.shape}"
+            )
+
+        return lower + z_unit * (upper - lower)
+
+    raise ValueError("z_unit must be 1D or 2D")
+
+
+def phys_to_unitZ(z_phys: np.ndarray) -> np.ndarray:
+    z_phys = np.asarray(z_phys, dtype=float)
+
+    if not np.all(np.isfinite(z_phys)):
+        raise ValueError("z_phys contains non-finite values")
+
+    lower, upper = bounds_arrays()
+
+    width = upper - lower
+
+    if np.any(width <= 0.0):
+        raise ValueError("Bounds must have positive width")
+
+    if z_phys.ndim == 1:
+        if z_phys.shape[0] != N_VARS:
+            raise ValueError(
+                f"Expected 1D array of length {N_VARS}, "
+                f"got shape {z_phys.shape}"
+            )
+
+        return (z_phys - lower) / width
+
+    if z_phys.ndim == 2:
+        if z_phys.shape[1] != N_VARS:
+            raise ValueError(
+                f"Expected 2D array with {N_VARS} columns, "
+                f"got shape {z_phys.shape}"
+            )
+
+        return (z_phys - lower) / width
+
+    raise ValueError("z_phys must be 1D or 2D")
 
 
 def OkGeo(thickness, coords) -> bool:
