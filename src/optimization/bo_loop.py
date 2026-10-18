@@ -6,11 +6,9 @@ from src.optimization.z_constraint import cheap_geo_feasible
 from src.optimization.acquisition import (CEI, max_acqui)
 from src.constraints1 import des_check, N_VARS
 
-
 Z_COLS = [f"z{i}" for i in range(N_VARS)]
 
-
-def make_acquisition_function(
+def make_acqui(
     gp_obj,
     gp_cm,
     f_best: float,
@@ -29,7 +27,6 @@ def make_acquisition_function(
             xi=xi,
             use_cm_constraint=use_cm_constraint,
         )
-
     return acq_fn
 
 
@@ -45,9 +42,6 @@ def propose_candidate(
     avoid_radius: float = 0.01,
     use_cm_constraint: bool = True,
 ) -> Tuple[Optional[np.ndarray], float, object, object]:
-    """
-    Fit surrogate models and propose the next candidate.
-    """
 
     gp_obj = fit_gp(X_train, y_obj)
 
@@ -57,7 +51,7 @@ def propose_candidate(
         gp_cm = None
         use_cm_constraint = False
 
-    acq_fn = make_acquisition_function(
+    acq_fn = make_acqui(
         gp_obj=gp_obj,
         gp_cm=gp_cm,
         f_best=f_best,
@@ -80,7 +74,7 @@ def propose_candidate(
     return x_next, acq_val, gp_obj, gp_cm
 
 
-def evaluate_and_log_candidate(
+def check_cand(
     x_next: np.ndarray,
     runner,
     gp_obj,
@@ -88,10 +82,6 @@ def evaluate_and_log_candidate(
     iteration: int,
     acquisition_value: float,
 ) -> dict:
-    """
-    Evaluate proposed candidate with the true XFOIL evaluator.
-    Also log surrogate predictions for calibration analysis.
-    """
 
     x_query = x_next.reshape(1, -1)
 
@@ -122,5 +112,4 @@ def evaluate_and_log_candidate(
 
     for key in ["t_max", "t_min", "R_le", "Cl", "Cd", "Cm", "L_over_D", "obj"]:
         row[key] = result.get(key, np.nan)
-
     return row
