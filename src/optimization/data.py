@@ -3,7 +3,8 @@ import pandas as pd
 from pathlib import Path
 from typing import Tuple, Optional
 
-N_VARS = 8
+from src.constraints1 import N_VARS
+
 Z_COLS = [f"z{i}" for i in range(N_VARS)]
 
 def load_data(csv_path: Path) -> pd.DataFrame:

@@ -43,10 +43,10 @@ def propose_candidate(
     use_cm_constraint: bool = True,
 ) -> Tuple[Optional[np.ndarray], float, object, object]:
 
-    gp_obj = fit_gp(X_train, y_obj)
+    gp_obj = fit_gp(X_train, y_obj, random_state=seed)
 
     if use_cm_constraint and y_cm is not None and len(y_cm) == len(X_train):
-        gp_cm = fit_gp(X_train, y_cm)
+        gp_cm = fit_gp(X_train, y_cm, random_state=seed)
     else:
         gp_cm = None
         use_cm_constraint = False
@@ -109,6 +109,9 @@ def check_cand(
 
     row["geom_valid"] = bool(result.get("geom_valid", False))
     row["xfoil_ok"] = bool(result.get("xfoil_ok", False))
+    row["alpha_ok"] = bool(result.get("alpha_ok", False))
+    row["alpha"] = float(result.get("alpha", np.nan))
+    row["failure_reason"] = result.get("failure_reason")
 
     for key in ["t_max", "t_min", "R_le", "Cl", "Cd", "Cm", "L_over_D", "obj"]:
         row[key] = result.get(key, np.nan)

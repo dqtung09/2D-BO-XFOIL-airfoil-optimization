@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 import numpy as np
@@ -38,9 +39,19 @@ def main():
 
     cm_min = choose_cm_min(y_cm)
 
+    cfg.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    constraint_config = {
+        "cm_min": float(cm_min),
+        "feasible_ratio": float(np.mean(y_cm >= cm_min)),
+        "constraint_type": "Cm >= cm_min",
+    }
+    with open(cfg.MODELS_DIR / "constraint_config.json", "w") as handle:
+        json.dump(constraint_config, handle, indent=2)
+
     print("Initial samples:", len(X))
     print("Best DOE L/D:", -np.min(y_obj))
     print("Cm constraint:", cm_min)
+    print("Constraint config saved to:", cfg.MODELS_DIR / "constraint_config.json")
 
     evaluated_points = X.copy()
 
@@ -109,7 +120,9 @@ def main():
             print(
                 f"Iteration {it:02d}: candidate failed. "
                 f"geom_valid={row['geom_valid']}, "
-                f"xfoil_ok={row['xfoil_ok']}"
+                f"xfoil_ok={row['xfoil_ok']}, "
+                f"alpha_ok={row['alpha_ok']}, "
+                f"reason={row['failure_reason']}"
             )
 
     print("BO complete.")

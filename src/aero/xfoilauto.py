@@ -1,32 +1,46 @@
 import subprocess
 import tempfile
 from pathlib import Path
+from typing import Dict, Optional
 
 import numpy as np
 
+from src import configs as cfg
 from src.geometry.importer import write_xfoil
 
 
 class xfoilrunner:
     def __init__(
         self,
-        executable: str = "C:/Users/Lenovo/Downloads/New folder (2)/xfoil.exe",
-        re: float = 200_000,
-        mach: float = 0.0,
-        astart: float = 0.0,
-        aend: float = 8.0,
-        astep: float = 1,
-        iter: int = 200,
-        timeout: float = 30.0,
+        executable: Optional[str] = None,
+        re: Optional[float] = None,
+        mach: Optional[float] = None,
+        astart: Optional[float] = None,
+        aend: Optional[float] = None,
+        astep: Optional[float] = None,
+        iter: Optional[int] = None,
+        timeout: Optional[float] = None,
     ):
-        self.executable = str(executable)
-        self.re = float(re)
-        self.mach = float(mach)
-        self.astart = float(astart)
-        self.aend = float(aend)
-        self.astep = float(astep)
-        self.iter = int(iter)
-        self.timeout = float(timeout)
+
+        self.executable = str(cfg.XFOIL_EXE if executable is None else executable)
+        self.re = float(cfg.RE if re is None else re)
+        self.mach = float(cfg.MACH if mach is None else mach)
+        self.astart = float(cfg.ASTART if astart is None else astart)
+        self.aend = float(cfg.AEND if aend is None else aend)
+        self.astep = float(cfg.ASTEP if astep is None else astep)
+        self.iter = int(cfg.ITER if iter is None else iter)
+        self.timeout = float(cfg.XFOIL_TIMEOUT if timeout is None else timeout)
+
+        if not Path(self.executable).is_file():
+            raise FileNotFoundError(
+                f"XFOIL executable not found: {self.executable!r}. "
+            )
+
+        if self.astep <= 0.0:
+            raise ValueError("astep must be positive")
+
+        if self.aend < self.astart:
+            raise ValueError("aend must be >= astart")
 
     def runscript(self, dat_name: str, polar_name: str) -> str:
         lines = [
@@ -45,7 +59,7 @@ class xfoilrunner:
 
         return "\n".join(lines) + "\n"
 
-    def paccparser(self, polar_path: Path):
+    def paccparser(self, polar_path: Path) -> Optional[Dict[str, np.ndarray]]:
         lines = polar_path.read_text(errors="ignore").splitlines()
 
         start = None
@@ -99,7 +113,7 @@ class xfoilrunner:
             "Bot_Xtr": data[:, 6],
         }
 
-    def run_coords(self, coords: np.ndarray):
+    def run_coords(self, coords: np.ndarray) -> Optional[Dict[str, np.ndarray]]:
         coords = np.asarray(coords, dtype=float)
 
         if coords.ndim != 2 or coords.shape[1] != 2:

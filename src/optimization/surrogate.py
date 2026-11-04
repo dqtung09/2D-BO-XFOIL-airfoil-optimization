@@ -4,7 +4,7 @@ from sklearn.gaussian_process.kernels import Matern, ConstantKernel, WhiteKernel
 from sklearn.model_selection import KFold
 
 
-def build_gp(n_dims: int) -> GaussianProcessRegressor:
+def build_gp(n_dims: int, random_state: int = 0) -> GaussianProcessRegressor:
     if n_dims <= 0:
         raise ValueError("n_dims must be positive")
 
@@ -22,12 +22,13 @@ def build_gp(n_dims: int) -> GaussianProcessRegressor:
         n_restarts_optimizer=10,
         alpha=1e-8,
         copy_X_train=True,
+        random_state=random_state,
     )
 
     return gp
 
 
-def fit_gp(X: np.ndarray, y: np.ndarray) -> GaussianProcessRegressor:
+def fit_gp(X: np.ndarray, y: np.ndarray, random_state: int = 0) -> GaussianProcessRegressor:
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float)
 
@@ -46,7 +47,7 @@ def fit_gp(X: np.ndarray, y: np.ndarray) -> GaussianProcessRegressor:
     if not np.all(np.isfinite(y)):
         raise ValueError("y contains non-finite values")
 
-    gp = build_gp(X.shape[1])
+    gp = build_gp(X.shape[1], random_state=random_state)
     gp.fit(X, y)
 
     return gp
@@ -69,7 +70,7 @@ def crossvalidate(X: np.ndarray, y: np.ndarray, k: int = 5, seed: int = 0) -> di
     std = np.full(n, np.nan, dtype=float)
 
     for train_idx, test_idx in kf.split(X):
-        gp = build_gp(X.shape[1])
+        gp = build_gp(X.shape[1], random_state=seed)
         gp.fit(X[train_idx], y[train_idx])
 
         mu, s = gp.predict(X[test_idx], return_std=True)
