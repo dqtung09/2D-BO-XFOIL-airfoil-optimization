@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.optimization.z_constraint import choose_cm_min
+from src.optimization.z_constraint import choose_cm_min, resolve_cm_min
 
 def test_preferred_limit_is_used_when_feasible():
     y_cm = np.linspace(-0.3, 0.0, 101)
@@ -45,3 +45,31 @@ def test_invalid_feasible_ratio_is_rejected(ratio):
 def test_empty_input_is_rejected():
     with pytest.raises(ValueError):
         choose_cm_min(np.array([np.nan, np.inf]))
+
+
+def test_explicit_cm_min_is_returned_unchanged():
+    y_cm = np.array([-0.04, -0.03, -0.02, -0.01])
+
+    cm_min = resolve_cm_min(y_cm, cm_min=-0.03)
+
+    assert cm_min == pytest.approx(-0.03)
+
+
+def test_explicit_cm_min_falls_back_to_automatic_selection():
+    y_cm = np.array([-0.12, -0.08, -0.04, -0.02])
+
+    assert resolve_cm_min(y_cm, cm_min=None) == pytest.approx(
+        choose_cm_min(y_cm)
+    )
+
+
+def test_explicit_cm_min_must_leave_a_feasible_sample():
+    y_cm = np.array([-0.20, -0.15, -0.12])
+
+    with pytest.raises(ValueError, match="no feasible DOE samples"):
+        resolve_cm_min(y_cm, cm_min=-0.05)
+
+
+def test_explicit_cm_min_must_be_finite():
+    with pytest.raises(ValueError, match="finite"):
+        resolve_cm_min(np.array([-0.03, -0.02]), cm_min=np.nan)

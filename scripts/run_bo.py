@@ -1,4 +1,12 @@
-from __future__ import annotation
+"""Run one constrained Bayesian-optimization seed.
+
+The script loads the fixed DOE, fits the objective and pitching-moment GP
+surrogates, proposes candidates with constrained expected improvement, and
+writes the XFOIL evaluation history to CSV.
+"""
+
+from __future__ import annotations
+
 import argparse
 import json
 import sys
@@ -16,7 +24,7 @@ from src.aero.xfoilauto import xfoilrunner
 from src.optimization.bo_loop import best_feasible_objective, run_bo
 from src.optimization.data import load_data, prepdata
 from src.optimization.study import run_metrics
-from src.optimization.z_constraint import choose_cm_min
+from src.optimization.z_constraint import resolve_cm_min
 
 
 def parse_args() -> argparse.Namespace:
@@ -34,12 +42,30 @@ def parse_args() -> argparse.Namespace:
         default=cfg.DATA_DIR / "bo_history.csv",
         help="Destination CSV for the evaluation history",
     )
+    parser.add_argument(
+        "--no-canonical",
+        action="store_true",
+        help=(
+            "Write constraint metadata next to --output instead of the "
+            "canonical models/constraint_config.json. Requires an explicit "
+            "--output path."
+        ),
+    )
     parser.add_argument("--xi", type=float, default=1e-3, help="EI exploration margin")
     parser.add_argument(
         "--avoid-radius",
         type=float,
         default=0.01,
         help="Minimum Euclidean distance between candidates",
+    )
+    parser.add_argument(
+        "--cm-min",
+        type=float,
+        default=None,
+        help=(
+            "Explicit pitching-moment lower bound. Default: automatic "
+            "selection from the DOE."
+        ),
     )
     parser.add_argument(
         "--no-cm-constraint",
@@ -56,6 +82,18 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+
+    if args.no_cm_constraint and args.cm_min is not None:
+        raise SystemExit("--cm-min cannot be combined with --no-cm-constraint")
+
+    canonical_history = cfg.DATA_DIR / "bo_history.csv"
+
+    if args.no_canonical and args.output.resolve() == canonical_history.resolve():
+        raise SystemExit(
+            "--no-canonical requires an explicit --output path; refusing to "
+            f"overwrite {canonical_history}"
+        )
+
     use_cm_constraint = not args.no_cm_constraint
 
     dataset_path = cfg.DATA_DIR / "doe_dataset.csv"
@@ -71,7 +109,14 @@ def main() -> int:
     if len(X) < 30:
         raise ValueError("Not enough usable DOE samples. Need at least 30.")
 
-    cm_min = choose_cm_min(y_cm) if use_cm_constraint else -np.inf
+    cm_min = (
+        resolve_cm_min(y_cm, args.cm_min)
+        if use_cm_constraint
+        else -np.inf
+    )
+    feasible_ratio = (
+        float(np.mean(y_cm >= cm_min)) if use_cm_constraint else None
+    )
     incumbent_obj = best_feasible_objective(
         y_obj,
         y_cm,
@@ -80,25 +125,38 @@ def main() -> int:
     )
     incumbent_ld = -float(incumbent_obj)
 
-    cfg.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    if args.no_canonical:
+        constraint_path = args.output.parent / "constraint_config.json"
+        constraint_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        cfg.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        constraint_path = cfg.MODELS_DIR / "constraint_config.json"
+
     constraint_config = {
         "enabled": bool(use_cm_constraint),
-        "cm_min": float(cm_min),
-        "feasible_ratio": (
-            float(np.mean(y_cm >= cm_min)) if use_cm_constraint else None
+        "cm_min": float(cm_min) if use_cm_constraint else None,
+        "feasible_ratio": feasible_ratio,
+        "n_feasible_doe": (
+            int(np.sum(y_cm >= cm_min)) if use_cm_constraint else None
+        ),
+        "n_infeasible_doe": (
+            int(np.sum(y_cm < cm_min)) if use_cm_constraint else None
         ),
         "constraint_type": "Cm >= cm_min" if use_cm_constraint else "none",
+        "source": "cli" if args.cm_min is not None else "auto",
+        "canonical": not args.no_canonical,
         "seed": int(args.seed),
         "n_iterations": int(args.iterations),
     }
-    constraint_path = cfg.MODELS_DIR / "constraint_config.json"
 
     with open(constraint_path, "w", encoding="utf-8") as handle:
-        json.dump(constraint_config, handle, indent=2)
+        json.dump(constraint_config, handle, indent=2, allow_nan=False)
 
     print("Initial samples:", len(X))
     print("Incumbent L/D:", incumbent_ld)
     print("Cm constraint:", cm_min if use_cm_constraint else "disabled")
+    if use_cm_constraint:
+        print("DOE feasible ratio:", feasible_ratio)
     print("Constraint config saved to:", constraint_path)
 
     runner = xfoilrunner()

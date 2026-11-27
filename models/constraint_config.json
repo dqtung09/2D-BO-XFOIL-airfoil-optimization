@@ -1,0 +1,20 @@
+{
+  "cm_min": -0.1,
+  "feasible_ratio": 1.0,
+  "constraint_type": "Cm >= cm_min",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_iterations": 5,
+  "best_seed": 1,
+  "selection_rule": "max final_best_feasible_ld across BO seeds; ties broken by best_new_feasible_ld then seed"
+}

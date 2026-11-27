@@ -41,7 +41,7 @@ from src.optimization.surrogate import (
     fit_gp,
     kernel_diagnostics,
 )
-from src.optimization.z_constraint import choose_cm_min
+from src.optimization.z_constraint import resolve_cm_min
 
 
 def _json_safe(value):
@@ -89,10 +89,27 @@ def parse_args() -> argparse.Namespace:
         help="Minimum Euclidean distance between candidates",
     )
     parser.add_argument(
+        "--cm-min",
+        type=float,
+        default=None,
+        help=(
+            "Explicit pitching-moment lower bound. Default: automatic "
+            "selection from the DOE."
+        ),
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=cfg.DATA_DIR / "tier1",
         help="Study output directory",
+    )
+    parser.add_argument(
+        "--no-canonical",
+        action="store_true",
+        help=(
+            "Write only study-local artefacts. Do not overwrite the canonical "
+            "bo_history.csv, model metadata, or Tier 1 figures."
+        ),
     )
     parser.add_argument(
         "--resume",
@@ -323,13 +340,24 @@ def main() -> int:
     if len(X) < 30:
         raise ValueError("Not enough usable DOE samples. Need at least 30.")
 
-    cm_min = choose_cm_min(y_cm)
+    cm_min = resolve_cm_min(y_cm, args.cm_min)
+    feasible_mask = np.isfinite(y_cm) & (y_cm >= cm_min)
+    feasible_ratio = float(np.mean(feasible_mask))
+    n_feasible_doe = int(np.sum(feasible_mask))
+    n_infeasible_doe = int(np.sum(~feasible_mask))
+    constraint_source = "cli" if args.cm_min is not None else "auto"
+
     incumbent_obj = best_feasible_objective(y_obj, y_cm, cm_min)
     incumbent_ld = -incumbent_obj
 
     print("DOE samples:", len(X))
     print("Incumbent L/D:", incumbent_ld)
     print("Cm constraint:", cm_min)
+    print(
+        "DOE constraint status:",
+        f"{n_feasible_doe}/{len(X)} feasible",
+        f"(ratio {feasible_ratio:.3f}, source {constraint_source})",
+    )
     print("Seeds:", seeds)
     print("Evaluations per seed:", args.iterations)
 
@@ -482,12 +510,23 @@ def main() -> int:
         "n_splits": 5,
     }
 
+    if args.no_canonical:
+        figure_dir = output_dir / "figures"
+        gp_figure = figure_dir / "gp_validation.png"
+        final_ld_figure = figure_dir / "final_ld.png"
+        convergence_figure = figure_dir / "convergence.png"
+    else:
+        figure_dir = cfg.FIGURES_DIR
+        gp_figure = figure_dir / "tier1_gp_validation.png"
+        final_ld_figure = figure_dir / "tier1_final_ld.png"
+        convergence_figure = figure_dir / "tier1_convergence.png"
+
     _plot_gp_validation(
         y_obj,
         cv_obj,
         y_cm,
         cv_cm,
-        cfg.FIGURES_DIR / "tier1_gp_validation.png",
+        gp_figure,
     )
 
     bo_summary = summary.loc[summary["method"] == "bo"].sort_values(
@@ -498,7 +537,12 @@ def main() -> int:
     best_seed = int(best_bo["seed"])
     best_history_path = output_dir / "bo" / f"seed_{best_seed}.csv"
     best_history = pd.read_csv(best_history_path)
-    best_history.to_csv(cfg.DATA_DIR / "bo_history.csv", index=False)
+    best_history_output = (
+        output_dir / "best_bo_history.csv"
+        if args.no_canonical
+        else cfg.DATA_DIR / "bo_history.csv"
+    )
+    best_history.to_csv(best_history_output, index=False)
 
     study = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -506,6 +550,14 @@ def main() -> int:
         "n_doe": int(len(X)),
         "incumbent_ld": float(incumbent_ld),
         "cm_min": float(cm_min),
+        "constraint": {
+            "cm_min": float(cm_min),
+            "feasible_ratio": feasible_ratio,
+            "n_feasible_doe": n_feasible_doe,
+            "n_infeasible_doe": n_infeasible_doe,
+            "source": constraint_source,
+        },
+        "canonical": not args.no_canonical,
         "n_iterations": int(args.iterations),
         "seeds": seeds,
         "methods": ["bo", "random"],
@@ -533,37 +585,59 @@ def main() -> int:
         },
     }
 
-    cfg.MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(cfg.MODELS_DIR / "bo_study.json", "w", encoding="utf-8") as handle:
+    if args.no_canonical:
+        study_path = output_dir / "study.json"
+    else:
+        cfg.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        study_path = cfg.MODELS_DIR / "bo_study.json"
+
+    with open(study_path, "w", encoding="utf-8") as handle:
         json.dump(_json_safe(study), handle, indent=2, allow_nan=False)
 
     constraint_config = {
         "cm_min": float(cm_min),
-        "feasible_ratio": float(np.mean(y_cm >= cm_min)),
+        "feasible_ratio": feasible_ratio,
+        "n_feasible_doe": n_feasible_doe,
+        "n_infeasible_doe": n_infeasible_doe,
+        "source": constraint_source,
         "constraint_type": "Cm >= cm_min",
         "seeds": seeds,
         "n_iterations": int(args.iterations),
         "best_seed": best_seed,
         "selection_rule": study["selection_rule"],
     }
-    with open(cfg.MODELS_DIR / "constraint_config.json", "w", encoding="utf-8") as handle:
+    with open(output_dir / "constraint_config.json", "w", encoding="utf-8") as handle:
         json.dump(_json_safe(constraint_config), handle, indent=2, allow_nan=False)
+
+    if not args.no_canonical:
+        with open(
+            cfg.MODELS_DIR / "constraint_config.json",
+            "w",
+            encoding="utf-8",
+        ) as handle:
+            json.dump(
+                _json_safe(constraint_config),
+                handle,
+                indent=2,
+                allow_nan=False,
+            )
 
     _plot_final_ld(
         summary,
         incumbent_ld,
-        cfg.FIGURES_DIR / "tier1_final_ld.png",
+        final_ld_figure,
     )
     _plot_convergence(
         curves,
         incumbent_ld,
-        cfg.FIGURES_DIR / "tier1_convergence.png",
+        convergence_figure,
     )
 
     print("\nBest BO seed:", best_seed)
-    print("Canonical history:", cfg.DATA_DIR / "bo_history.csv")
-    print("Study metadata:", cfg.MODELS_DIR / "bo_study.json")
+    print("Best history:", best_history_output)
+    print("Study metadata:", study_path)
     print("Summary:", output_dir / "summary.csv")
+    print("Constraint config:", output_dir / "constraint_config.json")
 
     return 0
 

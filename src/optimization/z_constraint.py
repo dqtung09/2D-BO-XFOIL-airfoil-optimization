@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Tuple
+from typing import Optional, Tuple
 import numpy as np
 from src import configs as cfg
 from src.constraints1 import (
@@ -62,3 +62,29 @@ def choose_cm_min(
             return float(cm_min)
 
     return float(np.quantile(y_cm, 1.0 - min_feasible_ratio))
+
+
+def resolve_cm_min(
+    y_cm: np.ndarray,
+    cm_min: Optional[float] = None,
+) -> float:
+    """Return an explicit or automatically selected pitching-moment limit.
+
+    An explicit limit is validated before use: it must be finite and leave at
+    least one DOE sample feasible.  ``None`` preserves the original automatic
+    selection behaviour from :func:`choose_cm_min`.
+    """
+    y_cm = np.asarray(y_cm, dtype=float)
+
+    if cm_min is None:
+        return choose_cm_min(y_cm)
+
+    cm_min = float(cm_min)
+
+    if not np.isfinite(cm_min):
+        raise ValueError("cm_min must be finite")
+
+    if not np.any(np.isfinite(y_cm) & (y_cm >= cm_min)):
+        raise ValueError("cm_min leaves no feasible DOE samples")
+
+    return cm_min

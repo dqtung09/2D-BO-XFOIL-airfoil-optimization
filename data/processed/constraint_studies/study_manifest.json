@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-11-27T14:21:28.420992+00:00",
+  "git_commit": "2644a137fd50d286b2291964995d3c8382dee3bf",
+  "baseline_label": "cm_-0.10",
+  "primary_label": "cm_-0.03",
+  "stress_label": "cm_-0.025",
+  "thresholds": [
+    -0.1,
+    -0.03,
+    -0.025
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_iterations": 5,
+  "n_doe": 40,
+  "incumbent_ld": 62.251256281407024,
+  "studies": [
+    {
+      "label": "cm_-0.10",
+      "directory": "data\\processed\\constraint_studies\\cm_-0.10",
+      "cm_min": -0.1,
+      "feasible_ratio": 1.0,
+      "n_feasible_doe": 40,
+      "n_infeasible_doe": 0,
+      "n_doe": 40,
+      "n_iterations": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "incumbent_ld": 62.251256281407024
+    },
+    {
+      "label": "cm_-0.03",
+      "directory": "data\\processed\\constraint_studies\\cm_-0.03",
+      "cm_min": -0.03,
+      "feasible_ratio": 1.0,
+      "n_feasible_doe": 40,
+      "n_infeasible_doe": 0,
+      "n_doe": 40,
+      "n_iterations": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "incumbent_ld": 62.251256281407024
+    },
+    {
+      "label": "cm_-0.025",
+      "directory": "data\\processed\\constraint_studies\\cm_-0.025",
+      "cm_min": -0.025,
+      "feasible_ratio": 0.875,
+      "n_feasible_doe": 35,
+      "n_infeasible_doe": 5,
+      "n_doe": 40,
+      "n_iterations": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "incumbent_ld": 62.251256281407024
+    }
+  ],
+  "files": {
+    "combined_summary": "data\\processed\\constraint_studies\\combined_summary.csv",
+    "aggregate": "data\\processed\\constraint_studies\\aggregate.csv",
+    "bo_vs_random": "data\\processed\\constraint_studies\\bo_vs_random.csv",
+    "constraint_comparison": "data\\processed\\constraint_studies\\constraint_comparison.csv",
+    "combined_convergence": "data\\processed\\constraint_studies\\combined_convergence.csv",
+    "activation": "data\\processed\\constraint_studies\\activation.csv",
+    "figures": {
+      "tradeoff": "figures\\constraint_study\\constraint_tradeoff.png",
+      "convergence": "figures\\constraint_study\\constraint_convergence.png",
+      "ld_vs_cm": "figures\\constraint_study\\ld_vs_cm.png",
+      "activation": "figures\\constraint_study\\constraint_activation.png"
+    },
+    "reports": {
+      "aggregate": "docs\\reports\\constraint_study\\constraint_aggregate.md",
+      "bo_vs_random": "docs\\reports\\constraint_study\\constraint_bo_vs_random.md",
+      "constraint_comparison": "docs\\reports\\constraint_study\\constraint_comparison.md",
+      "activation": "docs\\reports\\constraint_study\\constraint_activation.md"
+    }
+  }
+}
