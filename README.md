@@ -843,6 +843,11 @@ that level of numerical noise.
 
 ## 13. Next steps for a journal version
 
+The current XFOIL-only scope is intended for an arXiv preprint or an
+engineering conference paper. The CFD and experimental work below is the plan
+for a journal extension; the optimization code does not need to change to
+support it.
+
 The repository is structured so that validation can be added without changing
 the optimization code:
 
