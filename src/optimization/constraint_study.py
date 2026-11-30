@@ -205,7 +205,7 @@ def aggregate_constraint_study(summary: pd.DataFrame) -> pd.DataFrame:
 
 
 def compare_bo_vs_random(summary: pd.DataFrame) -> pd.DataFrame:
-
+    rows = []
     for label, group in summary.groupby("constraint_label", sort=False):
         comparison = compare_methods(
             group,
