@@ -1,10 +1,3 @@
-"""Run one constrained Bayesian-optimization seed.
-
-The script loads the fixed DOE, fits the objective and pitching-moment GP
-surrogates, proposes candidates with constrained expected improvement, and
-writes the XFOIL evaluation history to CSV.
-"""
-
 from __future__ import annotations
 
 import argparse

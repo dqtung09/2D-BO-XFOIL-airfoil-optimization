@@ -1,0 +1,575 @@
+{
+  "literature_cutoff": "2026-11-30",
+  "plotting_plan": [
+    {
+      "figure_id": "fig_framework_overview",
+      "title": "Framework Overview",
+      "plot_type": "diagram",
+      "data_source": "idea.md",
+      "objective": "Block diagram of the proposed workflow: an 8-D CST design vector is screened by cheap geometry feasibility checks, evaluated with XFOIL at alpha_d = 4 deg, used to refit two independent Gaussian-process surrogates for J = -L/D and Cm, and scored by constrained expected improvement; side branches show the proposal-distribution activation diagnostic and the fixed-lift/endurance translation.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig_ld_vs_cm",
+      "title": "Evaluated Designs in the L/D-Cm Plane",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Scatter plot of all evaluated designs in the L/D-Cm plane, colored by policy and constraint level, with the Cm >= -0.03 and Cm >= -0.025 limits marked and the infeasible region shaded; highlights that the baseline BO policy drifts to more negative pitching moments while random search stays near the incumbent.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig_constraint_activation",
+      "title": "Constraint Activation Across DOE, BO, and Random Search",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Two-panel chart: (a) grouped line plot of the fraction of DOE, baseline BO, and baseline random proposals satisfying each candidate Cm limit; (b) grouped bar chart of feasibility under each study's own limit. Shows 100% DOE feasibility but only 16% baseline-BO feasibility at Cm >= -0.03.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_constraint_tradeoff",
+      "title": "Cost of Tightening the Pitching-Moment Constraint",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Line plot with error bars of mean best feasible L/D versus Cm limit for BO and random search, with the DOE incumbent at 62.2513; annotates 65.99, 64.60, and 63.04 for the three limits and shows the monotone cost of tightening the constraint.",
+      "aspect_ratio": "3:2"
+    },
+    {
+      "figure_id": "fig_constraint_convergence",
+      "title": "Best-So-Far Convergence Under the Constraint Ladder",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Two-panel line plot of best-so-far L/D versus XFOIL evaluation for BO and random search at the three Cm limits, with mean and min-max bands; shows the BO gain shrinking as the limit tightens and random search never beating the incumbent.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_fixed_cl_polar",
+      "title": "Fixed-Lift Drag Polars",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Line plot of drag polars Cd versus Cl for the DOE incumbent and the three optimized sections, with the fixed-lift target Cl0 = 0.6194 marked; illustrates the fixed-lift re-evaluation used for trim-point feasibility and endurance translation.",
+      "aspect_ratio": "3:2"
+    },
+    {
+      "figure_id": "fig_endurance_sensitivity",
+      "title": "Battery-Endurance Sensitivity to the Drag Budget",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Two-panel line plot of battery-endurance gain versus profile-drag share f_p for fixed-angle and fixed-lift section gains at the three Cm limits; shows order-1% gains and makes the 10%-20% claim boundary explicit.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_tier1_gp_validation",
+      "title": "Gaussian-Process Cross-Validation",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Two-panel scatter plot of predicted versus actual values from repeated five-fold GP cross-validation for the objective -L/D and for Cm, annotated with R^2 and RMSE; supports the surrogate-accuracy claim.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_final_comparison_overlay",
+      "title": "Geometry and Drag-Polar Comparison",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Two-panel line plot comparing the seed airfoil, the best DOE design, and the best BO design: left panel shows geometry y/c versus x/c, right panel shows the drag polar Cd versus Cl; provides qualitative evidence for the shape change and polar shift.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_tier1_convergence",
+      "title": "Canonical Tier 1 Convergence",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Line plot of best-so-far L/D versus evaluation number for BO and random search at the non-binding Cm >= -0.10 limit, with min-max band and the DOE incumbent; documents the canonical Tier 1 run.",
+      "aspect_ratio": "3:2"
+    },
+    {
+      "figure_id": "fig_tier1_final_ld",
+      "title": "Canonical Tier 1 Per-Seed Final L/D",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Scatter plot of per-seed final best feasible L/D for BO and random search at the non-binding limit, with mean and standard deviation annotated; shows the seed spread behind 65.99 +/- 0.54.",
+      "aspect_ratio": "3:2"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Low-Reynolds-number UAV sections near Re = 200,000 operate in a regime where laminar separation, transition, and moderate camber interact strongly. A high section L/D at cruise is valuable only if the section also satisfies a pitching-moment bound that keeps the aircraft trimable, and each aerodynamic evaluation is an expensive XFOIL solve.",
+      "problem_gap_hypothesis": "Constrained surrogate-optimization studies usually judge whether a limit is active from the initial DOE or from final designs. This misses the case where every DOE point satisfies a Cm limit but most of the optimizer's proposals violate it: at Cm >= -0.03, the 40-point DOE is 100% feasible while only 8/50 baseline BO proposals are. A second gap is the translation from section to aircraft: fixed-angle L/D gains are often reported as endurance gains without fixed-lift re-evaluation or a profile-drag-share accounting.",
+      "search_directions": [
+        "Find highly cited papers establishing the operational impact of low-Reynolds-number airfoil performance, laminar separation, and trim on small UAV endurance.",
+        "Search for published surveys or review articles on surrogate-assisted aerodynamic shape optimization and Bayesian optimization for expensive engineering design.",
+        "Identify foundational papers establishing Gaussian-process surrogate modeling, expected improvement, and constrained Bayesian optimization.",
+        "Find foundational and review papers on low-Reynolds-number airfoil design, natural laminar flow, and XFOIL-based analysis at Re around 200,000.",
+        "Find papers documenting the gap between section-level aerodynamic gains and aircraft-level endurance or range, including profile-drag-share and fixed-lift trim arguments.",
+        "Identify benchmark or reproducibility papers on constrained black-box optimization and evaluation-budget fairness.",
+        "Find papers on class-shape transformation (CST) parameterization and its use in airfoil design-space optimization."
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Investigate three clusters, each tied to a distinct limitation that the proposed diagnostic and constraint ladder address. All searches must stop at the 2026-11-30 literature cutoff. Do not introduce new competitors to beat: the only executed baselines are equal-budget random search and the baseline BO policy at Cm >= -0.10, and all quantitative comparisons must stay inside experimental_log.md.",
+      "subsections": [
+        {
+          "subsection_title": "2.1 Gaussian-Process Surrogate-Assisted Aerodynamic Shape Optimization",
+          "methodology_cluster": "Kriging/GP surrogates, efficient global optimization, and Bayesian optimization for airfoil and wing shape design",
+          "sota_investigation_mission": "Identify peer-reviewed studies published no later than 2026-11-30 that use GP or Kriging surrogates with EI/BO for airfoil or wing shape optimization, especially at low Reynolds number. For each, record the design variables (CST, B-spline, Hicks-Henne), the evaluation budget in CFD or XFOIL calls, whether a pitching-moment or trim constraint is imposed, and whether constraint activity is analyzed on proposals or only on final designs.",
+          "limitation_hypothesis": "These studies typically optimize L/D or drag at a fixed angle, impose constraints through penalties or post-hoc filters, and report feasibility only for final designs. They therefore do not reveal whether the acquisition policy systematically proposes infeasible designs, which is exactly the failure mode observed when a Cm limit is 100% feasible on the DOE but only 16% of baseline BO proposals satisfy it.",
+          "limitation_search_queries": [
+            "Gaussian process surrogate airfoil shape optimization low Reynolds number laminar",
+            "Kriging efficient global optimization airfoil drag constrained pitching moment",
+            "Bayesian optimization aerodynamic shape design evaluation budget CFD",
+            "surrogate-assisted UAV airfoil optimization CST"
+          ],
+          "bridge_to_our_method": "We fit two independent GP surrogates for J and Cm, use constrained expected improvement with a geometry filter, and audit the proposal distribution with A_DOE and A_BO instead of reporting only final-design feasibility."
+        },
+        {
+          "subsection_title": "2.2 Constrained Bayesian Optimization and Feasibility-Aware Acquisition",
+          "methodology_cluster": "Constrained EI, probability of feasibility, penalty-based and trust-region constrained Bayesian optimization",
+          "sota_investigation_mission": "Identify canonical and recent constrained BO methods published no later than 2026-11-30: constrained EI, probability of feasibility, expected feasibility, penalty-based BO, and trust-region or interior-point variants. Record the benchmark functions, whether constraints are analytic or expensive, and how feasibility is summarized (global rate, final recommendation, or proposal-level).",
+          "limitation_hypothesis": "Constrained BO is mostly validated on synthetic or cheap constraints and reports a single global feasibility rate; it rarely separates DOE feasibility from proposal-distribution feasibility. This obscures the case where a physical limit is invisible in the initial design but strongly binding on the optimizer, and it makes equal-budget studies hard to compare.",
+          "limitation_search_queries": [
+            "constrained expected improvement probability of feasibility Bayesian optimization",
+            "Bayesian optimization inequality constraints expensive engineering design",
+            "feasibility-aware acquisition function constrained black-box benchmark",
+            "penalty-based Bayesian optimization constrained optimization convergence"
+          ],
+          "bridge_to_our_method": "We formalize constraint activation as a property of the proposal distribution, classify limits as inactive, genuinely binding, or globally restrictive, and quantify the L/D cost of tightening a physical Cm limit under an equal evaluation budget."
+        },
+        {
+          "subsection_title": "2.3 Low-Reynolds-Number Airfoil Design and Aircraft-Level Translation",
+          "methodology_cluster": "XFOIL and RANS airfoil optimization, CST parameterization, natural laminar flow, and section-to-aircraft endurance translation",
+          "sota_investigation_mission": "Identify low-Re airfoil design and optimization studies published no later than 2026-11-30, including XFOIL-based and RANS-based shape optimization, CST parameterizations, natural-laminar-flow sections, and UAV airfoil studies. Record the design point or points, whether Cm or trim is constrained, the validation level (XFOIL, RANS, wind tunnel), and whether section L/D gains are translated to aircraft endurance at fixed lift.",
+          "limitation_hypothesis": "Most low-Re airfoil optimizations are single-point, fixed-angle L/D maximizations that omit a pitching-moment or trim constraint and report section gains as if they were aircraft gains. They rarely re-evaluate at fixed lift or attribute only the profile-drag share to the shape change, so a 6% section gain can be misread as a 6% endurance gain.",
+          "limitation_search_queries": [
+            "low Reynolds number airfoil optimization XFOIL laminar separation bubble",
+            "UAV airfoil design pitching moment trim constraint",
+            "class-shape transformation CST airfoil shape optimization",
+            "airfoil lift-to-drag gain aircraft endurance profile drag share"
+          ],
+          "bridge_to_our_method": "We enforce a Cm bound, re-evaluate every optimized section at the incumbent trim lift coefficient, and convert section gains to class-level endurance with an explicit profile-drag share, reporting order-1% gains rather than 10%-20%."
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "Abstract",
+      "subsections": [
+        {
+          "subsection_title": "Abstract - Problem and Method",
+          "content_bullets": [
+            "State the low-Reynolds-number UAV setting (Re = 200,000, M = 0, alpha_d = 4 deg), the objective J = -L/D, and the pitching-moment limit Cm >= c_min as a trim constraint.",
+            "Define the gap: constraint activation is usually judged on the DOE, but it is a property of the optimizer's proposal distribution; introduce A_DOE(c) and A_BO(c).",
+            "Name the method: 8-D CST geometry, two independent ARD Matern 5/2 GP surrogates, constrained expected improvement, a common 40-point LHS DOE, ten paired seeds, and the three-level ladder c_min in {-0.10, -0.03, -0.025}.",
+            "State that the study is XFOIL-only and single-point at alpha_d = 4 deg."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "Abstract - Results and Claim Boundary",
+          "content_bullets": [
+            "Report A_DOE(-0.03) = 1.00 (40/40) versus A_BO(-0.03) = 0.16 (8/50), and the 87.5% versus 2% contrast at -0.025.",
+            "Report mean best feasible L/D 65.9868 +/- 0.5412, 64.5980 +/- 0.2399, and 63.0441 +/- 0.3218; paired BO-minus-random advantages 3.7355, 2.3467, and 0.7929 L/D units; Wilcoxon p = 0.001953 floor.",
+            "Report fixed-lift section gains 3.2845%, 2.0140%, and 1.2895%; at f_p = 0.5 the endurance gains are 1.616%, 0.997%, and 0.641%.",
+            "State the claim boundary: airfoil shape alone supports order-1% endurance, not 10%-20%; no multi-point 2-5 deg results and no CFD or wind-tunnel validation. Keep the abstract at or below 250 words, with no citations and no figure or table references."
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "3. Problem Formulation and Methodology",
+      "subsections": [
+        {
+          "subsection_title": "3.1 Constrained Airfoil Design Problem",
+          "content_bullets": [
+            "Define the normalized design vector z in [0,1]^8 and its linear map to the eight CST coefficients; reproduce the coefficient bounds table from idea.md Section 1.",
+            "Formalize the single-point problem: minimize J(z) = -Cl(z)/Cd(z) at alpha = alpha_d = 4.0 deg, subject to g_c(z) = Cm(z) - c_min >= 0, with c_min in {-0.10, -0.03, -0.025}.",
+            "Define A_DOE(c) and A_BO(c) exactly as in idea.md H1, and introduce the three-way classification inactive / genuinely binding / globally restrictive.",
+            "State the fixed design condition Re = 200,000, M = 0 and the single-point scope; defer the 2-5 deg envelope to Section 6.4."
+          ],
+          "citation_hints": [
+            "Kulfan (Universal Parametric Geometry Representation Method)",
+            "Drela (XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils)",
+            "research paper or technical report introducing 'lift-to-drag ratio'",
+            "research paper or technical report introducing 'pitching-moment coefficient'",
+            "research paper or technical report introducing 'aerodynamic lift and drag coefficients'"
+          ]
+        },
+        {
+          "subsection_title": "3.2 CST Geometry Representation and Design Space",
+          "content_bullets": [
+            "Write the CST camber and thickness equations from idea.md Section 1 with n_c = 2 and n_t = 4, and the upper/lower surface reconstruction y^+/- = y_c +/- y_t/2.",
+            "Specify 160 cosine-spaced coordinates, a closed trailing edge, and a leading edge that reaches x = 0.",
+            "List the physical coefficient bounds for a_0 through a_2 and b_0 through b_4, and explain that the box bounds are part of the design-space definition, not a numerical detail.",
+            "Flag that several optimized designs sit on these bounds, so the CST family is a strong prior; quantify this in Section 5.6."
+          ],
+          "citation_hints": [
+            "Kulfan (Universal Parametric Geometry Representation Method)",
+            "research paper or technical report introducing 'Bernstein polynomial basis'"
+          ]
+        },
+        {
+          "subsection_title": "3.3 Geometry Feasibility Screening",
+          "content_bullets": [
+            "State the cheap geometry filter applied before any XFOIL call: 0.06 <= t_max <= 0.12, t_min >= -1e-6, R_LE >= 0.006, finite coordinates, a closed trailing edge, and a leading edge at x = 0.",
+            "Define t_max and t_min from the thickness distribution and R_LE as a least-squares circle fit to coordinates with x < 0.03.",
+            "Explain that the filter removes candidates that would fail the structural or manufacturing interpretation of the section before an XFOIL solve is spent."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.4 Aerodynamic Evaluation with XFOIL",
+          "content_bullets": [
+            "Specify XFOIL 6.99 at Re = 200,000, M = 0, an angle sweep from 0 to 4 deg in 1 deg steps, an iteration limit of 300, and a 30 s timeout.",
+            "Extract the design point at exactly alpha = 4.0 deg with tolerance 1e-3 deg; mark a candidate as failed if the angle is absent, with no fallback interpolation.",
+            "Return Cl, Cd, and Cm and define the objective J = -Cl/Cd at alpha_d; state that the XFOIL result is a computational reference, not experimental validation."
+          ],
+          "citation_hints": [
+            "Drela (XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils)",
+            "research paper or technical report introducing 'e^N transition model'"
+          ]
+        },
+        {
+          "subsection_title": "3.5 Gaussian-Process Surrogates",
+          "content_bullets": [
+            "Specify two independent GPs fitted to the 40-point DOE, one for J = -L/D and one for Cm.",
+            "Write the anisotropic ARD Matern nu = 5/2 kernel from idea.md Section 4, including the constant amplitude and white-noise term.",
+            "Describe MAP hyperparameter fitting with log-normal priors log ell_j ~ N(0,1^2) and log sigma_n ~ N(log 1e-6, 2^2), ten restarts, normalized targets, and a small nugget.",
+            "Report the repeated five-fold cross-validation protocol (five repeats) and the metrics R^2, RMSE, MAE, and standardized residuals; state that CV measures interpolation within the DOE, not extrapolation to proposals."
+          ],
+          "citation_hints": [
+            "Rasmussen and Williams (Gaussian Processes for Machine Learning)",
+            "research paper or technical report introducing 'Matern covariance function'",
+            "research paper or technical report introducing 'automatic relevance determination'",
+            "research paper or technical report introducing 'maximum a posteriori estimation'",
+            "research paper or technical report introducing 'coefficient of determination (R-squared)'",
+            "research paper or technical report introducing 'root mean square error (RMSE)'",
+            "research paper or technical report introducing 'mean absolute error (MAE)'"
+          ]
+        },
+        {
+          "subsection_title": "3.6 Constrained Expected Improvement",
+          "content_bullets": [
+            "Write the EI expression from idea.md Section 5 with exploration parameter xi = 1e-3, and the probability-of-feasibility expression P_f(z) = Phi((mu_Cm(z) - c_min)/s_Cm(z)).",
+            "Define the constrained acquisition alpha_CEI(z) = EI(z) P_f(z) 1[z in G], where G is the cheap geometry-feasible set.",
+            "Describe candidate generation: 2048 uniform points in [0,1]^8, the top 20 refined with bounded L-BFGS-B, and a minimum Euclidean separation of 0.01 from every previously evaluated design.",
+            "State that a candidate is added to the training set only if the geometry, XFOIL, and exact-angle checks all pass; the GP is refitted after every new evaluation."
+          ],
+          "citation_hints": [
+            "Jones et al. (Efficient Global Optimization of Expensive Black-Box Functions)",
+            "Gardner et al. (Bayesian Optimization with Inequality Constraints)",
+            "research paper or technical report introducing 'probability of feasibility'",
+            "Byrd et al. (A Limited Memory Algorithm for Bound Constrained Optimization)"
+          ]
+        },
+        {
+          "subsection_title": "3.7 Constraint-Activation Diagnostic",
+          "content_bullets": [
+            "Formalize the counterfactual diagnostic: re-screen the DOE and the baseline BO and random-search proposals from the c_min = -0.10 study against each tighter limit c.",
+            "Define the three classifications and their operational thresholds: inactive when A_DOE(c) is approximately 1 and A_BO(c) is approximately 1; genuinely binding when A_DOE(c) is approximately 1 but A_BO(c) is much less than 1; globally restrictive when A_DOE(c) < 1.",
+            "Contrast A_BO(c) with the final-design feasibility rate and explain why the former separates constraint difficulty from optimizer behavior."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.8 Fixed-Lift Re-Evaluation and Endurance Translation",
+          "content_bullets": [
+            "Define the fixed-lift re-evaluation at the DOE incumbent lift coefficient Cl0 = 0.6194: alpha* = Cl^{-1}(Cl0), Cd* = Cd(alpha*), and (L/D)* = Cl0/Cd*.",
+            "Define the fixed-lift gain epsilon_cl = (L/D)*/(L/D)_inc - 1 and the profile-drag reduction epsilon_p = epsilon_air/(1 + epsilon_air).",
+            "Define the aircraft-level gain epsilon_ac = f_p epsilon_p/(1 - f_p epsilon_p) and the battery saving epsilon_ac/(1 + epsilon_ac), with f_p in {0.40, 0.50, 0.60}.",
+            "State the assumptions: fixed weight, cruise speed, battery energy, and propulsive efficiency; f_p values are class estimates, not size-specific predictions."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'Breguet endurance equation'",
+            "research paper or technical report introducing 'profile drag share of total drag'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "4. Experimental Setup",
+      "subsections": [
+        {
+          "subsection_title": "4.1 Design of Experiments and Evaluation Budget",
+          "content_bullets": [
+            "Specify the 40-point Latin hypercube DOE in [0,1]^8 generated with seed 0; report the geometry and aerodynamic ranges from experimental_log.md Table 2.1 (t_max 0.077953-0.099462, R_LE 0.017851-0.021310, Cl 0.4988-0.6194, Cd 0.00977-0.01191, Cm -0.0298 to -0.0039, L/D 43.098-62.251).",
+            "State that the same 40 designs are used for every method, constraint level, and seed, and that all 40 passed geometry checks and produced valid XFOIL polars at exactly 4.0 deg.",
+            "Specify the budget: five new XFOIL evaluations per seed, ten seeds (0-9), 45 evaluations per run, and the same geometry filter and 0.01 separation radius for random search.",
+            "Identify the incumbent: the best DOE design with L/D = 62.2513, Cl = 0.6194, Cd = 0.00995, and Cm = -0.0250."
+          ],
+          "citation_hints": [
+            "McKay et al. (A Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code)",
+            "Bergstra and Bengio (Random Search for Hyper-Parameter Optimization)",
+            "Drela (XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils)"
+          ]
+        },
+        {
+          "subsection_title": "4.2 Baselines and Constraint Ladder",
+          "content_bullets": [
+            "Describe the equal-budget random-search baseline: same DOE, same geometry filter, same 0.01 minimum separation, and the same five XFOIL evaluations per seed.",
+            "Describe the baseline BO policy at Cm >= -0.10 and its role as the reference for the activation diagnostic and the cost of tightening.",
+            "Define the three-level constraint ladder c_min in {-0.10, -0.03, -0.025} and the rationale: non-binding baseline, primary binding case, and stress case near the edge of the DOE Cm distribution.",
+            "State that the study driver writes only study-local artefacts so the canonical Tier 1 result is not overwritten."
+          ],
+          "citation_hints": [
+            "Jones et al. (Efficient Global Optimization of Expensive Black-Box Functions)",
+            "Gardner et al. (Bayesian Optimization with Inequality Constraints)",
+            "Bergstra and Bengio (Random Search for Hyper-Parameter Optimization)"
+          ]
+        },
+        {
+          "subsection_title": "4.3 Metrics and Statistical Analysis",
+          "content_bullets": [
+            "Define the primary statistic: mean best feasible L/D across ten seeds, with feasibility at Cm >= c_min and alpha_d = 4.0 deg.",
+            "List the secondary metrics: percentage improvement over the incumbent, proposal feasibility rate, number of seeds with an improvement, and runtime.",
+            "Describe the paired protocol: BO and random search paired by seed; report mean, standard deviation, median, minimum, maximum, and a 95% percentile bootstrap CI with 10,000 resamples.",
+            "Name the three tests: two-sided Wilcoxon signed-rank, paired t-test, and two-sided Mann-Whitney U; state the ten-pair Wilcoxon floor of p = 0.001953."
+          ],
+          "citation_hints": [
+            "Wilcoxon (Individual Comparisons by Ranking Methods)",
+            "Mann and Whitney (On a Test of Whether One of Two Random Variables is Stochastically Larger than the Other)",
+            "Efron (Bootstrap Methods: Another Look at the Jackknife)",
+            "research paper or technical report introducing 'paired t-test'",
+            "research paper or technical report introducing 'percentile bootstrap confidence interval'"
+          ]
+        },
+        {
+          "subsection_title": "4.4 Implementation and Reproducibility",
+          "content_bullets": [
+            "List the implementation stack: Python 3.14.5, NumPy, pandas, SciPy, scikit-learn, and Matplotlib, with OpenBLAS restricted to one thread for deterministic linear algebra.",
+            "Describe the XFOIL subprocess wrapper that writes coordinates and parses polars, the study driver, and the analysis modules for paired tests and bootstrap intervals.",
+            "State the reproducibility package: code, 40-point DOE, ten-seed histories, study manifest, figures, and an 83-test suite that runs without XFOIL.",
+            "Record the study provenance: constraint ladder at git commit ca42fe0 and canonical Tier 1 at commit 11a32b4; note that XFOIL is required to regenerate aerodynamic data."
+          ],
+          "citation_hints": [
+            "Harris et al. (Array programming with NumPy)",
+            "McKinney (Data Structures for Statistical Computing in Python)",
+            "Virtanen et al. (SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python)",
+            "Pedregosa et al. (Scikit-learn: Machine Learning in Python)",
+            "Hunter (Matplotlib: A 2D Graphics Environment)",
+            "research paper or technical report introducing 'OpenBLAS'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "5. Results and Discussion",
+      "subsections": [
+        {
+          "subsection_title": "5.1 Surrogate Model Quality",
+          "content_bullets": [
+            "Report GP cross-validation for J = -L/D: R^2 = 0.976037 +/- 0.002794, RMSE = 0.752041, MAE = 0.526442, standardized residual mean 0.073053 and SD 0.907765.",
+            "Report GP cross-validation for Cm: R^2 = 0.997548 +/- 0.000353, RMSE = 0.000356884, MAE = 0.000288515, standardized residual mean -0.023195 and SD 0.780603.",
+            "State that no objective or Cm length scale sat at either bound of [0.01,100], no dimension was inactive, and the fitted length scales were [5.3204,1.4722,3.4977,2.5915,1.6741,1.9189,5.2348,4.5966] for J and [8.3997,3.9709,3.6963,7.7342,12.6447,7.3188,6.1616,11.4512] for Cm.",
+            "Note the objective and Cm noise levels (9.9744e-7 and 9.6673e-7) and the caveat that CV measures interpolation within the DOE, not extrapolation to BO proposals.",
+            "Refer to Appendix Figure A1 for parity plots and Table 2 for the metric summary."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'coefficient of determination (R-squared)'",
+            "research paper or technical report introducing 'root mean square error (RMSE)'",
+            "research paper or technical report introducing 'mean absolute error (MAE)'"
+          ]
+        },
+        {
+          "subsection_title": "5.2 Constraint Activation: DOE Feasibility Versus Optimizer Proposals",
+          "content_bullets": [
+            "Report the activation table: at -0.10, A_DOE = A_BO = A_random = 1.00; at -0.03, A_DOE = 1.00 (40/40), A_BO = 0.160 (8/50), A_random = 0.980 (49/50); at -0.025, A_DOE = 0.875 (35/40), A_BO = 0.020 (1/50), A_random = 0.940 (47/50).",
+            "Classify -0.03 as genuinely binding and -0.025 as globally restrictive; explain why a DOE-only screen would call -0.03 inactive.",
+            "Report that the baseline BO policy drifts to a mean best Cm of -0.0343, outside the primary limit, while random search stays near the incumbent and appears more constraint-compliant without being a better optimizer.",
+            "Use the L/D-Cm scatter to show the separation between the feasible high-L/D region and the infeasible proposals; reference Figures 2 and 3."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "5.3 Cost of Tightening the Pitching-Moment Limit",
+          "content_bullets": [
+            "Report the ladder: mean best feasible L/D 65.9868 +/- 0.5412, 64.5980 +/- 0.2399, and 63.0441 +/- 0.3218 at -0.10, -0.03, and -0.025.",
+            "Report percentage improvements over the incumbent 6.0007%, 3.7697%, and 1.2737%, and paired BO-minus-random advantages 3.7355 [3.4409,4.0660], 2.3467 [2.1942,2.4984], and 0.7929 [0.6170,0.9939] L/D units, with 10/10 seed wins and Wilcoxon p = 0.001953 at every level.",
+            "Report the cost of tightening: -1.3888 [-1.8159,-1.0070] from -0.10 to -0.03 and -2.9426 [-3.2702,-2.6078] from -0.10 to -0.025; note that all ten paired differences are negative.",
+            "Note the search behavior: at -0.03, 8/10 seeds select their best design at iteration 1; at -0.025, the best design appears at iterations 2-4 in every seed; report runtimes 18.25-23.62 s for BO versus 2.03-2.87 s for random search.",
+            "Refer to Figures 4 and 5; note that the best seed 66.7423 is not the headline, the ten-seed mean is."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "5.4 Fixed-Lift Re-Evaluation and Trim-Point Feasibility",
+          "content_bullets": [
+            "Report the fixed-lift results: mean trim angle 3.7695, 3.8466, and 4.0076 deg; mean Cm at fixed lift -0.0351, -0.0305, and -0.0249; mean fixed-lift L/D 64.2959 +/- 0.6682, 63.5050 +/- 0.1860, and 63.0540 +/- 0.3256.",
+            "Report fixed-lift L/D gains 3.2845%, 2.0140%, and 1.2895%, and fixed-lift Cd changes -3.1707%, -1.9735%, and -1.2707%.",
+            "Report fixed-lift Cm feasibility 10/10, 1/10, and 9/10; emphasize that the primary design is marginal at the trim point even though it satisfies the constraint at alpha_d = 4 deg.",
+            "Use the drag polars to show why the fixed-lift gain is smaller than the fixed-angle gain for the looser limits; reference Figure 6."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'trim lift coefficient'"
+          ]
+        },
+        {
+          "subsection_title": "5.5 Aircraft-Endurance Translation and the Negative Result",
+          "content_bullets": [
+            "Report fixed-angle endurance gains at f_p = 0.5: 2.9129%, 1.8500%, and 0.6328%; fixed-lift endurance gains: 1.6157%, 0.9970%, and 0.6406%; fixed-lift battery savings: 1.5900%, 0.9871%, and 0.6365%.",
+            "Report the f_p = 0.40 and 0.60 ranges from experimental_log.md Table 2.14 (for example, fixed-lift endurance 1.2884%-1.9452% at -0.10, 0.7960%-1.1987% at -0.03, and 0.5118%-0.7697% at -0.025).",
+            "Show the arithmetic of the 10%-20% claim: at f_p = 0.5, a 10% endurance gain requires epsilon_p = 18.18% and a 20% gain requires 33.33%, versus measured fixed-lift profile-drag reductions of 3.17%, 1.97%, and 1.27%.",
+            "Conclude that airfoil shape alone supports order-1% endurance, not 10%-20%; state that the target is a system-level problem involving wing induced drag, propulsion efficiency, and mission profile.",
+            "Reference Figure 7."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'Breguet endurance equation'",
+            "research paper or technical report introducing 'profile drag share of total drag'"
+          ]
+        },
+        {
+          "subsection_title": "5.6 Design-Space Behavior and Bound-Active Optima",
+          "content_bullets": [
+            "Report the best-geometry table by constraint level: t_max, R_LE, Cl, Cd, Cm, and L/D means and standard deviations from experimental_log.md Table 2.11.",
+            "Report CST bound activity: at -0.10, z1, z2, and z5 at the upper bound in 10/10 seeds, z3 and z7 at the lower bound in 10/10, z0 upper in 8/10, and z6 upper in 6/10; at -0.03, z0, z5, and z7 at a bound in 10/10, z3 lower in 10/10, and z6 upper in 9/10; at -0.025, z0 upper in 10/10, z7 lower in 9/10, and z5 upper in 8/10.",
+            "State that the geometry constraints are slack in the final designs, so the binding limits are the CST box bounds, not t_max, t_min, or R_LE.",
+            "Conclude that the reported optima are conditional on the CST family and its bounds, not global optima over all airfoil shapes; refer to Appendix Figure A2 for the geometry and polar comparison."
+          ],
+          "citation_hints": [
+            "Kulfan (Universal Parametric Geometry Representation Method)"
+          ]
+        },
+        {
+          "subsection_title": "5.7 Discussion: Benchmarking and Design Implications",
+          "content_bullets": [
+            "Synthesize the diagnostic as a reusable benchmark metric: two studies with the same nominal Cm threshold can reach different conclusions because their DOE, acquisition function, or search space places different fractions of proposals near the boundary.",
+            "State the design guidance: for tight pitching-moment margins, enforce the constraint at the trim condition or over the 2-5 deg envelope, not only at alpha_d = 4 deg.",
+            "Discuss the negative endurance result as a contribution: it defines what an airfoil study can and cannot deliver and motivates a system-level follow-on.",
+            "List the follow-on experiments implied by the results: multi-point Cm over 2-5 deg, expanded CST bounds or curvature and aft-loading constraints, CMA-ES and penalty-based BO baselines, and RANS or wind-tunnel validation."
+          ],
+          "citation_hints": [
+            "Hansen and Ostermeier (Completely Derandomized Self-Adaptation in Evolution Strategies)",
+            "research paper or technical report introducing 'penalty-based constrained Bayesian optimization'",
+            "research paper or technical report introducing 'multi-point airfoil optimization'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "6. Limitations and Threats to Validity",
+      "subsections": [
+        {
+          "subsection_title": "6.1 Aerodynamic Model and Validation Scope",
+          "content_bullets": [
+            "State the aerodynamic scope: two-dimensional XFOIL 6.99 only; no RANS, LES, wind-tunnel, or flight data; XFOIL's transition closure is not validated here.",
+            "State that the E387 and SD7003 polars at Re = 150,000 are XFOIL reference data for workflow checking, not experimental validation of the Re = 200,000 designs.",
+            "List the unvaried sensitivities: transition amplification, roughness, compressibility, and off-design stall margin."
+          ],
+          "citation_hints": [
+            "Drela (XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils)",
+            "research paper or technical report introducing 'e^N transition model'",
+            "research paper or technical report introducing 'E387 airfoil'",
+            "research paper or technical report introducing 'SD7003 airfoil'"
+          ]
+        },
+        {
+          "subsection_title": "6.2 Geometry Family and Bound-Active Optima",
+          "content_bullets": [
+            "State that the 8-D CST family and its box bounds define the search space; several optimized designs sit on those bounds, so the results are conditional on the family.",
+            "Report that the geometry constraints t_max, t_min, and R_LE are slack in the final designs, so the active limits are the CST bounds.",
+            "Recommend expanded bounds or curvature and aft-loading constraints before interpreting the result as a shape optimum."
+          ],
+          "citation_hints": [
+            "Kulfan (Universal Parametric Geometry Representation Method)"
+          ]
+        },
+        {
+          "subsection_title": "6.3 Statistical Resolution and Baseline Strength",
+          "content_bullets": [
+            "State the statistical resolution: ten seeds give a two-sided Wilcoxon floor of p = 0.001953; the study cannot resolve significance below that floor.",
+            "State the baseline limitation: random search never improved on the incumbent in five draws, so the BO advantage should be read against this lower bound, not as superiority over competitive optimizers.",
+            "List the untested baselines: CMA-ES, penalty-based BO, and EI-only; each is future work.",
+            "Note the small evaluation budget (five XFOIL evaluations per seed) and the runtime asymmetry between BO and random search."
+          ],
+          "citation_hints": [
+            "Hansen and Ostermeier (Completely Derandomized Self-Adaptation in Evolution Strategies)",
+            "research paper or technical report introducing 'penalty-based constrained Bayesian optimization'",
+            "Jones et al. (Efficient Global Optimization of Expensive Black-Box Functions)",
+            "Wilcoxon (Individual Comparisons by Ranking Methods)"
+          ]
+        },
+        {
+          "subsection_title": "6.4 Single-Point Design and Endurance Assumptions",
+          "content_bullets": [
+            "State the single-point limitation: alpha_d = 4 deg is one point in the 2-5 deg low-Re cruise envelope; a single-point Cm constraint can be marginal at the fixed-lift trim point.",
+            "State that multi-point Cm over 2-5 deg is a hypothesis (H4) and is not measured; do not report 2-5 deg results.",
+            "State the endurance assumptions: fixed weight, cruise speed, battery energy, and propulsive efficiency; f_p in [0.40,0.60] is a class estimate, not a mission simulation.",
+            "Disclose the implementation caveat: best_feasible_objective falls back to the global minimum objective when no feasible sample exists; the fallback was never triggered at the tested thresholds, but a tighter limit or a different DOE could trigger it."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'multi-point airfoil optimization'",
+            "research paper or technical report introducing 'Breguet endurance equation'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "7. Conclusion",
+      "subsections": [
+        {
+          "subsection_title": "7.1 Summary of Findings",
+          "content_bullets": [
+            "Restate the three findings with their key numbers: activation (1.00 DOE versus 0.16 BO at -0.03), the monotone ladder (65.9868, 64.5980, 63.0441), and the conservative translation (3.2845%, 2.0140%, 1.2895% fixed-lift; 1.616%, 0.997%, 0.641% endurance at f_p = 0.5).",
+            "State that BO beat equal-budget random search at all three levels with 10/10 seed wins and p = 0.001953, while the absolute advantage shrank monotonically.",
+            "State that airfoil shape alone does not support 10%-20% endurance."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "7.2 Implications and Future Work",
+          "content_bullets": [
+            "Recommend the proposal-distribution activation diagnostic as a standard reporting item for constrained surrogate optimization.",
+            "Recommend enforcing Cm at the trim condition or over the 2-5 deg envelope for tight margins, and expanding the CST bounds for a journal extension.",
+            "List the follow-on agenda: multi-point Cm, stronger baselines (CMA-ES, penalty-based BO, EI-only), RANS and wind-tunnel validation, and a mission-level endurance model."
+          ],
+          "citation_hints": [
+            "Hansen and Ostermeier (Completely Derandomized Self-Adaptation in Evolution Strategies)",
+            "research paper or technical report introducing 'multi-point airfoil optimization'",
+            "research paper or technical report introducing 'RANS-based airfoil optimization'"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "Appendix A. Supplementary Results and Reproducibility",
+      "subsections": [
+        {
+          "subsection_title": "A.1 Per-Seed Results and Surrogate Diagnostics",
+          "content_bullets": [
+            "Provide the per-seed best feasible L/D, best Cm, best iteration, valid and failed evaluation counts, own-limit feasibility, and runtime for all three constraint levels from experimental_log.md Table 2.8.",
+            "Provide the paired BO-versus-random and tighter-versus-baseline statistics from Tables 2.9 and 2.10, including bootstrap CIs and all three p-values.",
+            "Include the GP parity plots (fig_tier1_gp_validation) and a table of R^2, RMSE, MAE, and standardized residuals."
+          ],
+          "citation_hints": [
+            "research paper or technical report introducing 'coefficient of determination (R-squared)'",
+            "research paper or technical report introducing 'root mean square error (RMSE)'",
+            "research paper or technical report introducing 'mean absolute error (MAE)'"
+          ]
+        },
+        {
+          "subsection_title": "A.2 Additional Convergence and Geometry Comparisons",
+          "content_bullets": [
+            "Include the canonical Tier 1 convergence plot (fig_tier1_convergence) and per-seed final L/D strip plot (fig_tier1_final_ld) to document the non-binding baseline.",
+            "Include the geometry and drag-polar comparison (fig_final_comparison_overlay) for the seed, best DOE, and best BO designs.",
+            "State that these figures are supplementary and do not carry a primary claim; the main-text claims are in Sections 5.2 through 5.5."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "A.3 Reproducibility Package and Test Suite",
+          "content_bullets": [
+            "Describe the archived reproducibility package: code, 40-point DOE, ten-seed histories, study manifest, figures, and the 83-test suite.",
+            "State that the test suite runs without XFOIL, while XFOIL is required to regenerate the aerodynamic data.",
+            "State that the constraint ladder can be regenerated from the archived inputs and that author-identifying repository URLs are removed in the anonymized version."
+          ],
+          "citation_hints": [
+            "Drela (XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils)",
+            "Harris et al. (Array programming with NumPy)",
+            "Virtanen et al. (SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python)",
+            "Pedregosa et al. (Scikit-learn: Machine Learning in Python)",
+            "Hunter (Matplotlib: A 2D Graphics Environment)"
+          ]
+        }
+      ]
+    }
+  ]
+}

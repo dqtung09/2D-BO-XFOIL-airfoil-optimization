@@ -1,21 +1,3 @@
-"""Run and analyse the pitching-moment constraint ladder.
-
-The script is a thin, reproducible driver around ``scripts/seed_check.py``.
-Each constraint level is written to its own directory and never touches the
-canonical Tier 1 artefacts.  After the runs finish, the per-seed summaries are
-combined into the tables and figures used by the report and the paper.
-
-Typical use
------------
-Run all three levels with ten seeds and five XFOIL evaluations per seed::
-
-    python scripts/run_constraint_study.py
-
-Reuse existing per-seed histories and regenerate only the report::
-
-    python scripts/run_constraint_study.py --skip-runs
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -43,11 +25,6 @@ from src.optimization.constraint_plots import (
     plot_ld_vs_cm,
 )
 from src.optimization.constraint_study import (
-    BASELINE_LABEL,
-    PRIMARY_LABEL,
-    STRESS_LABEL,
-    STUDY_LEVELS,
-    THRESHOLDS,
     aggregate_constraint_study,
     combine_convergence,
     combine_studies,
@@ -57,6 +34,18 @@ from src.optimization.constraint_study import (
     load_histories,
 )
 from src.optimization.data import load_data
+
+BASELINE_LABEL = "cm_-0.10"
+PRIMARY_LABEL = "cm_-0.03"
+STRESS_LABEL = "cm_-0.025"
+
+STUDY_LEVELS = (
+    (-0.10, BASELINE_LABEL, "non-binding baseline"),
+    (-0.03, PRIMARY_LABEL, "primary binding case"),
+    (-0.025, STRESS_LABEL, "stress case"),
+)
+
+THRESHOLDS = tuple(level for level, _label, _phase in STUDY_LEVELS)
 
 
 def parse_args() -> argparse.Namespace:
@@ -312,9 +301,6 @@ def generate_report(
         )
 
     combined, metadata_records = combine_studies(study_dirs)
-
-    for record in metadata_records:
-        record["directory"] = _display_path(Path(record["directory"]))
     aggregate = aggregate_constraint_study(combined)
     comparison = compare_bo_vs_random(combined)
     level_comparison = compare_constraint_levels(

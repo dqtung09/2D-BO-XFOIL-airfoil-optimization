@@ -11,7 +11,6 @@ def test_preferred_limit_is_used_when_feasible():
     assert cm_min == pytest.approx(-0.10)
 
 def test_fallback_keeps_requested_feasible_fraction():
-    # No sample satisfies the preferred limit, so the quantile fallback is used.
     y_cm = np.linspace(-1.0, -0.5, 101)
 
     cm_min = choose_cm_min(y_cm, preferred_limits=(-0.10,), min_feasible_ratio=0.25)
@@ -22,8 +21,6 @@ def test_fallback_keeps_requested_feasible_fraction():
     assert cm_min < -0.5
 
 def test_fallback_does_not_loosen_the_constraint():
-    # Regression test: quantile(y, ratio) would return a threshold with ~75 %
-    # feasible samples here, defeating the requested 25 % ratio.
     y_cm = np.linspace(-1.0, -0.5, 101)
 
     cm_min = choose_cm_min(y_cm, preferred_limits=(-0.10,), min_feasible_ratio=0.25)

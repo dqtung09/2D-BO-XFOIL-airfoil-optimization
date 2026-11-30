@@ -1,0 +1,406 @@
+{
+  "candidates": [
+    {
+      "title": "Low-Reynolds-Number Airfoils",
+      "url": "https://www.annualreviews.org/content/journals/10.1146/annurev.fl.15.010183.001255",
+      "snippet": "P. B. S. Lissaman, Annual Review of Fluid Mechanics, 1983. Foundational review of low-Reynolds-number airfoil fluid dynamics, laminar separation bubbles, and transition.",
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ]
+    },
+    {
+      "title": "Aerodynamics of Small Vehicles",
+      "url": "https://www.annualreviews.org/content/journals/10.1146/annurev.fluid.35.101101.161102",
+      "snippet": "T. J. Mueller and J. D. DeLaurier, Annual Review of Fluid Mechanics, 2003. Review of low-Reynolds-number aerodynamics for UAVs and micro air vehicles.",
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ]
+    },
+    {
+      "title": "Basic Understanding of Airfoil Characteristics at Low Reynolds Numbers (10^4–10^5)",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C034415",
+      "snippet": "J. Winslow, H. Otsuka, B. Govindarajan, I. Chopra, Journal of Aircraft, 2018. Analysis of airfoil characteristics and laminar separation at low Reynolds numbers.",
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ]
+    },
+    {
+      "title": "XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-642-84010-4_1",
+      "snippet": "M. Drela, Lecture Notes in Engineering, 1989. Introduces XFOIL viscous-inviscid interaction and e^N transition model for low-Re airfoils.",
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Systematic Airfoil Design Studies at Low Reynolds Numbers",
+      "url": "https://arc.aiaa.org/doi/10.2514/5.9781600866654.0143.0167",
+      "snippet": "M. S. Selig, A. Gopalarathnam, P. Giguere, C. A. Lyon, Progress in Astronautics and Aeronautics, 2001. Low-Re airfoil design using XFOIL and wind-tunnel data.",
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Surface Oil Flow Measurements on Several Airfoils at Low Reynolds Numbers",
+      "url": "https://arc.aiaa.org/doi/10.2514/6.2003-4067",
+      "snippet": "B. D. McGranahan and M. S. Selig, AIAA Paper 2003-4067. Low-Re wind tunnel measurements including E387 and SD7003.",
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Effect of Airfoil Characteristics and Trim Considerations on Aircraft Performance",
+      "url": "https://arc.aiaa.org/doi/10.2514/2.2804",
+      "snippet": "A. Gopalarathnam and C. W. McAvoy, Journal of Aircraft, 2001. Links airfoil pitching-moment and drag polars to aircraft trim drag and performance.",
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Range and Endurance Estimates for Battery-Powered Aircraft",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C031027",
+      "snippet": "L. W. Traub, Journal of Aircraft, 2011. Analytical range and endurance expressions for battery-powered electric aircraft.",
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Computational Analysis of the Aerodynamic Performance of a Long-Endurance UAV",
+      "url": "https://link.springer.com/article/10.5139/IJASS.2014.15.4.374",
+      "snippet": "W. Jin and Y.-G. Lee, International Journal of Aeronautical and Space Sciences, 2014. Low-Re airfoil selection and profile-drag reduction for long-endurance UAV.",
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Recent advances in surrogate-based optimization",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0376042109000049",
+      "snippet": "A. I. J. Forrester and A. J. Keane, Progress in Aerospace Sciences, 2009. Survey of Kriging, expected improvement, and surrogate-based aerospace design.",
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "Engineering Design via Surrogate Modelling: A Practical Guide",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470770801",
+      "snippet": "A. I. J. Forrester, A. Sobester, A. J. Keane, Wiley, 2008. Practical textbook on Kriging, infill criteria, and constrained surrogate optimization.",
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "State-of-the-art in aerodynamic shape optimisation methods",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1568494617306695",
+      "snippet": "S. N. Skinner and H. Zare-Behtash, Applied Soft Computing, 2018. Comprehensive review of parameterization and surrogate/gradient aerodynamic shape optimization.",
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "Machine Learning in Aerodynamic Shape Optimization",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0376042122000434",
+      "snippet": "J. Li, X. Du, J. R. R. A. Martins, Progress in Aerospace Sciences, 2022. Survey of ML and surrogate modeling in aerodynamic shape optimization.",
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "Efficient Optimization Design Method Using Kriging Model",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.6386",
+      "snippet": "S. Jeong, M. Murayama, K. Yamamoto, Journal of Aircraft, 2005. Kriging and expected improvement for airfoil aerodynamic shape optimization.",
+      "discovered_for": [
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "Aerodynamic Shape Optimization of Natural-Laminar-Flow Wing Using Surrogate-Based Approach",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.J056661",
+      "snippet": "Z.-H. Han, J. Chen, K.-S. Zhang, Z.-M. Xu, Z. Zhu, W.-P. Song, AIAA Journal, 2018. Surrogate-based optimization of natural-laminar-flow wings with Kriging.",
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Surrogate-based aerodynamic shape optimization for delaying airfoil dynamic stall using Kriging regression and infill criteria",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1270963821000638",
+      "snippet": "V. Raul and L. Leifsson, Aerospace Science and Technology, 2021. Kriging and EI airfoil optimization managing pitching moment and stall.",
+      "discovered_for": [
+        "related_work[2.1]"
+      ]
+    },
+    {
+      "title": "Efficient Data-Driven Off-Design Constraint Modeling for Practical Aerodynamic Shape Optimization",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.J062018",
+      "snippet": "J. Li, S. He, J. R. R. A. Martins, M. Zhang, B. C. Khoo, AIAA Journal, 2023. Data-driven constraint modeling and Bayesian sampling for low-Re airfoil design.",
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Universal Parametric Geometry Representation Method",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.29958",
+      "snippet": "B. M. Kulfan, Journal of Aircraft, 2008. Introduces the class-shape transformation (CST) parameterization for airfoils and aircraft components.",
+      "discovered_for": [
+        "intro.7",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Geometric Comparison of Aerofoil Shape Parameterization Methods",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.J054943",
+      "snippet": "D. A. Masters, N. J. Taylor, T. C. S. Rendall, C. B. Allen, D. J. Poole, AIAA Journal, 2017. Compares CST, B-spline, and Hicks-Henne parameterizations.",
+      "discovered_for": [
+        "intro.7",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Benchmark aerodynamic shape optimization with the POD-based CST airfoil parametric method",
+      "url": "https://www.sciencedirect.com/science/article/pii/S127096381830720X",
+      "snippet": "X. Wu, W. Zhang, X. Peng, Z. Wang, Aerospace Science and Technology, 2019. CST airfoil parameterization benchmarks in aerodynamic optimization.",
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Low-Reynolds-Number Airfoil Design Optimization Using Deep-Learning-Based Tailored Airfoil Modes",
+      "url": "https://arc.aiaa.org/doi/10.2514/1.C036700",
+      "snippet": "J. Li, M. Zhang, C. M. J. Tay, N. Liu, Y. Cui, S. C. Chew, B. C. Khoo, Journal of Aircraft, 2022. Low-Re UAV airfoil optimization.",
+      "discovered_for": [
+        "related_work[2.3]"
+      ]
+    },
+    {
+      "title": "Efficient Global Optimization of Expensive Black-Box Functions",
+      "url": "https://link.springer.com/article/10.1023/A:1008306431147",
+      "snippet": "D. R. Jones, M. Schonlau, W. J. Welch, Journal of Global Optimization, 1998. Foundational EGO and Expected Improvement paper.",
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Global Versus Local Search in Constrained Optimization of Computer Models",
+      "url": "https://projecteuclid.org/ebooks/institute-of-mathematical-statistics-lecture-notes-monograph-series/New-developments-and-applications-in-experimental-design/chapter/Global-versus-local-search-in-constrained-optimization-of-computer-models/10.1214/lnms/1215456182",
+      "snippet": "M. Schonlau, W. J. Welch, D. R. Jones, 1998. Introduces constrained expected improvement with probability of feasibility.",
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Exploration of Metamodeling Sampling Criteria for Constrained Global Optimization",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/03052150211751",
+      "snippet": "M. J. Sasena, P. Papalambros, P. Goovaerts, Engineering Optimization, 2002. Studies constrained infill sampling criteria on Kriging surrogates.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Bayesian Optimization with Inequality Constraints",
+      "url": "https://proceedings.mlr.press/v32/gardner14.html",
+      "snippet": "J. R. Gardner, M. J. Kusner, Z. E. Xu, K. Q. Weinberger, J. P. Cunningham, ICML, 2014. Constrained expected improvement using independent GP models.",
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Bayesian Optimization with Unknown Constraints",
+      "url": "https://arxiv.org/abs/1403.5607",
+      "snippet": "M. A. Gelbart, J. Snoek, R. P. Adams, UAI, 2014. Constrained Bayesian optimization under unknown expensive constraints.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "A General Framework for Constrained Bayesian Optimization using Information-based Search",
+      "url": "https://jmlr.org/papers/v17/15-616.html",
+      "snippet": "J. M. Hernandez-Lobato, M. A. Gelbart, R. P. Adams, M. W. Hoffman, Z. Ghahramani, JMLR, 2016. Predictive entropy search for constrained BO.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Modeling an Augmented Lagrangian for Blackbox Constrained Optimization",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/00401706.2015.1027067",
+      "snippet": "R. B. Gramacy, G. A. Gray, S. Le Digabel, H. K. H. Lee, P. Ranjan, G. Wells, S. M. Wild, Technometrics, 2016. Augmented Lagrangian GP optimization.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Constrained Bayesian Optimization with Noisy Experiments",
+      "url": "https://projecteuclid.org/journals/bayesian-analysis/volume-14/issue-2/Constrained-Bayesian-Optimization-with-Noisy-Experiments/10.1214/18-BA1110.full",
+      "snippet": "B. Letham, B. Karrer, G. Ottoni, E. Bakshy, Bayesian Analysis, 2019. Quasi-Monte Carlo constrained EI for noisy black-box functions.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Adaptive modeling strategy for constrained global optimization with application to aerodynamic wing design",
+      "url": "https://www.sciencedirect.com/science/article/pii/S127096381831559X",
+      "snippet": "N. Bartoli, T. Lefebvre, S. Dubreuil, R. Olivanti, R. Priem, N. Bons, J. R. R. A. Martins, J. Morlier, Aerospace Science and Technology, 2019.",
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Upper trust bound feasibility criterion for mixed constrained Bayesian optimization with application to aircraft design",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1270963820306696",
+      "snippet": "R. Priem, N. Bartoli, Y. Diouane, A. Sgueglia, Aerospace Science and Technology, 2020. Feasibility criteria for constrained aerospace BO.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Scalable Constrained Bayesian Optimization",
+      "url": "https://proceedings.mlr.press/v130/eriksson21a.html",
+      "snippet": "D. Eriksson and M. Poloczek, AISTATS, 2021. Trust-region constrained Bayesian optimization (SCBO).",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Constraint Handling in Efficient Global Optimization",
+      "url": "https://dl.acm.org/doi/10.1145/3071178.3071278",
+      "snippet": "S. Bagheri, W. Konen, M. Emmerich, T. Back, GECCO, 2017. Compares constraint-handling techniques within EGO.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Building scalable test problems for benchmarking constrained optimizers",
+      "url": "https://arxiv.org/abs/2204.00493",
+      "snippet": "P. Dufosse, N. Hansen, D. Brockhoff, P. R. Sampaio, A. Atamna, A. Auger, 2022. Constrained black-box optimization benchmarking in COCO.",
+      "discovered_for": [
+        "intro.6",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Gaussian Processes for Machine Learning",
+      "url": "https://gaussianprocess.org/gpml/",
+      "snippet": "C. E. Rasmussen and C. K. I. Williams, MIT Press, 2006. Standard textbook on Gaussian processes, Matern kernels, and ARD.",
+      "discovered_for": [
+        "intro.3"
+      ]
+    },
+    {
+      "title": "A Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1979.10489755",
+      "snippet": "M. D. McKay, R. J. Beckman, W. J. Conover, Technometrics, 1979. Introduces Latin hypercube sampling.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Random Search for Hyper-Parameter Optimization",
+      "url": "https://jmlr.org/papers/v13/bergstra12a.html",
+      "snippet": "J. Bergstra and Y. Bengio, JMLR, 2012. Equal-budget random search baseline.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "A Limited Memory Algorithm for Bound Constrained Optimization",
+      "url": "https://epubs.siam.org/doi/10.1137/0916069",
+      "snippet": "R. H. Byrd, P. Lu, J. Nocedal, C. Zhu, SIAM Journal on Scientific Computing, 1995. L-BFGS-B algorithm.",
+      "discovered_for": [
+        "intro.3"
+      ]
+    },
+    {
+      "title": "Completely Derandomized Self-Adaptation in Evolution Strategies",
+      "url": "https://direct.mit.edu/evco/article/9/2/159/892/Completely-Derandomized-Self-Adaptation-in",
+      "snippet": "N. Hansen and A. Ostermeier, Evolutionary Computation, 2001. CMA-ES algorithm.",
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "title": "Individual Comparisons by Ranking Methods",
+      "url": "https://www.jstor.org/stable/3001968",
+      "snippet": "F. Wilcoxon, Biometrics Bulletin, 1945. Wilcoxon signed-rank test.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other",
+      "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-18/issue-1/On-a-Test-of-Whether-one-of-Two-Random-Variables/10.1214/aoms/1177730491.full",
+      "snippet": "H. B. Mann and D. R. Whitney, Annals of Mathematical Statistics, 1947. Mann-Whitney U test.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Bootstrap Methods: Another Look at the Jackknife",
+      "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-7/issue-1/Bootstrap-Methods-Another-Look-at-the-Jackknife/10.1214/aos/1176344552.full",
+      "snippet": "B. Efron, Annals of Statistics, 1979. Bootstrap confidence intervals.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Array programming with NumPy",
+      "url": "https://www.nature.com/articles/s41586-020-2649-2",
+      "snippet": "C. R. Harris et al., Nature, 2020. NumPy scientific computing library.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+      "url": "https://www.nature.com/articles/s41592-019-0686-2",
+      "snippet": "P. Virtanen et al., Nature Methods, 2020. SciPy library.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Scikit-learn: Machine Learning in Python",
+      "url": "https://jmlr.org/papers/v12/pedregosa11a.html",
+      "snippet": "F. Pedregosa et al., JMLR, 2011. Scikit-learn library.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Data Structures for Statistical Computing in Python",
+      "url": "https://conference.scipy.org/proceedings/scipy2010/mckinney.html",
+      "snippet": "W. McKinney, SciPy Proceedings, 2010. pandas library.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "title": "Matplotlib: A 2D Graphics Environment",
+      "url": "https://ieeexplore.ieee.org/document/4160265",
+      "snippet": "J. D. Hunter, Computing in Science & Engineering, 2007. Matplotlib library.",
+      "discovered_for": [
+        "intro.6"
+      ]
+    }
+  ],
+  "n_before_dedup": 47,
+  "n_after_dedup": 47,
+  "n_removed": 0
+}

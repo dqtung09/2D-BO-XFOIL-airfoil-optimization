@@ -1,0 +1,22 @@
+{
+  "available": [
+    "nicefrac",
+    "microtype",
+    "url",
+    "booktabs",
+    "natbib",
+    "fontenc",
+    "lmodern"
+  ],
+  "missing": [
+    "cleveref",
+    "hyperref",
+    "times"
+  ],
+  "use_cleveref": false,
+  "use_nicefrac": true,
+  "use_microtype": true,
+  "use_t1_fontenc": true,
+  "tex_binary": "pdflatex",
+  "checked_at": "2026-11-30T11:45:28.841954"
+}

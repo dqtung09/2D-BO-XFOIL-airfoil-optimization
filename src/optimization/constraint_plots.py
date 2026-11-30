@@ -1,11 +1,3 @@
-"""Publication-ready figures for the pitching-moment constraint study.
-
-The functions in this module only consume the tidy tables produced by
-:mod:`src.optimization.constraint_study`.  They do not run XFOIL and they do
-not depend on notebook state, so the same figures can be regenerated from the
-checked-in CSV files at any time.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +16,7 @@ METHOD_LABELS = {"bo": "Bayesian optimization", "random": "Random search"}
 
 
 def format_cm_limit(cm_min: float) -> str:
-    """Format a pitching-moment limit without trailing zeros."""
+
     text = f"{float(cm_min):.3f}".rstrip("0").rstrip(".")
     return "0" if text in {"-0", ""} else text
 
@@ -34,7 +26,6 @@ def constraint_label(cm_min: float) -> str:
 
 
 def _ordered_levels(values: Iterable[float]) -> list[float]:
-    """Return limits from the loosest (baseline) to the tightest (stress)."""
     return sorted({float(value) for value in values})
 
 
@@ -75,7 +66,6 @@ def plot_constraint_tradeoff(
     incumbent_ld: Optional[float] = None,
     phase_labels: Optional[Dict[float, str]] = None,
 ) -> Path:
-    """Mean best feasible L/D versus the tightening Cm limit."""
     required = {"cm_min", "method", "mean", "std", "n_seeds"}
     missing = required.difference(aggregate.columns)
 
@@ -183,7 +173,6 @@ def plot_constraint_convergence(
     path: Path,
     incumbent_ld: Optional[float] = None,
 ) -> Path:
-    """Best-so-far feasible L/D for BO and random search at every limit."""
     required = {"cm_min", "method", "iteration", "best_ld"}
     missing = required.difference(curves.columns)
 
@@ -243,28 +232,6 @@ def plot_constraint_convergence(
 
     axes[0].set_ylabel("Best feasible L/D")
     axes[0].legend(loc="upper left", fontsize=8.5, frameon=True)
-    axes[1].legend(loc="upper left", fontsize=8.5, frameon=True)
-
-    random_rows = curves.loc[curves["method"] == "random"]
-
-    if (
-        incumbent_ld is not None
-        and np.isfinite(incumbent_ld)
-        and len(random_rows) > 0
-        and float(random_rows["best_ld"].max()) <= float(incumbent_ld) + 1e-9
-    ):
-        axes[1].text(
-            0.5,
-            0.45,
-            "Random proposals never beat\n"
-            "the DOE incumbent at any limit",
-            transform=axes[1].transAxes,
-            ha="center",
-            va="center",
-            fontsize=9.0,
-            color="#555555",
-        )
-
     fig.suptitle("Best-so-far convergence (mean, min–max band)", y=1.02)
     fig.tight_layout()
     path = Path(path)
@@ -281,7 +248,7 @@ def plot_ld_vs_cm(
     path: Path,
     primary_limit: float = -0.03,
 ) -> Path:
-    """L/D-Cm trade-off with the baseline and constrained BO clouds."""
+
     valid = _valid_history_rows(histories)
     levels = _ordered_levels(valid["cm_min"])
     colors = _level_colors(levels)
@@ -412,7 +379,6 @@ def plot_constraint_activation(
     path: Path,
     thresholds: Sequence[float],
 ) -> Path:
-    """Show that the tighter limits bind on BO proposals, not just on the DOE."""
     required = {"source", "cm_min", "feasible_rate"}
     missing = required.difference(activation.columns)
 
@@ -536,158 +502,5 @@ def plot_constraint_activation(
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=220)
-    plt.close(fig)
-    return path
-
-
-def plot_fixed_cl_polar(
-    polars: Dict[str, pd.DataFrame],
-    target_cl: float,
-    path: Path,
-) -> Path:
-    """Drag polars and the fixed-lift operating point.
-
-    ``polars`` maps a display label to a DataFrame with ``CL``, ``CD`` and
-    ``CM`` columns.  The target lift coefficient is the DOE incumbent's design
-    lift coefficient, so the comparison represents a fixed-weight cruise.
-    """
-    if not polars:
-        raise ValueError("At least one polar is required")
-
-    fig, ax = plt.subplots(figsize=(7.8, 5.0))
-    colors = ("#111111", "#4C72B0", "#DD8452", "#C44E52", "#55A868")
-
-    for index, (label, polar) in enumerate(polars.items()):
-        required = {"CL", "CD"}
-        missing = required.difference(polar.columns)
-
-        if missing:
-            raise ValueError(
-                f"Polar {label!r} is missing columns: {sorted(missing)}"
-            )
-
-        valid = polar.loc[
-            np.isfinite(polar["CL"]) & np.isfinite(polar["CD"])
-        ].sort_values("CL")
-
-        if len(valid) < 2:
-            continue
-
-        color = colors[index % len(colors)]
-        ax.plot(
-            valid["CL"],
-            valid["CD"],
-            color=color,
-            linewidth=2.0 if index > 0 else 1.5,
-            linestyle="--" if index == 0 else "-",
-            label=label,
-        )
-
-        if valid["CL"].min() <= target_cl <= valid["CL"].max():
-            cd_target = float(np.interp(target_cl, valid["CL"], valid["CD"]))
-            ax.scatter(
-                [target_cl],
-                [cd_target],
-                color=color,
-                s=42,
-                edgecolor="white",
-                linewidth=0.6,
-                zorder=4,
-            )
-
-    ax.axvline(
-        float(target_cl),
-        color="#666666",
-        linestyle=":",
-        linewidth=1.2,
-        label=f"Fixed-lift target $C_l$ = {target_cl:.4f}",
-    )
-    ax.set_xlabel("Lift coefficient, $C_l$")
-    ax.set_ylabel("Drag coefficient, $C_d$")
-    ax.set_title("Fixed-lift drag polars")
-    ax.grid(True, alpha=0.3)
-    ax.legend(loc="upper left", fontsize=8.0, frameon=True)
-
-    finite = [
-        polar.loc[np.isfinite(polar["CL"]) & np.isfinite(polar["CD"])]
-        for polar in polars.values()
-    ]
-    all_cl = np.concatenate([frame["CL"].to_numpy() for frame in finite])
-    all_cd = np.concatenate([frame["CD"].to_numpy() for frame in finite])
-    x_low = max(0.0, float(np.nanmin(all_cl)) - 0.02)
-    x_high = min(1.2, float(np.nanmax(all_cl)) + 0.02)
-    y_low = max(0.0, float(np.nanmin(all_cd)) - 0.0005)
-    y_high = float(np.nanpercentile(all_cd, 80)) + 0.0005
-    ax.set_xlim(target_cl - 0.18, target_cl + 0.18)
-    ax.set_ylim(y_low, y_high)
-
-    fig.tight_layout()
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=220)
-    plt.close(fig)
-    return path
-
-
-def plot_endurance_sensitivity(
-    endurance: pd.DataFrame,
-    path: Path,
-) -> Path:
-    """Battery-endurance gain versus the profile-drag share of total drag."""
-    required = {
-        "constraint_label",
-        "cm_min",
-        "profile_drag_fraction",
-        "endurance_gain_fixed_alpha_pct",
-        "endurance_gain_fixed_cl_pct",
-    }
-    missing = required.difference(endurance.columns)
-
-    if missing:
-        raise ValueError(f"endurance is missing columns: {sorted(missing)}")
-
-    levels = _ordered_levels(endurance["cm_min"])
-    colors = _level_colors(levels)
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.6), sharey=True)
-
-    panels = (
-        ("endurance_gain_fixed_alpha_pct", "Fixed-angle design point"),
-        ("endurance_gain_fixed_cl_pct", "Fixed-lift cruise"),
-    )
-
-    for ax, (column, title) in zip(axes, panels):
-        for level in levels:
-            group = endurance.loc[
-                np.isclose(endurance["cm_min"], level)
-            ].sort_values("profile_drag_fraction")
-
-            if len(group) == 0:
-                continue
-
-            ax.plot(
-                group["profile_drag_fraction"],
-                group[column],
-                marker="o",
-                markersize=6.0,
-                linewidth=2.0,
-                color=colors[level],
-                label=constraint_label(level),
-            )
-
-        ax.set_xlabel("Profile-drag share of total drag")
-        ax.set_ylabel("Battery-endurance gain (%)")
-        ax.set_title(title)
-        ax.grid(True, alpha=0.3)
-        ax.set_xlim(0.35, 0.65)
-
-    axes[0].legend(loc="upper left", fontsize=8.0, frameon=True)
-    fig.suptitle(
-        "Battery-endurance sensitivity to the aircraft drag budget",
-        y=1.02,
-    )
-    fig.tight_layout()
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
     return path

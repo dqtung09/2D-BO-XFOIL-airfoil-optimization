@@ -1,0 +1,97 @@
+{
+  "surrogatebasedaerodynamicshapeoptimizationfordelayingairfoildynamicstallusingkrigingregressionandinfillcriteria": {
+    "total": 3,
+    "authenticated": false,
+    "data": [
+      {
+        "paperId": "08cc1a2c2a9f385949d232f7b6d4c0206f0b55b5",
+        "externalIds": {
+          "MAG": "3130549388",
+          "DOI": "10.1016/J.AST.2021.106555",
+          "CorpusId": 233929255
+        },
+        "title": "Surrogate-based aerodynamic shape optimization for delaying airfoil dynamic stall using Kriging regression and infill criteria",
+        "venue": "Aerospace Science and Technology",
+        "year": 2021,
+        "openAccessPdf": {
+          "url": "https://www.sciencedirect.com/science/article/am/pii/S1270963821000663",
+          "status": "BRONZE",
+          "license": null,
+          "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1016/J.AST.2021.106555?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1016/J.AST.2021.106555, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+        },
+        "authors": [
+          {
+            "authorId": "101427885",
+            "name": "Vishal Raul"
+          },
+          {
+            "authorId": "144941843",
+            "name": "Leifur Þ. Leifsson"
+          }
+        ],
+        "abstract": "Abstract The dynamic stall phenomenon is characterized by the formation of a leading-edge vortex, which is responsible for adverse aerodynamic forces and moments adversely impacting the structural strength and life of a system. Aerodynamic shape optimization (ASO) provides a cost-effective approach to delay or mitigate the dynamic stall characteristics. Unfortunately, ASO requires multiple evaluations of accurate but time-consuming computational fluid dynamics (CFD) simulations to produce optimum designs rendering the optimization process computationally costly. The current work proposes a surrogate-based optimization (SBO) technique to alleviate the computational burden of ASO to delay and mitigate the deep dynamic stall characteristics of airfoils. In particular, the Kriging regression surrogate model is used for approximating the objective and constraint functions. The airfoil geometry is parametrized using six PARSEC parameters. The objective and constraint functions are evaluated with the unsteady Reynolds-averaged Navier-Stokes equations with a C-grid mesh topology and Menter's shear stress transport turbulence model. The approach is demonstrated on a vertical axis wind turbine airfoil at a Reynolds number of 135,000 and a Mach number of 0.1 undergoing a sinusoidal oscillation with a reduced frequency of 0.05. The surrogate model is constructed with 60 initial samples and further refined with 20 infill samples using expected improvement. The generated surrogate model is validated with the normalized root mean square error based on 20 test data samples. The refined surrogate model is utilized for finding the optimal design using multi-start gradient-based search. The optimal airfoil has a higher thickness, larger leading-edge radius, and an aft camber compared to the baseline. These geometric shape changes delay the dynamic stall angle by over 3 ∘ and reduces the severity of the pitching moment coefficient fluctuation. Finally, global sensitivity analysis is conducted on the optimal design using Sobol' indices revealing the most influential shape variables and their interaction effects impacting the airfoil dynamic stall characteristics."
+      },
+      {
+        "paperId": "cdc1981acd2e5abc80fed655aa1eaa34c8ee68b4",
+        "externalIds": {
+          "DOI": "10.1007/s00158-023-03690-x",
+          "CorpusId": 265020381
+        },
+        "title": "Multifidelity aerodynamic shape optimization for mitigating dynamic stall using Cokriging regression-based infill",
+        "venue": "Structural And Multidisciplinary Optimization",
+        "year": 2023,
+        "openAccessPdf": {
+          "url": "",
+          "status": "CLOSED",
+          "license": null,
+          "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'abstract'}. Paper or abstract available at https://api.unpaywall.org/v2/10.1007/s00158-023-03690-x?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1007/s00158-023-03690-x, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+        },
+        "authors": [
+          {
+            "authorId": "101427885",
+            "name": "Vishal Raul"
+          },
+          {
+            "authorId": "144941843",
+            "name": "Leifur Þ. Leifsson"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "paperId": "56c5ad79b78bf204f41391880e9cd6cc747ae394",
+        "externalIds": {
+          "PubMedCentral": "7302541",
+          "MAG": "3036792739",
+          "DBLP": "conf/iccS/RaulLK20",
+          "DOI": "10.1007/978-3-030-50426-7_5",
+          "CorpusId": 219888490
+        },
+        "title": "Aerodynamic Shape Optimization for Delaying Dynamic Stall of Airfoils by Regression Kriging",
+        "venue": "International Conference on Conceptual Structures",
+        "year": 2020,
+        "openAccessPdf": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7302541/pdf/",
+          "status": "GREEN",
+          "license": null,
+          "disclaimer": "Notice: Paper or abstract available at https://pmc.ncbi.nlm.nih.gov/articles/PMC7302541, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+        },
+        "authors": [
+          {
+            "authorId": "101427885",
+            "name": "Vishal Raul"
+          },
+          {
+            "authorId": "144941843",
+            "name": "Leifur Þ. Leifsson"
+          },
+          {
+            "authorId": "145863357",
+            "name": "S. Koziel"
+          }
+        ],
+        "abstract": "The phenomenon of dynamic stall produce adverse aerodynamic loading which can adversely affect the structural strength and life of aerodynamic systems. Aerodynamic shape optimization (ASO) provides an effective approach for delaying and mitigating dynamic stall characteristics without the addition of auxiliary system. ASO, however, requires multiple evaluations time-consuming computational fluid dynamics models. Metamodel-based optimization (MBO) provides an efficient approach to alleviate the computational burden. In this study, the MBO approach is utilized for the mitigation of dynamic stall characteristics while delaying dynamic stall angle of the flow past wind turbine airfoils. The regression Kriging metamodeling technique is used to approximate the objective and constrained functions. The airfoil shape design variables are described with six PARSEC parameters. A total of 60 initial samples are used to construct the metamodel, which is further refined with 20 infill points using expected improvement. The metamodel is validated with the normalized root mean square error based on 20 test data samples. The refined metamodel is used to search for the optimal design using a multi-start gradient-based method. The results show that an optimal design with a \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$3^\\circ $$\\end{document} delay in dynamic stall angle as well a reduction in the severity of pitching moment coefficients can be obtained."
+      }
+    ]
+  }
+}

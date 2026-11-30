@@ -1,11 +1,3 @@
-"""Analysis utilities for the pitching-moment constraint ladder.
-
-Each constraint level is produced by ``scripts/seed_check.py`` with
-``--cm-min`` and ``--no-canonical``.  The helpers in this module combine the
-per-study summaries without touching the canonical Tier 1 artefacts, then
-produce the aggregate tables used by the report and notebook.
-"""
-
 from __future__ import annotations
 
 import json
@@ -16,18 +8,6 @@ import numpy as np
 import pandas as pd
 
 from src.optimization.study import compare_methods
-
-BASELINE_LABEL = "cm_-0.10"
-PRIMARY_LABEL = "cm_-0.03"
-STRESS_LABEL = "cm_-0.025"
-
-STUDY_LEVELS = (
-    (-0.10, BASELINE_LABEL, "non-binding baseline"),
-    (-0.03, PRIMARY_LABEL, "primary binding case"),
-    (-0.025, STRESS_LABEL, "stress case"),
-)
-
-THRESHOLDS = tuple(level for level, _label, _phase in STUDY_LEVELS)
 
 REQUIRED_SUMMARY_COLUMNS = {
     "method",
@@ -47,11 +27,7 @@ REQUIRED_SUMMARY_COLUMNS = {
 
 
 def load_study(study_dir: Path) -> Dict[str, Any]:
-    """Load one constraint-level study from ``study_dir``.
 
-    The directory must contain ``summary.csv`` and ``study.json``.  The study
-    label is the directory name, which keeps the on-disk provenance obvious.
-    """
     study_dir = Path(study_dir)
 
     summary_path = study_dir / "summary.csv"
@@ -87,11 +63,7 @@ def load_study(study_dir: Path) -> Dict[str, Any]:
 def combine_studies(
     study_dirs: Sequence[Path],
 ) -> Tuple[pd.DataFrame, List[Dict[str, Any]]]:
-    """Combine per-seed summaries from several constraint levels.
 
-    Returns the combined per-seed table and a list of compact study metadata
-    records suitable for JSON serialisation.
-    """
     if not study_dirs:
         raise ValueError("At least one study directory is required")
 
@@ -157,7 +129,7 @@ def combine_studies(
 
 
 def aggregate_constraint_study(summary: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate per-seed metrics by constraint level and method."""
+ 
     required = {
         "constraint_label",
         "cm_min",
@@ -233,8 +205,6 @@ def aggregate_constraint_study(summary: pd.DataFrame) -> pd.DataFrame:
 
 
 def compare_bo_vs_random(summary: pd.DataFrame) -> pd.DataFrame:
-    """Paired BO-versus-random comparison within each constraint level."""
-    rows = []
 
     for label, group in summary.groupby("constraint_label", sort=False):
         comparison = compare_methods(
@@ -254,12 +224,7 @@ def compare_constraint_levels(
     summary: pd.DataFrame,
     baseline_label: str,
 ) -> pd.DataFrame:
-    """Paired BO performance change when tightening the Cm limit.
 
-    Every treatment constraint is compared with the same baseline constraint
-    on the shared seed set.  A negative difference means the tighter limit
-    reduced the achievable best feasible L/D.
-    """
     bo = summary.loc[summary["method"] == "bo"].copy()
 
     if baseline_label not in set(bo["constraint_label"]):
@@ -297,7 +262,6 @@ def compare_constraint_levels(
 
 
 def discover_study_dirs(root: Path) -> List[Path]:
-    """Return immediate child directories that look like constraint studies."""
     root = Path(root)
 
     if not root.exists():
@@ -321,7 +285,6 @@ def discover_study_dirs(root: Path) -> List[Path]:
 
 
 def combine_convergence(study_dirs: Sequence[Path]) -> pd.DataFrame:
-    """Combine per-seed convergence curves from several constraint levels."""
     if not study_dirs:
         raise ValueError("At least one study directory is required")
 
@@ -354,7 +317,6 @@ def combine_convergence(study_dirs: Sequence[Path]) -> pd.DataFrame:
 
 
 def load_histories(study_dirs: Sequence[Path]) -> pd.DataFrame:
-    """Load every per-seed evaluation history for Pareto-style plots."""
     if not study_dirs:
         raise ValueError("At least one study directory is required")
 
@@ -405,12 +367,6 @@ def constraint_activation_table(
     baseline_label: str,
     thresholds: Sequence[float],
 ) -> pd.DataFrame:
-    """Fraction of evaluated designs satisfying each Cm threshold.
-
-    The table separates the DOE, the baseline BO policy, and random search so
-    that a reader can see whether a proposed limit is binding on the optimiser
-    even when every DOE sample is feasible.
-    """
     required = {"method", "constraint_label", "Cm", "xfoil_ok", "alpha_ok"}
     missing = required.difference(histories.columns)
 
@@ -460,84 +416,6 @@ def constraint_activation_table(
                         float(np.mean(group["Cm"] >= threshold))
                         if len(group) > 0
                         else np.nan
-                    ),
-                }
-            )
-
-    return pd.DataFrame(rows)
-
-
-def endurance_sensitivity(
-    aggregate: pd.DataFrame,
-    profile_drag_fractions: Iterable[float],
-) -> pd.DataFrame:
-    """Translate airfoil L/D gains into first-order endurance changes.
-
-    The calculation assumes fixed aircraft weight, cruise speed, battery
-    energy, and propulsive efficiency.  Only the profile-drag share of total
-    drag is assumed to benefit from the airfoil shape change.  The airfoil
-    L/D gain is converted to a profile-drag reduction before it is applied to
-    the aircraft drag budget, so the result is a first-order, conservative
-    estimate rather than a one-to-one L/D scaling.
-    """
-    required = {
-        "constraint_label",
-        "cm_min",
-        "mean_dLD_design_pct",
-        "mean_dLD_fixed_cl_pct",
-    }
-    missing = required.difference(aggregate.columns)
-
-    if missing:
-        raise ValueError(f"aggregate is missing columns: {sorted(missing)}")
-
-    fractions = [float(value) for value in profile_drag_fractions]
-
-    if not fractions:
-        raise ValueError("At least one profile-drag fraction is required")
-
-    if any(not (0.0 < value < 1.0) for value in fractions):
-        raise ValueError("profile-drag fractions must lie strictly in (0, 1)")
-
-    rows = []
-
-    for _, study in aggregate.iterrows():
-        for fraction in fractions:
-            epsilon_alpha = float(study["mean_dLD_design_pct"]) / 100.0
-            epsilon_cl = float(study["mean_dLD_fixed_cl_pct"]) / 100.0
-            profile_reduction_alpha = epsilon_alpha / (1.0 + epsilon_alpha)
-            profile_reduction_cl = epsilon_cl / (1.0 + epsilon_cl)
-            total_alpha = (
-                fraction * profile_reduction_alpha
-                / (1.0 - fraction * profile_reduction_alpha)
-            )
-            total_cl = (
-                fraction * profile_reduction_cl
-                / (1.0 - fraction * profile_reduction_cl)
-            )
-
-            rows.append(
-                {
-                    "constraint_label": str(study["constraint_label"]),
-                    "cm_min": float(study["cm_min"]),
-                    "profile_drag_fraction": fraction,
-                    "airfoil_ld_gain_fixed_alpha_pct": 100.0 * epsilon_alpha,
-                    "airfoil_ld_gain_fixed_cl_pct": 100.0 * epsilon_cl,
-                    "profile_drag_reduction_fixed_alpha_pct": (
-                        100.0 * profile_reduction_alpha
-                    ),
-                    "profile_drag_reduction_fixed_cl_pct": (
-                        100.0 * profile_reduction_cl
-                    ),
-                    "aircraft_ld_gain_fixed_alpha_pct": 100.0 * total_alpha,
-                    "aircraft_ld_gain_fixed_cl_pct": 100.0 * total_cl,
-                    "endurance_gain_fixed_alpha_pct": 100.0 * total_alpha,
-                    "endurance_gain_fixed_cl_pct": 100.0 * total_cl,
-                    "battery_energy_saving_fixed_alpha_pct": (
-                        100.0 * total_alpha / (1.0 + total_alpha)
-                    ),
-                    "battery_energy_saving_fixed_cl_pct": (
-                        100.0 * total_cl / (1.0 + total_cl)
                     ),
                 }
             )
