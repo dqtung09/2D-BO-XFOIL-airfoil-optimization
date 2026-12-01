@@ -1,0 +1,1456 @@
+{
+  "papers": [
+    {
+      "paperId": null,
+      "title": "Transonic low Reynolds number airfoils",
+      "abstract": "",
+      "year": 1991,
+      "authors": [
+        {
+          "name": "MARK DRELA"
+        }
+      ],
+      "venue": "9th Applied Aerodynamics Conference",
+      "externalIds": {
+        "DOI": "10.2514/6.1991-3337"
+      },
+      "verified_via": "crossref",
+      "match_score": 74,
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "Aerodynamics of Road Vehicles",
+      "abstract": "",
+      "year": 1987,
+      "authors": [],
+      "venue": "Elsevier",
+      "externalIds": {
+        "DOI": "10.1016/c2013-0-01227-3"
+      },
+      "verified_via": "crossref",
+      "match_score": 87,
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ],
+      "source_url": "",
+      "type": "edited-book"
+    },
+    {
+      "paperId": null,
+      "title": "Basic Understanding of Airfoil Characteristics at Low Reynolds Numbers (104–105)",
+      "abstract": "",
+      "year": 2018,
+      "authors": [
+        {
+          "name": "Justin Winslow"
+        },
+        {
+          "name": "Hikaru Otsuka"
+        },
+        {
+          "name": "Bharath Govindarajan"
+        },
+        {
+          "name": "Inderjit Chopra"
+        }
+      ],
+      "venue": "Journal of Aircraft",
+      "externalIds": {
+        "DOI": "10.2514/1.c034415"
+      },
+      "verified_via": "crossref",
+      "match_score": 98,
+      "discovered_for": [
+        "intro.1",
+        "intro.4"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "XFOIL: An Analysis and Design System for Low Reynolds Number Airfoils",
+      "abstract": "",
+      "year": 1989,
+      "authors": [
+        {
+          "name": "Mark Drela"
+        }
+      ],
+      "venue": "Lecture Notes in Engineering",
+      "externalIds": {
+        "DOI": "10.1007/978-3-642-84010-4_1"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "book-chapter"
+    },
+    {
+      "paperId": null,
+      "title": "Systematic Airfoil Design Studies at Low Reynolds Numbers",
+      "abstract": "",
+      "year": 2001,
+      "authors": [],
+      "venue": "Fixed and Flapping Wing Aerodynamics for Micro Air Vehicle Applications",
+      "externalIds": {
+        "DOI": "10.2514/5.9781600866654.0143.0167"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "book-chapter"
+    },
+    {
+      "paperId": null,
+      "title": "Surface Oil Flow Measurements on Several Airfoils at Low Reynolds Numbers",
+      "abstract": "",
+      "year": 2003,
+      "authors": [
+        {
+          "name": "Bryan McGranahan"
+        },
+        {
+          "name": "Michael Selig"
+        }
+      ],
+      "venue": "21st AIAA Applied Aerodynamics Conference",
+      "externalIds": {
+        "DOI": "10.2514/6.2003-4067"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.4",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "Effect of airfoil characteristics and trim considerations on aircraft performance",
+      "abstract": "",
+      "year": 2001,
+      "authors": [
+        {
+          "name": "Ashok Gopalarathnam"
+        },
+        {
+          "name": "Christopher McAvoy"
+        }
+      ],
+      "venue": "19th AIAA Applied Aerodynamics Conference",
+      "externalIds": {
+        "DOI": "10.2514/6.2001-2409"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "Range and Endurance Estimates for Battery-Powered Aircraft",
+      "abstract": "",
+      "year": 2011,
+      "authors": [
+        {
+          "name": "Lance W. Traub"
+        }
+      ],
+      "venue": "Journal of Aircraft",
+      "externalIds": {
+        "DOI": "10.2514/1.c031027"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Computational Analysis of the Aerodynamic Performance of a Long-Endurance UAV",
+      "abstract": "",
+      "year": 2014,
+      "authors": [
+        {
+          "name": "Wonjin Jin"
+        },
+        {
+          "name": "Yung-Gyo Lee"
+        }
+      ],
+      "venue": "International Journal of Aeronautical and Space Sciences",
+      "externalIds": {
+        "DOI": "10.5139/ijass.2014.15.4.374"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.5",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Recent advances in surrogate-based optimization",
+      "abstract": "",
+      "year": 2009,
+      "authors": [
+        {
+          "name": "Alexander I.J. Forrester"
+        },
+        {
+          "name": "Andy J. Keane"
+        }
+      ],
+      "venue": "Progress in Aerospace Sciences",
+      "externalIds": {
+        "DOI": "10.1016/j.paerosci.2008.11.001"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": "fee45045b75b1f8695f909cc25367cc00e5d8134",
+      "title": "State-of-the-art in aerodynamic shape optimisation methods",
+      "abstract": "Aerodynamic optimisation has become an indispensable component for any aerodynamic design over the past 60 years, with applications to aircraft, cars, trains, bridges, wind turbines, internal pipe flows, and cavities, among others, and is thus relevant in many facets of technology. With advancements in computational power, automated design optimisation procedures have become more competent, however, there is an ambiguity and bias throughout the literature with regards to relative performance of optimisation architectures and employed algorithms. This paper provides a well-balanced critical review of the dominant optimisation approaches that have been integrated with aerodynamic theory for the purpose of shape optimisation. A total of 229 papers, published in more than 120 journals and conference proceedings, have been classified into 6 different optimisation algorithm approaches. The material cited includes some of the most well-established authors and publications in the field of aerodynamic optimisation. This paper aims to eliminate bias toward certain algorithms by analysing the limitations, drawbacks, and the benefits of the most utilised optimisation approaches. This review provides comprehensive but straightforward insight for non-specialists and reference detailing the current state for specialist practitioners.",
+      "year": 2018,
+      "authors": [
+        {
+          "name": "S.N. Skinner"
+        },
+        {
+          "name": "H. Zare-Behtash"
+        }
+      ],
+      "venue": "Applied Soft Computing",
+      "externalIds": {
+        "DOI": "10.1016/j.asoc.2017.09.030"
+      },
+      "verified_via": "semantic_scholar+crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Machine learning in aerodynamic shape optimization",
+      "abstract": "",
+      "year": 2022,
+      "authors": [
+        {
+          "name": "Jichao Li"
+        },
+        {
+          "name": "Xiaosong Du"
+        },
+        {
+          "name": "Joaquim R.R.A. Martins"
+        }
+      ],
+      "venue": "Progress in Aerospace Sciences",
+      "externalIds": {
+        "DOI": "10.1016/j.paerosci.2022.100849"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Efficient Optimization Design Method Using Kriging Model",
+      "abstract": "",
+      "year": 2004,
+      "authors": [
+        {
+          "name": "Shinkyu Jeong"
+        },
+        {
+          "name": "Mitsuhiro Murayama"
+        },
+        {
+          "name": "Kazuomi Yamamoto"
+        }
+      ],
+      "venue": "42nd AIAA Aerospace Sciences Meeting and Exhibit",
+      "externalIds": {
+        "DOI": "10.2514/6.2004-118"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "Aerodynamic Shape Optimization of Natural-Laminar-Flow Wing Using Surrogate-Based Approach",
+      "abstract": "",
+      "year": 2018,
+      "authors": [
+        {
+          "name": "Zhong-Hua Han"
+        },
+        {
+          "name": "Jing Chen"
+        },
+        {
+          "name": "Ke-Shi Zhang"
+        },
+        {
+          "name": "Zhen-Ming Xu"
+        },
+        {
+          "name": "Zhen Zhu"
+        },
+        {
+          "name": "Wen-Ping Song"
+        }
+      ],
+      "venue": "AIAA Journal",
+      "externalIds": {
+        "DOI": "10.2514/1.j056661"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Surrogate-based aerodynamic shape optimization for delaying airfoil dynamic stall using Kriging regression and infill criteria",
+      "abstract": "",
+      "year": 2021,
+      "authors": [
+        {
+          "name": "Vishal Raul"
+        },
+        {
+          "name": "Leifur Leifsson"
+        }
+      ],
+      "venue": "Aerospace Science and Technology",
+      "externalIds": {
+        "DOI": "10.1016/j.ast.2021.106555"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Efficient Data-Driven Off-Design Constraint Modeling for Practical Aerodynamic Shape Optimization",
+      "abstract": "Off-design constraints are essential in practical aerodynamic shape optimization. Physics-based data-driven modeling has shown to be a feasible way to formulate generalizable off-design constraints. However, two issues hinder the adoption of this approach: inadequate physical mechanism studies and the requirement of massive training data. To address these issues, we propose a feature-oriented data-driven model to learn fundamental physical mechanisms from high-dimensional data. This is achieved by finding low-dimensional latent space relevant to the investigated off-design performance. Then, we customize the constraint model based on the learned physical mechanisms, improving generalizability without relying on prior knowledge. We also propose a Bayesian-optimization-based sampling method to adjust the training data distribution, prioritizing samples with good aerodynamic performance. This uneven sampling strategy improves data efficiency by ensuring accuracy when approaching optimal aerodynamic shapes. The effectiveness of the proposed methods is shown in a low-Reynolds-number airfoil design optimization case and a transonic airfoil design optimization case. We obtain generalizable data-driven off-design aerodynamic models with no prior physical studies, and we reduce the training data volume by 95% compared with a conventional data-driven approach. This work lays the technical foundation for sample-efficient and generalizable data-driven modeling of off-design aerodynamic constraints.",
+      "year": 2023,
+      "authors": [
+        {
+          "name": "Jichao Li"
+        },
+        {
+          "name": "Sicheng He"
+        },
+        {
+          "name": "Joaquim R. R. A. Martins"
+        },
+        {
+          "name": "Mengqi Zhang"
+        },
+        {
+          "name": "Boo Cheong Khoo"
+        }
+      ],
+      "venue": "AIAA Journal",
+      "externalIds": {
+        "DOI": "10.2514/1.j062629"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Universal Parametric Geometry Representation Method",
+      "abstract": "",
+      "year": 2008,
+      "authors": [
+        {
+          "name": "Brenda M. Kulfan"
+        }
+      ],
+      "venue": "Journal of Aircraft",
+      "externalIds": {
+        "DOI": "10.2514/1.29958"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.7",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Geometric Comparison of Aerofoil Shape Parameterization Methods",
+      "abstract": "",
+      "year": 2017,
+      "authors": [
+        {
+          "name": "D. A. Masters"
+        },
+        {
+          "name": "N. J. Taylor"
+        },
+        {
+          "name": "T. C. S. Rendall"
+        },
+        {
+          "name": "C. B. Allen"
+        },
+        {
+          "name": "D. J. Poole"
+        }
+      ],
+      "venue": "AIAA Journal",
+      "externalIds": {
+        "DOI": "10.2514/1.j054943"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.7",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Benchmark aerodynamic shape optimization with the POD-based CST airfoil parametric method",
+      "abstract": "",
+      "year": 2019,
+      "authors": [
+        {
+          "name": "Xiaojing Wu"
+        },
+        {
+          "name": "Weiwei Zhang"
+        },
+        {
+          "name": "Xuhao Peng"
+        },
+        {
+          "name": "Ziyi Wang"
+        }
+      ],
+      "venue": "Aerospace Science and Technology",
+      "externalIds": {
+        "DOI": "10.1016/j.ast.2018.08.005"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Low-Reynolds-number airfoil design optimization using deep-learning-based tailored airfoil modes",
+      "abstract": "",
+      "year": 2022,
+      "authors": [
+        {
+          "name": "Jichao Li"
+        },
+        {
+          "name": "Mengqi Zhang"
+        },
+        {
+          "name": "Chien Ming Jonathan Tay"
+        },
+        {
+          "name": "Ningyu Liu"
+        },
+        {
+          "name": "Yongdong Cui"
+        },
+        {
+          "name": "Siou Chye Chew"
+        },
+        {
+          "name": "Boo Cheong Khoo"
+        }
+      ],
+      "venue": "Aerospace Science and Technology",
+      "externalIds": {
+        "DOI": "10.1016/j.ast.2021.107309"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.3]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Efficient Global Optimization of Expensive Black-Box Functions",
+      "abstract": "",
+      "year": 1998,
+      "authors": [
+        {
+          "name": "Donald R. Jones"
+        },
+        {
+          "name": "Matthias Schonlau"
+        },
+        {
+          "name": "William J. Welch"
+        }
+      ],
+      "venue": "Journal of Global Optimization",
+      "externalIds": {
+        "DOI": "10.1023/a:1008306431147"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Global versus local search in constrained optimization of computer models",
+      "abstract": "",
+      "year": 1998,
+      "authors": [
+        {
+          "name": "Matthias Schonlau"
+        },
+        {
+          "name": "William J. Welch"
+        },
+        {
+          "name": "Donald R. Jones"
+        }
+      ],
+      "venue": "Institute of Mathematical Statistics Lecture Notes - Monograph Series",
+      "externalIds": {
+        "DOI": "10.1214/lnms/1215456182"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "book-chapter"
+    },
+    {
+      "paperId": null,
+      "title": "Exploration of Metamodeling Sampling Criteria for Constrained Global Optimization",
+      "abstract": "",
+      "year": 2002,
+      "authors": [
+        {
+          "name": "Michael J. Sasena"
+        },
+        {
+          "name": "Panos Papalambros"
+        },
+        {
+          "name": "Pierre Goovaerts"
+        }
+      ],
+      "venue": "Engineering Optimization",
+      "externalIds": {
+        "DOI": "10.1080/03052150211751"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Modeling an Augmented Lagrangian for Blackbox Constrained Optimization",
+      "abstract": "",
+      "year": 2016,
+      "authors": [
+        {
+          "name": "Robert B. Gramacy"
+        },
+        {
+          "name": "Genetha A. Gray"
+        },
+        {
+          "name": "Sébastien Le Digabel"
+        },
+        {
+          "name": "Herbert K. H. Lee"
+        },
+        {
+          "name": "Pritam Ranjan"
+        },
+        {
+          "name": "Garth Wells"
+        },
+        {
+          "name": "Stefan M. Wild"
+        }
+      ],
+      "venue": "Technometrics",
+      "externalIds": {
+        "DOI": "10.1080/00401706.2015.1014065"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Constrained Bayesian Optimization with Noisy Experiments",
+      "abstract": "Randomized experiments are the gold standard for evaluating the effects of changes to real-world systems. Data in these tests may be difficult to collect and outcomes may have high variance, resulting in potentially large measurement error. Bayesian optimization is a promising technique for efficiently optimizing multiple continuous parameters, but existing approaches degrade in performance when the noise level is high, limiting its applicability to many randomized experiments. We derive an expression for expected improvement under greedy batch optimization with noisy observations and noisy constraints, and develop a quasi-Monte Carlo approximation that allows it to be efficiently optimized. Simulations with synthetic functions show that optimization performance on noisy, constrained problems outperforms existing methods. We further demonstrate the effectiveness of the method with two real-world experiments conducted at Facebook: optimizing a ranking system, and optimizing server compiler flags.",
+      "year": 2019,
+      "authors": [
+        {
+          "name": "Benjamin Letham"
+        },
+        {
+          "name": "Brian Karrer"
+        },
+        {
+          "name": "Guilherme Ottoni"
+        },
+        {
+          "name": "Eytan Bakshy"
+        }
+      ],
+      "venue": "Bayesian Analysis",
+      "externalIds": {
+        "DOI": "10.1214/18-ba1110"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Adaptive modeling strategy for constrained global optimization with application to aerodynamic wing design",
+      "abstract": "",
+      "year": 2019,
+      "authors": [
+        {
+          "name": "N. Bartoli"
+        },
+        {
+          "name": "T. Lefebvre"
+        },
+        {
+          "name": "S. Dubreuil"
+        },
+        {
+          "name": "R. Olivanti"
+        },
+        {
+          "name": "R. Priem"
+        },
+        {
+          "name": "N. Bons"
+        },
+        {
+          "name": "J.R.R.A. Martins"
+        },
+        {
+          "name": "J. Morlier"
+        }
+      ],
+      "venue": "Aerospace Science and Technology",
+      "externalIds": {
+        "DOI": "10.1016/j.ast.2019.03.041"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.1]",
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Upper trust bound feasibility criterion for mixed constrained Bayesian optimization with application to aircraft design",
+      "abstract": "",
+      "year": 2020,
+      "authors": [
+        {
+          "name": "R. Priem"
+        },
+        {
+          "name": "N. Bartoli"
+        },
+        {
+          "name": "Y. Diouane"
+        },
+        {
+          "name": "A. Sgueglia"
+        }
+      ],
+      "venue": "Aerospace Science and Technology",
+      "externalIds": {
+        "DOI": "10.1016/j.ast.2020.105980"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Constraint handling in efficient global optimization",
+      "abstract": "",
+      "year": 2017,
+      "authors": [
+        {
+          "name": "Samineh Bagheri"
+        },
+        {
+          "name": "Wolfgang Konen"
+        },
+        {
+          "name": "Richard Allmendinger"
+        },
+        {
+          "name": "Jürgen Branke"
+        },
+        {
+          "name": "Kalyanmoy Deb"
+        },
+        {
+          "name": "Jonathan Fieldsend"
+        },
+        {
+          "name": "Domenico Quagliarella"
+        },
+        {
+          "name": "Karthik Sindhya"
+        }
+      ],
+      "venue": "Proceedings of the Genetic and Evolutionary Computation Conference",
+      "externalIds": {
+        "DOI": "10.1145/3071178.3071278"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "A Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code",
+      "abstract": "",
+      "year": 1979,
+      "authors": [
+        {
+          "name": "M. D. McKay"
+        },
+        {
+          "name": "R. J. Beckman"
+        },
+        {
+          "name": "W. J. Conover"
+        }
+      ],
+      "venue": "Technometrics",
+      "externalIds": {
+        "DOI": "10.2307/1268522"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "A limited-memory algorithm for bound-constrained optimization",
+      "abstract": "",
+      "year": 1996,
+      "authors": [
+        {
+          "name": "Argonne National Lab., IL (United States)"
+        },
+        {
+          "name": "R Byrd"
+        },
+        {
+          "name": "USDOE, Washington, DC (United States)"
+        },
+        {
+          "name": "[Argonne National Lab., IL (United States)]"
+        },
+        {
+          "name": "L Peihuang"
+        },
+        {
+          "name": "J Nocedal"
+        }
+      ],
+      "venue": "Office of Scientific and Technical Information (OSTI)",
+      "externalIds": {
+        "DOI": "10.2172/204262"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.3"
+      ],
+      "source_url": "",
+      "type": "report"
+    },
+    {
+      "paperId": null,
+      "title": "Completely Derandomized Self-Adaptation in Evolution Strategies",
+      "abstract": "This paper puts forward two useful methods for self-adaptation of the mutation distribution - the concepts of derandomization and cumulation. Principle shortcomings of the concept of mutative strategy parameter control and two levels of derandomization are reviewed. Basic demands on the self-adaptation of arbitrary (normal) mutation distributions are developed. Applying arbitrary, normal mutation distributions is equiv-alent to applying a general, linear problem encoding. The underlying objective of mutative strategy parameter control is roughly to favor previously selected mutation steps in the future. If this objective is pursued rigor-ously, a completely derandomized self-adaptation scheme results, which adapts arbitrary normal mutation distributions. This scheme, called covariance matrix adaptation (CMA), meets the previously stated demands. It can still be considerably improved by cumulation - utilizing an evolution path rather than single search steps. Simulations on various test functions reveal local and global search properties of the evolution strategy with and without covariance matrix adaptation. Their performances are comparable only on perfectly scaled functions. On badly scaled, non-separable functions usually a speed up factor of several orders of magnitude is ob-served. On moderately mis-scaled functions a speed up factor of three to ten can be expected.",
+      "year": 2001,
+      "authors": [
+        {
+          "name": "Nikolaus Hansen"
+        },
+        {
+          "name": "Andreas Ostermeier"
+        }
+      ],
+      "venue": "Evolutionary Computation",
+      "externalIds": {
+        "DOI": "10.1162/106365601750190398"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Individual Comparisons by Ranking Methods",
+      "abstract": "",
+      "year": 1945,
+      "authors": [
+        {
+          "name": "Frank Wilcoxon"
+        }
+      ],
+      "venue": "Biometrics Bulletin",
+      "externalIds": {
+        "DOI": "10.2307/3001968"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other",
+      "abstract": "",
+      "year": 1947,
+      "authors": [
+        {
+          "name": "H. B. Mann"
+        },
+        {
+          "name": "D. R. Whitney"
+        }
+      ],
+      "venue": "The Annals of Mathematical Statistics",
+      "externalIds": {
+        "DOI": "10.1214/aoms/1177730491"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Bootstrap Methods: Another Look at the Jackknife",
+      "abstract": "We discuss the following problem: given a random sample $\\mathbf{X} = (X_1, X_2, \\cdots, X_n)$ from an unknown probability distribution $F$, estimate the sampling distribution of some prespecified random variable $R(\\mathbf{X}, F)$, on the basis of the observed data $\\mathbf{x}$. (Standard jackknife theory gives an approximate mean and variance in the case $R(\\mathbf{X}, F) = \\theta(\\hat{F}) - \\theta(F), \\theta$ some parameter of interest.) A general method, called the \"bootstrap,\" is introduced, and shown to work satisfactorily on a variety of estimation problems. The jackknife is shown to be a linear approximation method for the bootstrap. The exposition proceeds by a series of examples: variance of the sample median, error rates in a linear discriminant analysis, ratio estimation, estimating regression parameters, etc.",
+      "year": 1979,
+      "authors": [
+        {
+          "name": "B. Efron"
+        }
+      ],
+      "venue": "The Annals of Statistics",
+      "externalIds": {
+        "DOI": "10.1214/aos/1176344552"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Review of \"Array programming with NumPy\"",
+      "abstract": "",
+      "year": 2021,
+      "authors": [
+        {
+          "name": "Ajit Singh"
+        }
+      ],
+      "venue": "ScienceOpen",
+      "externalIds": {
+        "DOI": "10.14293/s2199-1006.1.sor-uncat.a7759461.v1.raugfi"
+      },
+      "verified_via": "crossref",
+      "match_score": 72,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "peer-review"
+    },
+    {
+      "paperId": null,
+      "title": "Review of \"SciPy 1.0: fundamental algorithms for scientific computing in Python\"",
+      "abstract": "",
+      "year": 2021,
+      "authors": [
+        {
+          "name": "Ajit Singh"
+        }
+      ],
+      "venue": "ScienceOpen",
+      "externalIds": {
+        "DOI": "10.14293/s2199-1006.1.sor-life.a7056644.v1.rysreg"
+      },
+      "verified_via": "crossref",
+      "match_score": 86,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "peer-review"
+    },
+    {
+      "paperId": null,
+      "title": "Data Structures for Statistical Computing in Python",
+      "abstract": "",
+      "year": 2010,
+      "authors": [
+        {
+          "name": "Wes McKinney"
+        }
+      ],
+      "venue": "Proceedings of the Python in Science Conference",
+      "externalIds": {
+        "DOI": "10.25080/majora-92bf1922-00a"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "proceedings-article"
+    },
+    {
+      "paperId": null,
+      "title": "Matplotlib: A 2D Graphics Environment",
+      "abstract": "",
+      "year": 2007,
+      "authors": [
+        {
+          "name": "John D. Hunter"
+        }
+      ],
+      "venue": "Computing in Science &amp; Engineering",
+      "externalIds": {
+        "DOI": "10.1109/mcse.2007.55"
+      },
+      "verified_via": "crossref",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": null,
+      "title": "Engineering Design via Surrogate Modelling: A Practical Guide",
+      "abstract": "",
+      "year": 2008,
+      "authors": [
+        {
+          "name": "Andy Keane"
+        },
+        {
+          "name": "Alexander Forrester"
+        },
+        {
+          "name": "Andras Sobester"
+        }
+      ],
+      "venue": "",
+      "externalIds": {
+        "DOI": "10.2514/4.479557"
+      },
+      "verified_via": "crossref_title",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.2",
+        "related_work[2.1]"
+      ],
+      "source_url": "",
+      "type": "monograph"
+    },
+    {
+      "paperId": null,
+      "title": "Gaussian Processes for Machine Learning",
+      "abstract": "",
+      "year": 2008,
+      "authors": [
+        {
+          "name": "Songthip T Ounpraseuth"
+        }
+      ],
+      "venue": "Journal of the American Statistical Association",
+      "externalIds": {
+        "DOI": "10.1198/jasa.2008.s219"
+      },
+      "verified_via": "crossref_title",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.3"
+      ],
+      "source_url": "",
+      "type": "journal-article"
+    },
+    {
+      "paperId": "5918ae75d71ff737ed002a0d2d4d720d8a94c6b6",
+      "externalIds": {
+        "MAG": "202805564",
+        "DBLP": "conf/icml/GardnerKZWC14",
+        "CorpusId": 17104903
+      },
+      "title": "Bayesian Optimization with Inequality Constraints",
+      "venue": "International Conference on Machine Learning",
+      "year": 2014,
+      "citationCount": 662,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'abstract'}. Paper or abstract available at http://proceedings.mlr.press/v32/gardner14.html, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2014-06-21",
+      "authors": [
+        {
+          "authorId": "31693738",
+          "name": "Jacob R. Gardner"
+        },
+        {
+          "authorId": "1940272",
+          "name": "M. Kusner"
+        },
+        {
+          "authorId": "32622713",
+          "name": "Z. Xu"
+        },
+        {
+          "authorId": "7446832",
+          "name": "Kilian Q. Weinberger"
+        },
+        {
+          "authorId": "2575774",
+          "name": "J. Cunningham"
+        }
+      ],
+      "abstract": null,
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.3",
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "paperId": "d40d2aa0e0475798c4460bae9d7e0b76419aac1a",
+      "externalIds": {
+        "MAG": "2186013251",
+        "DBLP": "journals/jmlr/Hernandez-Lobato16a",
+        "ArXiv": "1511.09422",
+        "DOI": "10.17863/CAM.6477",
+        "CorpusId": 8671863
+      },
+      "title": "A General Framework for Constrained Bayesian Optimization using Information-based Search",
+      "venue": "Journal of machine learning research",
+      "year": 2015,
+      "citationCount": 189,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1511.09422, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2015-11-30",
+      "authors": [
+        {
+          "authorId": "1388574431",
+          "name": "José Miguel Hernández-Lobato"
+        },
+        {
+          "authorId": "2562429374",
+          "name": "Michael A. Gelbart"
+        },
+        {
+          "authorId": "1722180",
+          "name": "Ryan P. Adams"
+        },
+        {
+          "authorId": "3243579",
+          "name": "Matthew W. Hoffman"
+        },
+        {
+          "authorId": "1744700",
+          "name": "Zoubin Ghahramani"
+        }
+      ],
+      "abstract": "We present an information-theoretic framework for solving global black-box optimization problems that also have black-box constraints. Of particular interest to us is to efficiently solve problems with decoupled constraints, in which subsets of the objective and constraint functions may be evaluated independently. For example, when the objective is evaluated on a CPU and the constraints are evaluated independently on a GPU. These problems require an acquisition function that can be separated into the contributions of the individual function evaluations. We develop one such acquisition function and call it Predictive Entropy Search with Constraints (PESC). PESC is an approximation to the expected information gain criterion and it compares favorably to alternative approaches based on improvement in several synthetic and real-world problems. In addition to this, we consider problems with a mix of functions that are fast and slow to evaluate. These problems require balancing the amount of time spent in the meta-computation of PESC and in the actual evaluation of the target objective. We take a bounded rationality approach and develop a partial update for PESC which trades o_ accuracy against speed. We then propose a method for adaptively switching between the partial and full updates for PESC. This allows us to interpolate between versions of PESC that are efficient in terms of function evaluations and those that are efficient in terms of wall-clock time. Overall, we demonstrate that PESC is an effective algorithm that provides a promising direction towards a unified solution for constrained Bayesian optimization.",
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": [
+        "related_work[2.2]"
+      ]
+    },
+    {
+      "paperId": "188e247506ad992b8bc62d6c74789e89891a984f",
+      "externalIds": {
+        "MAG": "2097998348",
+        "DBLP": "journals/jmlr/BergstraB12",
+        "DOI": "10.5555/2503308.2188395",
+        "CorpusId": 15700257
+      },
+      "title": "Random Search for Hyper-Parameter Optimization",
+      "venue": "Journal of machine learning research",
+      "year": 2012,
+      "citationCount": 12271,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'abstract'}. Paper or abstract available at https://api.unpaywall.org/v2/10.5555/2503308.2188395?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.5555/2503308.2188395, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2012-02-01",
+      "authors": [
+        {
+          "authorId": "32837403",
+          "name": "J. Bergstra"
+        },
+        {
+          "authorId": "1751762",
+          "name": "Yoshua Bengio"
+        }
+      ],
+      "abstract": null,
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "paperId": "ad4fd2c149f220a62441576af92a8a669fe81246",
+      "externalIds": {
+        "DBLP": "journals/jmlr/PedregosaVGMTGBPWDVPCBPD11",
+        "MAG": "2101234009",
+        "ArXiv": "1201.0490",
+        "DOI": "10.5555/1953048.2078195",
+        "CorpusId": 10659969
+      },
+      "title": "Scikit-learn: Machine Learning in Python",
+      "venue": "Journal of machine learning research",
+      "year": 2011,
+      "citationCount": 99866,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1201.0490, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2011-02-01",
+      "authors": [
+        {
+          "authorId": "2570016",
+          "name": "Fabian Pedregosa"
+        },
+        {
+          "authorId": "2360749417",
+          "name": "G. Varoquaux"
+        },
+        {
+          "authorId": "1797840",
+          "name": "Alexandre Gramfort"
+        },
+        {
+          "authorId": "52200573",
+          "name": "V. Michel"
+        },
+        {
+          "authorId": "8493461",
+          "name": "B. Thirion"
+        },
+        {
+          "authorId": "2958756",
+          "name": "O. Grisel"
+        },
+        {
+          "authorId": "27257992",
+          "name": "M. Blondel"
+        },
+        {
+          "authorId": "1881041",
+          "name": "Gilles Louppe"
+        },
+        {
+          "authorId": "2780213",
+          "name": "P. Prettenhofer"
+        },
+        {
+          "authorId": "2067827437",
+          "name": "R. Weiss"
+        },
+        {
+          "authorId": "39571582",
+          "name": "Ron J. Weiss"
+        },
+        {
+          "authorId": "2143567416",
+          "name": "J. Vanderplas"
+        },
+        {
+          "authorId": "144720379",
+          "name": "A. Passos"
+        },
+        {
+          "authorId": "3084321",
+          "name": "D. Cournapeau"
+        },
+        {
+          "authorId": "2423884",
+          "name": "M. Brucher"
+        },
+        {
+          "authorId": "35243423",
+          "name": "M. Perrot"
+        },
+        {
+          "authorId": "1710398",
+          "name": "E. Duchesnay"
+        }
+      ],
+      "abstract": "Scikit-learn is a Python module integrating a wide range of state-of-the-art machine learning algorithms for medium-scale supervised and unsupervised problems. This package focuses on bringing machine learning to non-specialists using a general-purpose high-level language. Emphasis is put on ease of use, performance, documentation, and API consistency. It has minimal dependencies and is distributed under the simplified BSD license, encouraging its use in both academic and commercial settings. Source code, binaries, and documentation can be downloaded from http://scikit-learn.sourceforge.net.",
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": [
+        "intro.6"
+      ]
+    },
+    {
+      "paperId": "050ee7cb77800f4d07b517d028d1da8c0c48345b",
+      "externalIds": {
+        "DBLP": "journals/corr/GelbartSA14",
+        "MAG": "2950550835",
+        "ArXiv": "1403.5607",
+        "DOI": "10.48550/arXiv.1403.5607",
+        "CorpusId": 948625
+      },
+      "title": "Bayesian Optimization with Unknown Constraints",
+      "venue": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2014,
+      "citationCount": 573,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1403.5607, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2014-03-21",
+      "authors": [
+        {
+          "authorId": "2562429374",
+          "name": "Michael A. Gelbart"
+        },
+        {
+          "authorId": "144108062",
+          "name": "Jasper Snoek"
+        },
+        {
+          "authorId": "1722180",
+          "name": "Ryan P. Adams"
+        }
+      ],
+      "abstract": "Recent work on Bayesian optimization has shown its effectiveness in global optimization of difficult black-box objective functions. Many real-world optimization problems of interest also have constraints which are unknown a priori. In this paper, we study Bayesian optimization for constrained problems in the general case that noise may be present in the constraint functions, and the objective and constraints may be evaluated independently. We provide motivating practical examples, and present a general framework to solve such problems. We demonstrate the effectiveness of our approach on optimizing the performance of online latent Dirichlet allocation subject to topic sparsity constraints, tuning a neural network given test-time memory constraints, and optimizing Hamiltonian Monte Carlo to achieve maximal effectiveness in a fixed time, subject to passing standard convergence diagnostics.",
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": []
+    },
+    {
+      "paperId": "dd5f18d82735dfcdaa5db8f3f0a00bbe84c05a85",
+      "externalIds": {
+        "DBLP": "journals/corr/abs-2002-08526",
+        "MAG": "3008698072",
+        "ArXiv": "2002.08526",
+        "DOI": "10.48550/arXiv.2002.08526",
+        "CorpusId": 211204949
+      },
+      "title": "Scalable Constrained Bayesian Optimization",
+      "venue": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2020,
+      "citationCount": 169,
+      "openAccessPdf": {
+        "url": "",
+        "status": null,
+        "license": null,
+        "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2002.08526, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationDate": "2020-02-20",
+      "authors": [
+        {
+          "authorId": "152534486",
+          "name": "David Eriksson"
+        },
+        {
+          "authorId": "31925701",
+          "name": "Matthias Poloczek"
+        }
+      ],
+      "abstract": "The global optimization of a high-dimensional black-box function under black-box constraints is a pervasive task in machine learning, control, and engineering. These problems are challenging since the feasible set is typically non-convex and hard to find, in addition to the curses of dimensionality and the heterogeneity of the underlying functions. In particular, these characteristics dramatically impact the performance of Bayesian optimization methods, that otherwise have become the de facto standard for sample-efficient optimization in unconstrained settings, leaving practitioners with evolutionary strategies or heuristics. We propose the scalable constrained Bayesian optimization (SCBO) algorithm that overcomes the above challenges and pushes the applicability of Bayesian optimization far beyond the state-of-the-art. A comprehensive experimental evaluation demonstrates that SCBO achieves excellent results on a variety of benchmarks. To this end, we propose two new control problems that we expect to be of independent value for the scientific community.",
+      "verified_via": "semantic_scholar",
+      "match_score": 100,
+      "discovered_for": []
+    }
+  ],
+  "cutoff_date": "2026-11-30",
+  "n_candidates": 47,
+  "n_verified": 46,
+  "dropped": [
+    [
+      "A General Framework for Constrained Bayesian Optimization using Information-based Search",
+      "xref_ratio_42"
+    ],
+    [
+      "Building scalable test problems for benchmarking constrained optimizers",
+      "xref_ratio_35"
+    ],
+    [
+      "Random Search for Hyper-Parameter Optimization",
+      "xref_ratio_58"
+    ],
+    [
+      "Scikit-learn: Machine Learning in Python",
+      "xref_ratio_48"
+    ]
+  ]
+}

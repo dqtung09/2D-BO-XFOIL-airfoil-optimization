@@ -1,0 +1,120 @@
+{
+  "created_at": "2026-12-01T14:03:59Z",
+  "inputs": {
+    "idea.md": {
+      "sha256": "69d84d22890883ebb972155ba2a4f587ede50c0e3163cdde7898f3a307cbc64d",
+      "bytes": 24423
+    },
+    "experimental_log.md": {
+      "sha256": "8aeded880090b65f1d1f1fa94a530682a2071554416ac84798e267ee4e19846b",
+      "bytes": 27518
+    },
+    "template.tex": {
+      "sha256": "a1c41dc2627080fe85abc8cac3edc061db49c7e799e339615ebf09526a5d961b",
+      "bytes": 4903
+    },
+    "conference_guidelines.md": {
+      "sha256": "c1c9b4f903f9c018ef82d582d61dfc70434bc595d5dba5df67f32a6b788ea41a",
+      "bytes": 6337
+    }
+  },
+  "outline.json": {
+    "sha256": "5d4415e4ca829d4634c2e47bc0ff224a94e78996e4bd28810b057da5c7647344",
+    "bytes": 41637
+  },
+  "refs.bib": {
+    "sha256": "848a9029ff13b562190b8f89930d2e31128469f03fd201b67d40dc12de0ac8da",
+    "bytes": 14394,
+    "n_entries": 46
+  },
+  "figures": {
+    "fig_constraint_activation.png": {
+      "sha256": "d0c63cc8e3fb7c7bc62c7c5ee1b3ba4ba28f1d24a6d99a3e5eff38934512fc64",
+      "bytes": 154788
+    },
+    "fig_constraint_convergence.png": {
+      "sha256": "434b6e68a724953e7bfc239c704ec51ad91a9d81732ddbb74038e8baa00f7668",
+      "bytes": 132380
+    },
+    "fig_constraint_tradeoff.png": {
+      "sha256": "8685b27d59c008cd13b8876107324af14512af11567ec249fe285c6e8e7248a7",
+      "bytes": 111256
+    },
+    "fig_endurance_sensitivity.png": {
+      "sha256": "d0dacbdab817e1f207017c4cee3bed4242dccccf89641423d9624057d384da77",
+      "bytes": 142703
+    },
+    "fig_final_comparison_overlay.png": {
+      "sha256": "1bd40e20e03da4349aeedf3c31054e41308ef73cd11085c4658ca6a4d0a049e0",
+      "bytes": 283592
+    },
+    "fig_fixed_cl_polar.png": {
+      "sha256": "532a1229a9964a2272d172410bdbd3c8921ad1bae6d8251af5a1c809f79cc7b0",
+      "bytes": 140494
+    },
+    "fig_framework_overview.png": {
+      "sha256": "c38ff9f921e75a174bda596e9036d8dec8151393f1a04a5362b9d4a4b2b8496e",
+      "bytes": 273482
+    },
+    "fig_ld_vs_cm.png": {
+      "sha256": "215fb826f328f4851bee28510fb5e618742ca4fab4285e115c92e49e3b6531f3",
+      "bytes": 147208
+    },
+    "fig_tier1_convergence.png": {
+      "sha256": "4dccb6649a5916f1bdf68eea10d3b07942190586515e79d3d9e9781a12981ae4",
+      "bytes": 70204
+    },
+    "fig_tier1_final_ld.png": {
+      "sha256": "445bbce9c61ac2cfb030b65afb79019b39654c009d5a54b559cd245e1fbe1c44",
+      "bytes": 62606
+    },
+    "fig_tier1_gp_validation.png": {
+      "sha256": "a21206b5dfa4ccf583dc703b5428c991ea944f5beaca84c1a494a650121d079d",
+      "bytes": 159646
+    }
+  },
+  "final": {
+    "paper.tex": {
+      "sha256": "d8078b8bbd0e97f995b0d5a8c61e47d3395924e754529e2e970a620b1d041388",
+      "bytes": 56003
+    },
+    "paper.pdf": {
+      "sha256": "01e85b574d0d69dd30279d180c9f7e9b86dfaf530e903c4bdbe2a33861606464",
+      "bytes": 2031556
+    }
+  },
+  "skill_versions": {
+    "paper-orchestra": "0.1.0"
+  },
+  "pipeline": {
+    "steps_completed": [
+      "inputs",
+      "outline",
+      "plotting",
+      "literature",
+      "section-writing",
+      "refinement",
+      "compile"
+    ],
+    "gates": {
+      "orphan_cite_gate": "pass",
+      "latex_sanity": "pass",
+      "anti_leakage_check": "pass",
+      "claim_evidence_gate": "pass (86 supported, 0 unsupported, 1 attributed)",
+      "validate_outline": "pass",
+      "validate_consistency": "pass"
+    },
+    "compiler": "MiKTeX pdfTeX, 3 passes + BibTeX"
+  },
+  "final_numbered": {
+    "paper.tex": {
+      "sha256": "bbfb99146bdcef6a19727758d0bee93e4488b09f2350bb1d0508fff0988e0fc6",
+      "bytes": 56008
+    },
+    "paper.pdf": {
+      "sha256": "2aa1dbf1ecdac086ec2cc5c860581294da97576a07c33a8ac1480bec63ebf1ee",
+      "bytes": 2013837
+    },
+    "citation_style": "numeric (natbib numbers,sort&compress; unsrtnat)"
+  }
+}

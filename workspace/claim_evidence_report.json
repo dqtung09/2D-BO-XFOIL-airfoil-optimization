@@ -1,0 +1,622 @@
+{
+  "supported": [
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "3.2845",
+      "section": "Abstract",
+      "context": "3 . Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and",
+      "evidence_snippet": "|---:|---:|---:|---:|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2."
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "20",
+      "section": "Abstract",
+      "context": "profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and tight pitching-moment margins should be enforced at trim or",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "Third, we separate fixed-angle from fixed-lift gains and convert section gains into class-level endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly.",
+      "value": "20",
+      "section": "Introduction",
+      "context": "el endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly. Fourth, we provide a reproducible artifact comprising the DOE, per-seed",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "We close that gap by re-evaluating every optimized section at the incumbent trim lift coefficient and by converting the result to a class-level endurance estimate under an explicit profile-drag-share assumption, including the negative result that airfoil shape alone cannot support a  10%  to  20%  e",
+      "value": "20",
+      "section": "Related Work",
+      "context": "n explicit profile-drag-share assumption, including the negative result that airfoil shape alone cannot support a  10%  to  20%  endurance claim.     \\section{Problem Formulation and Methodology}    \\subsection{Constrained Airfoil Design Problem}",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift reduction of  3.18% .",
+      "value": "3.18",
+      "section": "Problem Formulation and Methodology",
+      "context": "ce gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift reduction of  3.18% .     \\section{Experimental Setup}    \\subsection{Design of Experiments and Evaluation Budget}    The DOE is a 40-point",
+      "evidence_snippet": "of about 18.2%, roughly six times the largest measured fixed-lift reduction of 3.18%. * The Gaussian-process surrogates were accurate inside the DOE: \\(R^2=0.9760\\"
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "6.0007",
+      "section": "Results and Discussion",
+      "context": "56 . The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t",
+      "evidence_snippet": "-:|---:|---:|---:| | BO | 10 | 65.9868 | 0.5412 | 65.6894 | 65.5533 | 66.7423 | 6.0007 | 0.8693 | | Random | 10 | 62.2513 | 0.0000 | 62.2513 | 62.2513 | 62.2513 | 0.0"
+    },
+    {
+      "claim": "The stress design is the exception in magnitude only: its fixed-lift gain of  1.2895%  is essentially equal to its fixed-angle gain of  1.2737% , a difference of  0.0158  percentage points.",
+      "value": "1.2895",
+      "section": "Results and Discussion",
+      "context": "& 0.6406 & 0.7697 & 9/10 \\\\ \\bottomrule      The stress design is the exception in magnitude only: its fixed-lift gain of  1.2895%  is essentially equal to its fixed-angle gain of  1.2737% , a difference of  0.0158  percentage points. The conservatis",
+      "evidence_snippet": "40 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Se"
+    },
+    {
+      "claim": "The stress design is the exception in magnitude only: its fixed-lift gain of  1.2895%  is essentially equal to its fixed-angle gain of  1.2737% , a difference of  0.0158  percentage points.",
+      "value": "1.2737",
+      "section": "Results and Discussion",
+      "context": "esign is the exception in magnitude only: its fixed-lift gain of  1.2895%  is essentially equal to its fixed-angle gain of  1.2737% , a difference of  0.0158  percentage points. The conservatism argument therefore holds for the two looser limits, not",
+      "evidence_snippet": "± 0.70 | | -0.025 | BO | 10 | 63.0441 | 0.3218 | 62.9969 | 62.7071 | 63.6550 | 1.2737 | 0.5170 | 0.94 | 23.62 ± 3.83 | | -0.025 | Random | 10 | 62.2513 | 0.0000 | 62"
+    },
+    {
+      "claim": "Re-evaluating at fixed lift removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%.",
+      "value": "3.2845",
+      "section": "Results and Discussion",
+      "context": "Re-evaluating at fixed lift removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%. }      \\subsection{Aircraft-Endurance Translation and the Negative Result}      also converts th",
+      "evidence_snippet": "|---:|---:|---:|---:|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2."
+    },
+    {
+      "claim": "Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "20",
+      "section": "Results and Discussion",
+      "context": "the  18.2%  required for a  10%  gain. Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% . The larger target is a system-level problem involving wing induced drag, propulsion efficiency, and mission profile,",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target.",
+      "value": "20",
+      "section": "Results and Discussion",
+      "context": "t (right) section improvements. At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target. }      \\subsection{Design-Space Behavior and Bound-Active Optima}    The mean best geometry is stable across le",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "20",
+      "section": "Conclusion",
+      "context": "ce gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negative result defines the boundary of what a section-level study can claim and motivates a system-level follow-",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "6.0007",
+      "section": "Abstract",
+      "context": "ts, with 10/10 seed wins and a Wilcoxon  p=0.001953 . Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the",
+      "evidence_snippet": "-:|---:|---:|---:| | BO | 10 | 65.9868 | 0.5412 | 65.6894 | 65.5533 | 66.7423 | 6.0007 | 0.8693 | | Random | 10 | 62.2513 | 0.0000 | 62.2513 | 62.2513 | 62.2513 | 0.0"
+    },
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "3.7697",
+      "section": "Abstract",
+      "context": "/10 seed wins and a Wilcoxon  p=0.001953 . Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied en",
+      "evidence_snippet": "7 ± 1.02 | | -0.03 | BO | 10 | 64.5980 | 0.2399 | 64.6029 | 64.0849 | 65.1025 | 3.7697 | 0.3854 | 0.84 | 22.29 ± 1.31 | | -0.03 | Random | 10 | 62.2513 | 0.0000 | 62."
+    },
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "1.2737",
+      "section": "Abstract",
+      "context": "nd a Wilcoxon  p=0.001953 . Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains a",
+      "evidence_snippet": "± 0.70 | | -0.025 | BO | 10 | 63.0441 | 0.3218 | 62.9969 | 62.7071 | 63.6550 | 1.2737 | 0.5170 | 0.94 | 23.62 ± 3.83 | | -0.025 | Random | 10 | 62.2513 | 0.0000 | 62"
+    },
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "2.0140",
+      "section": "Abstract",
+      "context": "re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% :",
+      "evidence_snippet": "45 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1."
+    },
+    {
+      "claim": "Fixed-lift re-evaluation reduces the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% .",
+      "value": "1.2895",
+      "section": "Abstract",
+      "context": "educes the apparent section gains from  6.0007% ,  3.7697% , and  1.2737%  at fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , no",
+      "evidence_snippet": "40 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Se"
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "1.6157",
+      "section": "Abstract",
+      "context": "fixed angle to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and t",
+      "evidence_snippet": "3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.0"
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "0.9970",
+      "section": "Abstract",
+      "context": "e to  3.2845% ,  2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and tight pitchi",
+      "evidence_snippet": "2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.0"
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "0.6406",
+      "section": "Abstract",
+      "context": "2.0140% , and  1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and tight pitching-moment margi",
+      "evidence_snippet": ".2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The"
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "1",
+      "section": "Abstract",
+      "context": "1.2895% . At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and tight pitching-moment margins should be",
+      "evidence_snippet": "# Experimental Log  ## 1. Experimental Setup  ### 1.1 Problem and design condition  The study maximized"
+    },
+    {
+      "claim": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% .",
+      "value": "10",
+      "section": "Abstract",
+      "context": "At a profile-drag share of  0.5 , the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% : order  1% , not  10%  to  20% . Airfoil shape alone cannot support the larger claims, and tight pitching-moment margins should be enforced a",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "Third, we separate fixed-angle from fixed-lift gains and convert section gains into class-level endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly.",
+      "value": "1",
+      "section": "Introduction",
+      "context": "into class-level endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly. Fourth, we provide a reproducible artifact comprisi",
+      "evidence_snippet": "# Experimental Log  ## 1. Experimental Setup  ### 1.1 Problem and design condition  The study maximized"
+    },
+    {
+      "claim": "Third, we separate fixed-angle from fixed-lift gains and convert section gains into class-level endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly.",
+      "value": "10",
+      "section": "Introduction",
+      "context": "s-level endurance estimates with an explicit profile-drag-share assumption; the resulting gains are of order  1% , not  10%  to  20% , and we state that negative result explicitly. Fourth, we provide a reproducible artifact comprising the DOE,",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "We close that gap by re-evaluating every optimized section at the incumbent trim lift coefficient and by converting the result to a class-level endurance estimate under an explicit profile-drag-share assumption, including the negative result that airfoil shape alone cannot support a  10%  to  20%  e",
+      "value": "10",
+      "section": "Related Work",
+      "context": "der an explicit profile-drag-share assumption, including the negative result that airfoil shape alone cannot support a  10%  to  20%  endurance claim.     \\section{Problem Formulation and Methodology}    \\subsection{Constrained Airfoil Design",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift reduction of  3.18% .",
+      "value": "10",
+      "section": "Problem Formulation and Methodology",
+      "context": "ares  f_p=0.40 ,  0.50 , and  0.60  are representative class estimates, not size-specific predictions. At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift r",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift reduction of  3.18% .",
+      "value": "18.2",
+      "section": "Problem Formulation and Methodology",
+      "context": "imates, not size-specific predictions. At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , roughly six times the largest measured fixed-lift reduction of  3.18% .     \\section{Experimental Setup}    \\subsecti",
+      "evidence_snippet": "% endurance gain at \\(f_p=0.5\\) would require a profile-drag reduction of about 18.2%, roughly six times the largest measured fixed-lift reduction of 3.18%. * The G"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%.",
+      "value": "100",
+      "section": "Results and Discussion",
+      "context": "ctivation.png} \\caption{Constraint activation for the DOE and the baseline proposal streams. At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%. A DOE-only scree",
+      "evidence_snippet": "ve repeats. No objective or \\(C_m\\) length scale sat at either bound of \\([0.01,100]\\), and no dimension was inactive. The fitted objective length scales were \\([5"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%.",
+      "value": "16",
+      "section": "Results and Discussion",
+      "context": "onstraint activation for the DOE and the baseline proposal streams. At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%. A DOE-only screen would misclassify the",
+      "evidence_snippet": "|---:|---:|---:|---:| | 0 | 65.5533 | 62.2513 | 3.3020 | 5.3044 | -0.0333 | 0 | 16.95 | | 1 | 66.7423 | 62.2513 | 4.4910 | 7.2143 | -0.0339 | 1 | 17.90 | | 2 | 66"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%.",
+      "value": "87.5",
+      "section": "Results and Discussion",
+      "context": "t  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%. A DOE-only screen would misclassify the primary limit as inactive.}       [t] \\centering \\includegraphics[width",
+      "evidence_snippet": "only 8 of 50 baseline BO proposals did. At \\(-0.025\\), the DOE itself was only 87.5% feasible, and the baseline BO policy was 2% feasible. This is the central evid"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%.",
+      "value": "2",
+      "section": "Results and Discussion",
+      "context": ".03  the DOE is 100% feasible while only 16% of baseline BO proposals are; at  \\Cm>=-0.025  the fractions are 87.5% and 2%. A DOE-only screen would misclassify the primary limit as inactive.}       [t] \\centering \\includegraphics[width=0.56\\l",
+      "evidence_snippet": "te was marked as failed; no interpolation to a different angle was used.  ### 1.2 Geometry representation and design space  The airfoil was represented by a clas"
+    },
+    {
+      "claim": "Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "6.0007",
+      "section": "Results and Discussion",
+      "context": "9  at  -0.03 , and  63.0441\\pm0.3218  at  -0.025 . Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% . The paired BO-minus-random advantages are  3.7355   [3.4409,4.0660] ,  2.3467   [2.1942,2.4",
+      "evidence_snippet": "-:|---:|---:|---:| | BO | 10 | 65.9868 | 0.5412 | 65.6894 | 65.5533 | 66.7423 | 6.0007 | 0.8693 | | Random | 10 | 62.2513 | 0.0000 | 62.2513 | 62.2513 | 62.2513 | 0.0"
+    },
+    {
+      "claim": "Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "3.7697",
+      "section": "Results and Discussion",
+      "context": "3 , and  63.0441\\pm0.3218  at  -0.025 . Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% . The paired BO-minus-random advantages are  3.7355   [3.4409,4.0660] ,  2.3467   [2.1942,2.4984] , and",
+      "evidence_snippet": "7 ± 1.02 | | -0.03 | BO | 10 | 64.5980 | 0.2399 | 64.6029 | 64.0849 | 65.1025 | 3.7697 | 0.3854 | 0.84 | 22.29 ± 1.31 | | -0.03 | Random | 10 | 62.2513 | 0.0000 | 62."
+    },
+    {
+      "claim": "Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "1.2737",
+      "section": "Results and Discussion",
+      "context": "1\\pm0.3218  at  -0.025 . Relative to the incumbent, the fixed-angle section improvements are  6.0007% ,  3.7697% , and  1.2737% . The paired BO-minus-random advantages are  3.7355   [3.4409,4.0660] ,  2.3467   [2.1942,2.4984] , and  0.7929   [0.61",
+      "evidence_snippet": "± 0.70 | | -0.025 | BO | 10 | 63.0441 | 0.3218 | 62.9969 | 62.7071 | 63.6550 | 1.2737 | 0.5170 | 0.94 | 23.62 ± 3.83 | | -0.025 | Random | 10 | 62.2513 | 0.0000 | 62"
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "3.2845",
+      "section": "Results and Discussion",
+      "context": "mean fixed-lift  \\LoverD  is  64.2959\\pm0.6682 ,  63.5050\\pm0.1860 , and  63.0540\\pm0.3256 . The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737%",
+      "evidence_snippet": "|---:|---:|---:|---:|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2."
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "2.0140",
+      "section": "Results and Discussion",
+      "context": "overD  is  64.2959\\pm0.6682 ,  63.5050\\pm0.1860 , and  63.0540\\pm0.3256 . The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding",
+      "evidence_snippet": "45 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1."
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "1.2895",
+      "section": "Results and Discussion",
+      "context": "682 ,  63.5050\\pm0.1860 , and  63.0540\\pm0.3256 . The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes",
+      "evidence_snippet": "40 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Se"
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "3.7697",
+      "section": "Results and Discussion",
+      "context": "lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t] \\centerin",
+      "evidence_snippet": "7 ± 1.02 | | -0.03 | BO | 10 | 64.5980 | 0.2399 | 64.6029 | 64.0849 | 65.1025 | 3.7697 | 0.3854 | 0.84 | 22.29 ± 1.31 | | -0.03 | Random | 10 | 62.2513 | 0.0000 | 62."
+    },
+    {
+      "claim": "The fixed-lift gains are  3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% .",
+      "value": "1.2737",
+      "section": "Results and Discussion",
+      "context": "3.2845%\\pm1.0734 ,  2.0140%\\pm0.2988 , and  1.2895%\\pm0.5231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t] \\centering \\caption{Fixe",
+      "evidence_snippet": "± 0.70 | | -0.025 | BO | 10 | 63.0441 | 0.3218 | 62.9969 | 62.7071 | 63.6550 | 1.2737 | 0.5170 | 0.94 | 23.62 ± 3.83 | | -0.025 | Random | 10 | 62.2513 | 0.0000 | 62"
+    },
+    {
+      "claim": "The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .",
+      "value": "-3.1707",
+      "section": "Results and Discussion",
+      "context": "231 , against fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t] \\centering \\caption{Fixed-lift re-evaluation at  C_{l,0}=0.6194  and endurance tran",
+      "evidence_snippet": "-:|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1."
+    },
+    {
+      "claim": "The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .",
+      "value": "-1.9735",
+      "section": "Results and Discussion",
+      "context": "t fixed-angle gains of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t] \\centering \\caption{Fixed-lift re-evaluation at  C_{l,0}=0.6194  and endurance translation. Sec",
+      "evidence_snippet": "707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1."
+    },
+    {
+      "claim": "The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .",
+      "value": "-1.2707",
+      "section": "Results and Discussion",
+      "context": "ins of  6.0007% ,  3.7697% , and  1.2737% . The corresponding fixed-lift  \\Cd  changes are  -3.1707% ,  -1.9735% , and  -1.2707% .   [t] \\centering \\caption{Fixed-lift re-evaluation at  C_{l,0}=0.6194  and endurance translation. Section gains are r",
+      "evidence_snippet": "735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Seed | Fixed-lift \\(C"
+    },
+    {
+      "claim": "Re-evaluating at fixed lift removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%.",
+      "value": "2.0140",
+      "section": "Results and Discussion",
+      "context": "g at fixed lift removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%. }      \\subsection{Aircraft-Endurance Translation and the Negative Result}      also converts the section",
+      "evidence_snippet": "45 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1."
+    },
+    {
+      "claim": "Re-evaluating at fixed lift removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%.",
+      "value": "1.2895",
+      "section": "Results and Discussion",
+      "context": "ft removes the lift-gain contribution present at fixed  4^\\circ  and reduces the section gains to 3.2845%, 2.0140%, and 1.2895%. }      \\subsection{Aircraft-Endurance Translation and the Negative Result}      also converts the section gains into c",
+      "evidence_snippet": "40 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Se"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "2.9129",
+      "section": "Results and Discussion",
+      "context": "also converts the section gains into class-level endurance gains. At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery",
+      "evidence_snippet": "6.0007 | 3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "1.8500",
+      "section": "Results and Discussion",
+      "context": "verts the section gains into class-level endurance gains. At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings ar",
+      "evidence_snippet": "3.7697 | 2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "0.6328",
+      "section": "Results and Discussion",
+      "context": "on gains into class-level endurance gains. At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0",
+      "evidence_snippet": ".2737 | 1.2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.763"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "1.6157",
+      "section": "Results and Discussion",
+      "context": "s. At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profi",
+      "evidence_snippet": "3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.0"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "0.9970",
+      "section": "Results and Discussion",
+      "context": "0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag sha",
+      "evidence_snippet": "2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.0"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "0.6406",
+      "section": "Results and Discussion",
+      "context": "-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the f",
+      "evidence_snippet": ".2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "1.5900",
+      "section": "Results and Discussion",
+      "context": "and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%",
+      "evidence_snippet": "2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.03 | 0.40"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "0.9871",
+      "section": "Results and Discussion",
+      "context": "% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10",
+      "evidence_snippet": "1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.025 | 0.40"
+    },
+    {
+      "claim": "At  f_p=0.5 , the fixed-angle endurance gains are  2.9129% ,  1.8500% , and  0.6328% , and the fixed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% .",
+      "value": "0.6365",
+      "section": "Results and Discussion",
+      "context": "ed-lift gains are  1.6157% ,  0.9970% , and  0.6406% ; the corresponding battery savings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% --",
+      "evidence_snippet": ".5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The conversio"
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "1.2884",
+      "section": "Results and Discussion",
+      "context": "vings are  1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is",
+      "evidence_snippet": "---:|---:|---:|---:|---:|---:|---:| | -0.10 | 0.40 | 6.0007 | 3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.1"
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "1.9452",
+      "section": "Results and Discussion",
+      "context": "1.5900% ,  0.9871% , and  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main me",
+      "evidence_snippet": "3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.03 | 0.40 | 3.7697 | 2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.0"
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "0.7960",
+      "section": "Results and Discussion",
+      "context": "nd  0.6365% . Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main message of this subsecti",
+      "evidence_snippet": "3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.03 | 0.40 | 3.7697 | 2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.0"
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "1.1987",
+      "section": "Results and Discussion",
+      "context": ". Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main message of this subsection. At  f_p",
+      "evidence_snippet": "2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.025 | 0.40 | 1.2737 | 1.2895 | 0.5056 | 0.5118 | 0.5092 | | -0."
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "0.5118",
+      "section": "Results and Discussion",
+      "context": "share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main message of this subsection. At  f_p=0.5 , a  10%  endurance g",
+      "evidence_snippet": ".0140 | 2.2282 | 1.1987 | 1.1845 | | -0.025 | 0.40 | 1.2737 | 1.2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0."
+    },
+    {
+      "claim": "Across the profile-drag share range, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .",
+      "value": "0.7697",
+      "section": "Results and Discussion",
+      "context": "e, the fixed-lift endurance gains are  1.2884% -- 1.9452%  at  -0.10 ,  0.7960% -- 1.1987%  at  -0.03 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main message of this subsection. At  f_p=0.5 , a  10%  endurance gain require",
+      "evidence_snippet": ".2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The conversion assumed fixed aircraft weight, cruise speed, battery"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "10",
+      "section": "Results and Discussion",
+      "context": "3 , and  0.5118% -- 0.7697%  at  -0.025 .  The negative result is the main message of this subsection. At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "18.2",
+      "section": "Results and Discussion",
+      "context": "s the main message of this subsection. At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% ,",
+      "evidence_snippet": "% endurance gain at \\(f_p=0.5\\) would require a profile-drag reduction of about 18.2%, roughly six times the largest measured fixed-lift reduction of 3.18%. * The G"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "20",
+      "section": "Results and Discussion",
+      "context": "age of this subsection. At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707%",
+      "evidence_snippet": "ry-feasible set. At each iteration, 2048 uniform candidates were drawn, the top 20 were refined with bounded L-BFGS-B, and a candidate was rejected if it lay with"
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "3.1707",
+      "section": "Results and Discussion",
+      "context": "tion of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain. Airfoil shape",
+      "evidence_snippet": ":|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1."
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "1.9735",
+      "section": "Results and Discussion",
+      "context": "ut  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain. Airfoil shape alone ther",
+      "evidence_snippet": "07 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1."
+    },
+    {
+      "claim": "At  f_p=0.5 , a  10%  endurance gain requires a profile-drag reduction of about  18.2% , and a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain.",
+      "value": "1.2707",
+      "section": "Results and Discussion",
+      "context": "a  20%  gain requires about a third of profile drag; the measured fixed-lift reductions are  3.1707% ,  1.9735% , and  1.2707% , roughly one-sixth to one-fourteenth of the  18.2%  required for a  10%  gain. Airfoil shape alone therefore supports",
+      "evidence_snippet": "35 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Seed | Fixed-lift \\(C"
+    },
+    {
+      "claim": "Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "1",
+      "section": "Results and Discussion",
+      "context": "e-fourteenth of the  18.2%  required for a  10%  gain. Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% . The larger target is a system-level problem involving wing induced drag, propulsion efficiency, a",
+      "evidence_snippet": "# Experimental Log  ## 1. Experimental Setup  ### 1.1 Problem and design condition  The study maximized"
+    },
+    {
+      "claim": "Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "10",
+      "section": "Results and Discussion",
+      "context": "th of the  18.2%  required for a  10%  gain. Airfoil shape alone therefore supports endurance gains of order  1% , not  10%  to  20% . The larger target is a system-level problem involving wing induced drag, propulsion efficiency, and mission",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target.",
+      "value": "1.6157",
+      "section": "Results and Discussion",
+      "context": "e-drag share for fixed-angle (left) and fixed-lift (right) section improvements. At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target. }      \\subsection{Design-Space Behavior and Bound-Active Optim",
+      "evidence_snippet": "3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.0"
+    },
+    {
+      "claim": "At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target.",
+      "value": "0.9970",
+      "section": "Results and Discussion",
+      "context": "are for fixed-angle (left) and fixed-lift (right) section improvements. At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target. }      \\subsection{Design-Space Behavior and Bound-Active Optima}    The",
+      "evidence_snippet": "2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.0"
+    },
+    {
+      "claim": "At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target.",
+      "value": "0.6406",
+      "section": "Results and Discussion",
+      "context": "-angle (left) and fixed-lift (right) section improvements. At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target. }      \\subsection{Design-Space Behavior and Bound-Active Optima}    The mean best ge",
+      "evidence_snippet": ".2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The"
+    },
+    {
+      "claim": "At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target.",
+      "value": "10",
+      "section": "Results and Discussion",
+      "context": "-lift (right) section improvements. At  f_p=0.50  the fixed-lift gains are 1.6157%, 0.9970%, and 0.6406%, far below the 10% to 20% target. }      \\subsection{Design-Space Behavior and Bound-Active Optima}    The mean best geometry is stable ac",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03 , all 40 DOE designs are feasible, but only 8 of 50 baseline BO proposals are; at  \\Cm>=-0.025 , the DOE itself is  87.5%  feasible while the baseline policy is  2%  feasible.",
+      "value": "87.5",
+      "section": "Conclusion",
+      "context": ".03 , all 40 DOE designs are feasible, but only 8 of 50 baseline BO proposals are; at  \\Cm>=-0.025 , the DOE itself is  87.5%  feasible while the baseline policy is  2%  feasible. A DOE-only screen would call the primary limit inactive, and a fi",
+      "evidence_snippet": "only 8 of 50 baseline BO proposals did. At \\(-0.025\\), the DOE itself was only 87.5% feasible, and the baseline BO policy was 2% feasible. This is the central evid"
+    },
+    {
+      "claim": "At  \\Cm>=-0.03 , all 40 DOE designs are feasible, but only 8 of 50 baseline BO proposals are; at  \\Cm>=-0.025 , the DOE itself is  87.5%  feasible while the baseline policy is  2%  feasible.",
+      "value": "2",
+      "section": "Conclusion",
+      "context": "y 8 of 50 baseline BO proposals are; at  \\Cm>=-0.025 , the DOE itself is  87.5%  feasible while the baseline policy is  2%  feasible. A DOE-only screen would call the primary limit inactive, and a final-design screen would miss the mechanism.",
+      "evidence_snippet": "te was marked as failed; no interpolation to a different angle was used.  ### 1.2 Geometry representation and design space  The airfoil was represented by a clas"
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "3.2845",
+      "section": "Conclusion",
+      "context": "ilcoxon floor with 10/10 seed wins at every level.  The translation is deliberately conservative. Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfo",
+      "evidence_snippet": "|---:|---:|---:|---:|---:|---:| | -0.10 | 3.7695 | -0.0351 | 64.2959 | 0.6682 | 3.2845 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2."
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "2.0140",
+      "section": "Conclusion",
+      "context": "or with 10/10 seed wins at every level.  The translation is deliberately conservative. Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape al",
+      "evidence_snippet": "45 | 1.0734 | -3.1707 | 10/10 | | -0.03 | 3.8466 | -0.0305 | 63.5050 | 0.1860 | 2.0140 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1."
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "1.2895",
+      "section": "Conclusion",
+      "context": "eed wins at every level.  The translation is deliberately conservative. Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports en",
+      "evidence_snippet": "40 | 0.2988 | -1.9735 | 1/10 | | -0.025 | 4.0076 | -0.0249 | 63.0540 | 0.3256 | 1.2895 | 0.5231 | -1.2707 | 9/10 |  ### 2.13 Fixed-lift per-seed results  | Limit | Se"
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "1.6157",
+      "section": "Conclusion",
+      "context": "nservative. Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negativ",
+      "evidence_snippet": "3.2845 | 2.3169 | 1.2884 | 1.2720 | | -0.10 | 0.50 | 6.0007 | 3.2845 | 2.9129 | 1.6157 | 1.5900 | | -0.10 | 0.60 | 6.0007 | 3.2845 | 3.5160 | 1.9452 | 1.9081 | | -0.0"
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "0.9970",
+      "section": "Conclusion",
+      "context": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negative result de",
+      "evidence_snippet": "2.0140 | 1.4745 | 0.7960 | 0.7897 | | -0.03 | 0.50 | 3.7697 | 2.0140 | 1.8500 | 0.9970 | 0.9871 | | -0.03 | 0.60 | 3.7697 | 2.0140 | 2.2282 | 1.1987 | 1.1845 | | -0.0"
+    },
+    {
+      "claim": "Fixed-lift gains are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% .",
+      "value": "0.6406",
+      "section": "Conclusion",
+      "context": "ns are  3.2845% ,  2.0140% , and  1.2895% , and at  f_p=0.5  the implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negative result defines the bound",
+      "evidence_snippet": ".2895 | 0.5056 | 0.5118 | 0.5092 | | -0.025 | 0.50 | 1.2737 | 1.2895 | 0.6328 | 0.6406 | 0.6365 | | -0.025 | 0.60 | 1.2737 | 1.2895 | 0.7603 | 0.7697 | 0.7638 |  The"
+    },
+    {
+      "claim": "Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "1",
+      "section": "Conclusion",
+      "context": "implied endurance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negative result defines the boundary of what a section-level study can claim and motivates a",
+      "evidence_snippet": "# Experimental Log  ## 1. Experimental Setup  ### 1.1 Problem and design condition  The study maximized"
+    },
+    {
+      "claim": "Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% .",
+      "value": "10",
+      "section": "Conclusion",
+      "context": "durance gains are  1.6157% ,  0.9970% , and  0.6406% . Airfoil shape alone supports endurance gains of order  1% , not  10%  to  20% . The negative result defines the boundary of what a section-level study can claim and motivates a system-leve",
+      "evidence_snippet": "esign point was extracted at exactly \\(\\alpha=4.0^\\circ\\) with a tolerance of \\(10^{-3}\\) deg. If the requested angle was absent from a polar, the candidate was m"
+    },
+    {
+      "claim": "CIs are 95% percentile bootstrap intervals with 10,000 resamples.}   \\footnotesize \\setlength{\\tabcolsep}{4pt}  {lcccccc} \\toprule Comparison & Mean & SD & 95% CI & Wins & Wilcoxon  p  &  t -test  p  \\\\ \\midrule  -0.10 : BO  -  random & 3.7355 & 0.5412 &  [3.4409,4.0660]  & 10/10 & 0.001953 &  4.19\\",
+      "value": "95",
+      "section": "Supplementary Results and Reproducibility",
+      "context": "d statistics. Top block: BO minus random at each limit. Bottom block: tighter limit minus the  -0.10  baseline. CIs are 95% percentile bootstrap intervals with 10,000 resamples.}   \\footnotesize \\setlength{\\tabcolsep}{4pt}  {lcccccc} \\toprule",
+      "evidence_snippet": "was summarized by its mean, standard deviation, median, minimum, maximum, and a 95% percentile bootstrap confidence interval with 10,000 resamples. Three tests we"
+    },
+    {
+      "claim": "XFOIL 6.99 is called as a subprocess through a wrapper that writes coordinates and parses polars.",
+      "value": "6.99",
+      "section": "Experimental Setup",
+      "context": "Py, scikit-learn, and Matplotlib  [CITE] . OpenBLAS is restricted to one thread for deterministic linear algebra. XFOIL 6.99 is called as a subprocess through a wrapper that writes coordinates and parses polars. The package contains the code, the",
+      "evidence_snippet": "to one thread for deterministic linear algebra. * **Aerodynamic solver:** XFOIL 6.99, called as a subprocess through a wrapper that wrote coordinates and parsed pol"
+    },
+    {
+      "claim": "The best seed reaches 66.7423 at  -0.10 , but the ten-seed mean of 65.9868 is the appropriate headline because the seed-to-seed spread is 0.5412.",
+      "value": "65.9868",
+      "section": "Results and Discussion",
+      "context": "five XFOIL calls.   shows the best-so-far behavior. The best seed reaches 66.7423 at  -0.10 , but the ten-seed mean of 65.9868 is the appropriate headline because the seed-to-seed spread is 0.5412.   [t] \\centering \\includegraphics[width=0.64\\linewi",
+      "evidence_snippet": "(%) | Std. dev. (%) | |---|---:|---:|---:|---:|---:|---:|---:|---:| | BO | 10 | 65.9868 | 0.5412 | 65.6894 | 65.5533 | 66.7423 | 6.0007 | 0.8693 | | Random | 10 | 62.2"
+    },
+    {
+      "claim": "At  -0.025 ,  z_0  is at its upper bound in 10/10,  z_7  at its lower bound in 9/10, and  z_5  at its upper bound in 8/10.",
+      "value": "0",
+      "section": "Results and Discussion",
+      "context": "z_7  are at a bound in 10/10,  z_3  at its lower bound in 10/10, and  z_6  at its upper bound in 9/10. At  -0.025 ,  z_0  is at its upper bound in 10/10,  z_7  at its lower bound in 9/10, and  z_5  at its upper bound in 8/10.  The bound activit",
+      "evidence_snippet": "| Parameter | Value | |---|---:| | Reynolds number | 200,000 | | Mach number | 0.0 | | Design angle of attack \\(\\alpha_d\\) | 4.0 deg | | XFOIL angle sweep | 0.0"
+    },
+    {
+      "claim": "The normalized design vector  \\zvec\\in[0,1]^8  is mapped linearly to these intervals.}   \\small  {lcc} \\toprule Coefficient & Lower bound & Upper bound \\\\ \\midrule  a_0  & 0.00 & 0.04 \\\\  a_1  & 0.00 & 0.06 \\\\  a_2  & 0.00 & 0.04 \\\\  b_0  & 0.25 & 0.30 \\\\  b_1  & 0.18 & 0.28 \\\\  b_2  & 0.15 & 0.26 \\",
+      "value": "8",
+      "section": "Supplementary Results and Reproducibility",
+      "context": ".   [h] \\centering \\caption{Physical bounds of the eight CST coefficients. The normalized design vector  \\zvec\\in[0,1]^8  is mapped linearly to these intervals.}   \\small  {lcc} \\toprule Coefficient & Lower bound & Upper bound \\\\ \\midrule  a_0",
+      "evidence_snippet": "five thickness coefficients. The normalized design vector \\(\\mathbf{z}\\in[0,1]^8\\) was mapped linearly to the physical coefficient bounds:  | Coefficient | Lowe"
+    }
+  ],
+  "unsupported": [],
+  "uncertain": [
+    {
+      "claim": "The paired difference is summarized by its mean, standard deviation, median, minimum, maximum, and a 95% percentile bootstrap confidence interval with 10,000 resamples  [CITE] .",
+      "value": "95",
+      "section": "Experimental Setup",
+      "context": "re paired by seed. The paired difference is summarized by its mean, standard deviation, median, minimum, maximum, and a 95% percentile bootstrap confidence interval with 10,000 resamples  [CITE] . We report a two-sided Wilcoxon signed-rank tes",
+      "reason": "sentence carries a citation or prior-work cue — attributed, not claimed"
+    }
+  ],
+  "summary": {
+    "total": 87,
+    "supported": 86,
+    "unsupported": 0,
+    "uncertain": 1
+  }
+}

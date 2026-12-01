@@ -1,0 +1,352 @@
+% =====================================================================
+% Constraint-aware airfoil optimization -- arXiv/engineering template
+% Single-column, 11 pt, 1-inch margins.
+% The Section Writing Agent fills the empty sections in place and must
+% preserve the preamble verbatim.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encoding, fonts, layout ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.02}
+
+% ---------- Mathematics ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+% ---------- Tables and figures ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.3em}
+
+% ---------- References and links ----------
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=blue!45!black,
+            citecolor=blue!45!black,
+            urlcolor=blue!45!black,
+            pdftitle={Constraint Activation in Surrogate-Assisted Airfoil Design},
+            pdfauthor={Anonymous}]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+% ---------- Theorem-like environments ----------
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+% ---------- Project macros ----------
+\newcommand{\LoverD}{L/D}
+\newcommand{\Cm}{C_m}
+\newcommand{\Cl}{C_l}
+\newcommand{\Cd}{C_d}
+\newcommand{\ReNumber}{\mathrm{Re}}
+\newcommand{\alphad}{\alpha_d}
+\newcommand{\cmin}{c_{\min}}
+\newcommand{\zvec}{\mathbf{z}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\GP}{\mathcal{GP}}
+\newcommand{\CEI}{\alpha_{\mathrm{CEI}}}
+\newcommand{\EI}{\mathrm{EI}}
+\newcommand{\Pf}{P_f}
+\newcommand{\argmin}{\mathop{\mathrm{arg\,min}}}
+
+% ---------- Title block ----------
+\title{Constraint Activation in Surrogate-Assisted Airfoil Design:\\
+A Pitching-Moment Ladder for Low-Reynolds-Number UAV Sections}
+
+\author{Anonymous Authors}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+% Abstract
+% ---------------------------------------------------------------------
+\begin{abstract}
+% The Section Writing Agent inserts the abstract here.
+\end{abstract}
+
+% ---------------------------------------------------------------------
+% 1. Introduction
+% ---------------------------------------------------------------------
+\section{Introduction}
+\label{sec:introduction}
+
+Small fixed-wing unmanned aerial vehicles (UAVs) cruise at chord Reynolds
+numbers of order $2\times10^{5}$, a regime in which laminar separation,
+transition, and moderate camber interact strongly
+\citep{lissaman1983lowreynoldsnumber,mueller2003aerodynamics,winslow2018basic}.
+The resulting section performance is sensitive to small geometry changes, and
+the laminar separation bubble that often forms on the suction side can
+dominate both drag and pitching moment
+\citep{mcgranahan2003surface,drela1989xfoil}. A high section lift-to-drag
+ratio $\LoverD$ at cruise is valuable only if the section can also be trimmed:
+a cambered low-Reynolds-number section that is efficient at its design angle
+may require an unacceptable tail load, and the trim penalty can erase a
+substantial part of the apparent section gain
+\citep{gopalarathnam2001effect}. Because every candidate section requires an
+aerodynamic solve, the design problem is a constrained, expensive,
+black-box optimization with a small evaluation budget.
+
+Surrogate-assisted optimization is the natural response to that budget. A
+Gaussian-process (GP) surrogate fitted to a modest design of experiments (DOE)
+can screen thousands of candidates, and an expected-improvement (EI)
+acquisition can concentrate the remaining evaluations where they are
+informative \citep{jones1998efficient,forrester2008engineering,forrester2009recent}.
+Airfoil and wing studies have used kriging, GP regression, and, more recently,
+machine-learning surrogates to reduce the number of computational-fluid-dynamics
+or XFOIL calls \citep{jeong2004efficient,han2018aerodynamic,raul2021surrogatebased,li2022machine}.
+Low-dimensional geometry representations such as the class-shape transformation
+(CST) make this practical for sections, because a smooth shape can be described
+by a handful of coefficients \citep{kulfan2008universal,masters2017geometric}.
+The same low dimensionality, however, is a strong prior: an optimum found in a
+CST box is conditional on that box.
+
+This paper concerns a diagnostic question that sits between the aerodynamic
+problem and the optimizer. Constrained design studies usually judge whether a
+limit is active from the initial DOE or from the final recommended designs. If
+every DOE point satisfies a pitching-moment bound, the bound is often described
+as inactive, and the study is interpreted as an unconstrained-like result. That
+inference is not valid for a sequential optimizer. The relevant object is the
+distribution of designs the optimizer proposes, not the distribution it was
+given. We therefore distinguish the DOE activation rate
+\begin{equation}
+A_{\mathrm{DOE}}(c)=\frac{1}{N_{\mathrm{DOE}}}\sum_{i=1}^{N_{\mathrm{DOE}}}
+\mathbf{1}\!\left[\Cm(\zvec_i)\ge c\right]
+\label{eq:adoe}
+\end{equation}
+from the proposal activation rate
+\begin{equation}
+A_{\mathrm{BO}}(c)=\frac{1}{N_{\mathrm{BO}}}\sum_{j=1}^{N_{\mathrm{BO}}}
+\mathbf{1}\!\left[\Cm(\zvec_j)\ge c\right],
+\label{eq:abo}
+\end{equation}
+where $\{\zvec_i\}$ are the DOE designs and $\{\zvec_j\}$ are the proposals of a
+baseline Bayesian-optimization (BO) policy run at a non-binding limit. A limit
+is \emph{genuinely binding} when $A_{\mathrm{DOE}}(c)\approx1$ and
+$A_{\mathrm{BO}}(c)\ll1$; it is \emph{globally restrictive} when even the DOE
+cannot satisfy it. In the study reported here, the pitching-moment limit
+$\Cm\ge-0.03$ is satisfied by all $40$ DOE designs but by only $8$ of $50$
+baseline BO proposals, so $A_{\mathrm{DOE}}=1.00$ and $A_{\mathrm{BO}}=0.16$.
+A DOE-only screen would call this limit inactive. The same limit is strongly
+binding on the optimizer.
+
+A second, independent overstatement arises when section gains are translated
+to aircraft gains. A fixed-wing aircraft trims at a lift coefficient set by
+weight and cruise speed, not at a fixed geometric angle. Part of a fixed-angle
+$\LoverD$ gain therefore comes from operating at a higher lift coefficient,
+which a fixed-weight aircraft cannot exploit unless it changes speed or
+payload. A defensible translation re-evaluates the section at fixed lift and
+attributes only the profile-drag share of total drag to the shape change
+\citep{gopalarathnam2001effect,traub2011range}. Without that step, a
+several-percent section gain can be reported as a several-percent endurance
+gain, which is not physically justified.
+
+We make four contributions. First, we formalize constraint activation as a
+property of the optimizer's proposal distribution, define the diagnostic in
+\cref{eq:adoe,eq:abo}, and use it to classify limits as inactive, genuinely
+binding, or globally restrictive. Second, we report a ten-seed, equal-budget
+constraint ladder at $\cmin\in\{-0.10,-0.03,-0.025\}$ that quantifies the
+$\LoverD$ cost of tightening a physically meaningful pitching-moment limit.
+Third, we separate fixed-angle from fixed-lift gains and convert section gains
+into class-level endurance estimates with an explicit profile-drag-share
+assumption; the resulting gains are of order $1\%$, not $10\%$--$20\%$, and we
+state that negative result explicitly. Fourth, we provide a reproducible
+artifact comprising the DOE, per-seed histories, study manifest, figures, and an
+83-test suite that runs without XFOIL.
+
+The scope is deliberately narrow. The study is two-dimensional and XFOIL-only;
+it uses a single design point at $\alphad=4^\circ$; it compares against
+equal-budget random search rather than a suite of competitive optimizers; and
+its optima lie on CST box bounds. The conclusions are therefore statements
+about the XFOIL design space, the optimizer, and the reporting practice, not
+about validated aircraft performance. \Cref{sec:related_work} positions the work
+against surrogate-assisted airfoil optimization, constrained BO, and the
+low-Reynolds-number literature; \cref{sec:methodology} formulates the problem
+and the diagnostic; \cref{sec:experimental_setup} describes the experimental
+protocol; \cref{sec:results} reports and discusses the results;
+\cref{sec:limitations} states the limitations; and \cref{sec:conclusion}
+concludes.
+
+% ---------------------------------------------------------------------
+% 2. Related Work
+% ---------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Gaussian-Process Surrogate-Assisted Aerodynamic Shape Optimization}
+\label{sec:rw_surrogate}
+
+GP surrogates entered aerodynamic design through kriging and efficient global
+optimization, in which a small DOE is augmented sequentially by the maximizer
+of an expected-improvement criterion
+\citep{jones1998efficient,forrester2008engineering,forrester2009recent}. The
+appeal is strongest when each evaluation is a costly solver call: the surrogate
+supplies a posterior mean and variance, the acquisition trades exploration
+against exploitation, and the budget can be spent adaptively rather than on a
+fixed grid. Reviews of aerodynamic shape optimization document the breadth of
+the resulting methods, from adjoint-based gradient approaches to
+surrogate-assisted evolutionary and Bayesian schemes
+\citep{skinner2018stateoftheart,li2022machine}.
+
+Airfoil and wing applications typically combine a low-dimensional geometry
+representation with a GP or kriging model and a CFD or panel-method solver.
+Kriging-based efficient optimization has been used for transonic and
+low-speed sections \citep{jeong2004efficient}, and surrogate-based wing design
+has been demonstrated with both single- and multi-point objectives
+\citep{han2018aerodynamic,raul2021surrogatebased}. At low Reynolds numbers,
+recent studies optimize natural-laminar-flow sections and benchmark
+parameterizations against one another
+\citep{wu2019benchmark,li2022lowreynoldsnumber}, while data-driven constraint
+models have been proposed to handle off-design requirements
+\citep{li2023efficient}. CST and related modal representations are the most
+common geometry parameterizations in this literature because they produce
+smooth, analytically differentiable shapes from a small coefficient vector
+\citep{kulfan2008universal,masters2017geometric}.
+
+The limitation that motivates the present study is not the surrogate itself but
+the reporting of feasibility. These studies usually optimize $\LoverD$ or drag
+at a fixed angle, impose a pitching-moment or structural constraint through a
+penalty term or a post-hoc filter, and report constraint satisfaction for the
+final design or for the evaluated samples. Because the acquisition-driven
+proposal distribution is not analyzed, a limit that is trivially satisfied by
+the DOE but binding on the optimizer is misclassified as inactive. The result
+is that nominally similar studies can report different gains for the same
+physical threshold without revealing why. We retain the same surrogate-assisted
+single-point setting but add a proposal-level activation audit and a paired
+constraint ladder.
+
+\subsection{Constrained Bayesian Optimization and Feasibility-Aware Acquisition}
+\label{sec:rw_constrained_bo}
+
+Constrained BO extends the expected-improvement framework to problems with
+expensive inequality constraints. The canonical constrained-EI formulation
+multiplies the objective improvement by a probability-of-feasibility factor
+computed from a second GP \citep{gardner2014bayesian}, and the unknown-constraint
+variant treats feasibility itself as a latent binary response
+\citep{gelbart2014bayesian}. Information-based and scalable formulations
+generalize the acquisition to multiple constraints and larger batches
+\citep{hernndezlobato2015general,eriksson2020scalable}, while noisy-constraint
+and trust-region variants address evaluation noise and local validity
+\citep{letham2019constrained,priem2020upper}. Related work has explored
+adaptive constraint modeling \citep{bartoli2019adaptive}, constraint handling
+inside efficient global optimization \citep{bagheri2017constraint}, and earlier
+penalty and feasibility-based schemes \citep{schonlau1998global,sasena2002exploration,gramacy2016modeling}.
+
+These methods are usually validated on synthetic or cheap benchmark functions
+for which the feasible region and the binding constraints are known by
+construction. Performance is summarized by the best feasible objective, simple
+regret, or a single global feasibility rate. That convention is appropriate for
+algorithm comparison, but it does not provide a portable diagnostic for a
+physical design problem in which the constraint is expensive, the feasible
+region is unknown, and the DOE may be unrepresentative of the optimizer's
+proposals. In particular, a global feasibility rate conflates two different
+phenomena: a constraint that is genuinely restrictive everywhere, and a
+constraint that is easy on the DOE but difficult for the acquisition to
+respect. We separate these by computing activation on the DOE and on the
+proposal stream of a baseline policy, and we use the resulting classification
+to interpret the cost of tightening the limit.
+
+\subsection{Low-Reynolds-Number Airfoil Design and Aircraft-Level Translation}
+\label{sec:rw_lowre}
+
+The low-Reynolds-number airfoil literature provides both the design targets and
+the validation vocabulary for this study. Classic reviews describe the
+dependence of section performance on Reynolds number, camber, and separation
+\citep{lissaman1983lowreynoldsnumber,mueller2003aerodynamics}, and detailed
+measurements document the sensitivity of transition and separation to small
+changes in surface geometry \citep{mcgranahan2003surface}. XFOIL and its
+transition closure remain the standard rapid analysis tool at these conditions
+\citep{drela1989xfoil}, and systematic design studies have produced sections
+that are still used as low-Reynolds-number baselines
+\citep{selig2001systematic}. More recent work has combined CST
+parameterizations with evolutionary or surrogate-based optimization to target
+natural laminar flow and low drag at chord Reynolds numbers of order
+$10^{5}$--$10^{6}$ \citep{kulfan2008universal,masters2017geometric,li2022lowreynoldsnumber}.
+
+The translation from section to aircraft is less developed. Trim analyses show
+that the pitching moment of a cambered section affects the tail load and hence
+the aircraft drag, so a section that looks efficient in isolation can be less
+attractive once trimmed \citep{gopalarathnam2001effect}. Battery-electric
+range and endurance estimates make the same point from the system side: the
+aircraft $\LoverD$ enters the endurance relation, but so do propulsive
+efficiency, battery specific energy, and the drag breakdown
+\citep{traub2011range}. Studies of long-endurance UAV configurations therefore
+treat the airfoil as one element of a system rather than as a standalone
+objective \citep{jin2014computational}. Nevertheless, many airfoil
+optimization papers report fixed-angle section gains without a fixed-lift
+re-evaluation and without stating what fraction of total drag the section
+change can affect. We close that gap by re-evaluating every optimized section
+at the incumbent trim lift coefficient and by converting the result to a
+class-level endurance estimate under an explicit profile-drag-share
+assumption, including the negative result that airfoil shape alone cannot
+support a $10\%$--$20\%$ endurance claim.
+
+% ---------------------------------------------------------------------
+% 3. Problem Formulation and Methodology
+% ---------------------------------------------------------------------
+\section{Problem Formulation and Methodology}
+\label{sec:methodology}
+
+% The Section Writing Agent inserts the methodology here.
+
+% ---------------------------------------------------------------------
+% 4. Experimental Setup
+% ---------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:experimental_setup}
+
+% The Section Writing Agent inserts the experimental setup here.
+
+% ---------------------------------------------------------------------
+% 5. Results and Discussion
+% ---------------------------------------------------------------------
+\section{Results and Discussion}
+\label{sec:results}
+
+% The Section Writing Agent inserts the results and discussion here.
+
+% ---------------------------------------------------------------------
+% 6. Limitations and Threats to Validity
+% ---------------------------------------------------------------------
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+% The Section Writing Agent inserts the limitations discussion here.
+
+% ---------------------------------------------------------------------
+% 7. Conclusion
+% ---------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+% The Section Writing Agent inserts the conclusion here.
+
+% ---------------------------------------------------------------------
+% References
+% ---------------------------------------------------------------------
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

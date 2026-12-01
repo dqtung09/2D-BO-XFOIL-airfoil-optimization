@@ -1,0 +1,247 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bagheri et~al.(2017)Bagheri, Konen, Allmendinger, Branke, Deb,
+  Fieldsend, Quagliarella, and Sindhya]{bagheri2017constraint}
+Samineh Bagheri, Wolfgang Konen, Richard Allmendinger, Jürgen Branke,
+  Kalyanmoy Deb, Jonathan Fieldsend, Domenico Quagliarella, and Karthik
+  Sindhya.
+\newblock Constraint handling in efficient global optimization.
+\newblock \emph{Proceedings of the Genetic and Evolutionary Computation
+  Conference}, 2017.
+\newblock \doi{10.1145/3071178.3071278}.
+
+\bibitem[Bartoli et~al.(2019)Bartoli, Lefebvre, Dubreuil, Olivanti, Priem,
+  Bons, Martins, and Morlier]{bartoli2019adaptive}
+N.~Bartoli, T.~Lefebvre, S.~Dubreuil, R.~Olivanti, R.~Priem, N.~Bons, J.R.R.A.
+  Martins, and J.~Morlier.
+\newblock Adaptive modeling strategy for constrained global optimization with
+  application to aerodynamic wing design.
+\newblock \emph{Aerospace Science and Technology}, 2019.
+\newblock \doi{10.1016/j.ast.2019.03.041}.
+
+\bibitem[Drela(1989)]{drela1989xfoil}
+Mark Drela.
+\newblock Xfoil: An analysis and design system for low reynolds number
+  airfoils.
+\newblock \emph{Lecture Notes in Engineering}, 1989.
+\newblock \doi{10.1007/978-3-642-84010-4_1}.
+
+\bibitem[Eriksson and Poloczek(2020)]{eriksson2020scalable}
+David Eriksson and Matthias Poloczek.
+\newblock Scalable constrained bayesian optimization.
+\newblock \emph{International Conference on Artificial Intelligence and
+  Statistics}, 2020.
+\newblock \doi{10.48550/arXiv.2002.08526}.
+
+\bibitem[Forrester et~al.(2008)Forrester, Sóbester, and
+  Keane]{forrester2008engineering}
+Alexander I.~J. Forrester, András Sóbester, and Andy~J. Keane.
+\newblock Engineering design via surrogate modelling: A practical guide.
+\newblock \emph{Wiley}, 2008.
+\newblock \doi{10.1002/9780470770801}.
+
+\bibitem[Forrester and Keane(2009)]{forrester2009recent}
+Alexander~I.J. Forrester and Andy~J. Keane.
+\newblock Recent advances in surrogate-based optimization.
+\newblock \emph{Progress in Aerospace Sciences}, 2009.
+\newblock \doi{10.1016/j.paerosci.2008.11.001}.
+
+\bibitem[Gardner et~al.(2014)Gardner, Kusner, Xu, Weinberger, and
+  Cunningham]{gardner2014bayesian}
+Jacob~R. Gardner, M.~Kusner, Z.~Xu, Kilian~Q. Weinberger, and J.~Cunningham.
+\newblock Bayesian optimization with inequality constraints.
+\newblock \emph{International Conference on Machine Learning}, 2014.
+
+\bibitem[Gelbart et~al.(2014)Gelbart, Snoek, and Adams]{gelbart2014bayesian}
+Michael~A. Gelbart, Jasper Snoek, and Ryan~P. Adams.
+\newblock Bayesian optimization with unknown constraints.
+\newblock \emph{Conference on Uncertainty in Artificial Intelligence}, 2014.
+\newblock \doi{10.48550/arXiv.1403.5607}.
+
+\bibitem[Gopalarathnam and McAvoy(2001)]{gopalarathnam2001effect}
+Ashok Gopalarathnam and Christopher McAvoy.
+\newblock Effect of airfoil characteristics and trim considerations on aircraft
+  performance.
+\newblock \emph{19th AIAA Applied Aerodynamics Conference}, 2001.
+\newblock \doi{10.2514/6.2001-2409}.
+
+\bibitem[Gramacy et~al.(2016)Gramacy, Gray, Digabel, Lee, Ranjan, Wells, and
+  Wild]{gramacy2016modeling}
+Robert~B. Gramacy, Genetha~A. Gray, Sébastien~Le Digabel, Herbert K.~H. Lee,
+  Pritam Ranjan, Garth Wells, and Stefan~M. Wild.
+\newblock Modeling an augmented lagrangian for blackbox constrained
+  optimization.
+\newblock \emph{Technometrics}, 2016.
+\newblock \doi{10.1080/00401706.2015.1014065}.
+
+\bibitem[Han et~al.(2018)Han, Chen, Zhang, Xu, Zhu, and
+  Song]{han2018aerodynamic}
+Zhong-Hua Han, Jing Chen, Ke-Shi Zhang, Zhen-Ming Xu, Zhen Zhu, and Wen-Ping
+  Song.
+\newblock Aerodynamic shape optimization of natural-laminar-flow wing using
+  surrogate-based approach.
+\newblock \emph{AIAA Journal}, 2018.
+\newblock \doi{10.2514/1.j056661}.
+
+\bibitem[Hernández-Lobato et~al.(2015)Hernández-Lobato, Gelbart, Adams,
+  Hoffman, and Ghahramani]{hernndezlobato2015general}
+José~Miguel Hernández-Lobato, Michael~A. Gelbart, Ryan~P. Adams, Matthew~W.
+  Hoffman, and Zoubin Ghahramani.
+\newblock A general framework for constrained bayesian optimization using
+  information-based search.
+\newblock \emph{Journal of machine learning research}, 2015.
+\newblock \doi{10.17863/CAM.6477}.
+
+\bibitem[Jeong et~al.(2004)Jeong, Murayama, and Yamamoto]{jeong2004efficient}
+Shinkyu Jeong, Mitsuhiro Murayama, and Kazuomi Yamamoto.
+\newblock Efficient optimization design method using kriging model.
+\newblock \emph{42nd AIAA Aerospace Sciences Meeting and Exhibit}, 2004.
+\newblock \doi{10.2514/6.2004-118}.
+
+\bibitem[Jin and Lee(2014)]{jin2014computational}
+Wonjin Jin and Yung-Gyo Lee.
+\newblock Computational analysis of the aerodynamic performance of a
+  long-endurance uav.
+\newblock \emph{International Journal of Aeronautical and Space Sciences},
+  2014.
+\newblock \doi{10.5139/ijass.2014.15.4.374}.
+
+\bibitem[Jones et~al.(1998)Jones, Schonlau, and Welch]{jones1998efficient}
+Donald~R. Jones, Matthias Schonlau, and William~J. Welch.
+\newblock Efficient global optimization of expensive black-box functions.
+\newblock \emph{Journal of Global Optimization}, 1998.
+\newblock \doi{10.1023/a:1008306431147}.
+
+\bibitem[Kulfan(2008)]{kulfan2008universal}
+Brenda~M. Kulfan.
+\newblock Universal parametric geometry representation method.
+\newblock \emph{Journal of Aircraft}, 2008.
+\newblock \doi{10.2514/1.29958}.
+
+\bibitem[Letham et~al.(2019)Letham, Karrer, Ottoni, and
+  Bakshy]{letham2019constrained}
+Benjamin Letham, Brian Karrer, Guilherme Ottoni, and Eytan Bakshy.
+\newblock Constrained bayesian optimization with noisy experiments.
+\newblock \emph{Bayesian Analysis}, 2019.
+\newblock \doi{10.1214/18-ba1110}.
+
+\bibitem[Li et~al.(2022{\natexlab{a}})Li, Du, and Martins]{li2022machine}
+Jichao Li, Xiaosong Du, and Joaquim~R.R.A. Martins.
+\newblock Machine learning in aerodynamic shape optimization.
+\newblock \emph{Progress in Aerospace Sciences}, 2022{\natexlab{a}}.
+\newblock \doi{10.1016/j.paerosci.2022.100849}.
+
+\bibitem[Li et~al.(2022{\natexlab{b}})Li, Zhang, Tay, Liu, Cui, Chew, and
+  Khoo]{li2022lowreynoldsnumber}
+Jichao Li, Mengqi Zhang, Chien Ming~Jonathan Tay, Ningyu Liu, Yongdong Cui,
+  Siou~Chye Chew, and Boo~Cheong Khoo.
+\newblock Low-reynolds-number airfoil design optimization using
+  deep-learning-based tailored airfoil modes.
+\newblock \emph{Aerospace Science and Technology}, 2022{\natexlab{b}}.
+\newblock \doi{10.1016/j.ast.2021.107309}.
+
+\bibitem[Li et~al.(2023)Li, He, Martins, Zhang, and Khoo]{li2023efficient}
+Jichao Li, Sicheng He, Joaquim R. R.~A. Martins, Mengqi Zhang, and Boo~Cheong
+  Khoo.
+\newblock Efficient data-driven off-design constraint modeling for practical
+  aerodynamic shape optimization.
+\newblock \emph{AIAA Journal}, 2023.
+\newblock \doi{10.2514/1.j062629}.
+
+\bibitem[Lissaman(1983)]{lissaman1983lowreynoldsnumber}
+P~B~S Lissaman.
+\newblock Low-reynolds-number airfoils.
+\newblock \emph{Annual Review of Fluid Mechanics}, 1983.
+\newblock \doi{10.1146/annurev.fl.15.010183.001255}.
+
+\bibitem[Masters et~al.(2017)Masters, Taylor, Rendall, Allen, and
+  Poole]{masters2017geometric}
+D.~A. Masters, N.~J. Taylor, T.~C.~S. Rendall, C.~B. Allen, and D.~J. Poole.
+\newblock Geometric comparison of aerofoil shape parameterization methods.
+\newblock \emph{AIAA Journal}, 2017.
+\newblock \doi{10.2514/1.j054943}.
+
+\bibitem[McGranahan and Selig(2003)]{mcgranahan2003surface}
+Bryan McGranahan and Michael Selig.
+\newblock Surface oil flow measurements on several airfoils at low reynolds
+  numbers.
+\newblock \emph{21st AIAA Applied Aerodynamics Conference}, 2003.
+\newblock \doi{10.2514/6.2003-4067}.
+
+\bibitem[Mueller and DeLaurier(2003)]{mueller2003aerodynamics}
+Thomas~J. Mueller and James~D. DeLaurier.
+\newblock Aerodynamics of small vehicles.
+\newblock \emph{Annual Review of Fluid Mechanics}, 2003.
+\newblock \doi{10.1146/annurev.fluid.35.101101.161102}.
+
+\bibitem[Priem et~al.(2020)Priem, Bartoli, Diouane, and
+  Sgueglia]{priem2020upper}
+R.~Priem, N.~Bartoli, Y.~Diouane, and A.~Sgueglia.
+\newblock Upper trust bound feasibility criterion for mixed constrained
+  bayesian optimization with application to aircraft design.
+\newblock \emph{Aerospace Science and Technology}, 2020.
+\newblock \doi{10.1016/j.ast.2020.105980}.
+
+\bibitem[Raul and Leifsson(2021)]{raul2021surrogatebased}
+Vishal Raul and Leifur Leifsson.
+\newblock Surrogate-based aerodynamic shape optimization for delaying airfoil
+  dynamic stall using kriging regression and infill criteria.
+\newblock \emph{Aerospace Science and Technology}, 2021.
+\newblock \doi{10.1016/j.ast.2021.106555}.
+
+\bibitem[Sasena et~al.(2002)Sasena, Papalambros, and
+  Goovaerts]{sasena2002exploration}
+Michael~J. Sasena, Panos Papalambros, and Pierre Goovaerts.
+\newblock Exploration of metamodeling sampling criteria for constrained global
+  optimization.
+\newblock \emph{Engineering Optimization}, 2002.
+\newblock \doi{10.1080/03052150211751}.
+
+\bibitem[Schonlau et~al.(1998)Schonlau, Welch, and Jones]{schonlau1998global}
+Matthias Schonlau, William~J. Welch, and Donald~R. Jones.
+\newblock Global versus local search in constrained optimization of computer
+  models.
+\newblock \emph{Institute of Mathematical Statistics Lecture Notes - Monograph
+  Series}, 1998.
+\newblock \doi{10.1214/lnms/1215456182}.
+
+\bibitem[Selig and Guglielmo(2001)]{selig2001systematic}
+Michael~S. Selig and James~J. Guglielmo.
+\newblock Systematic airfoil design studies at low reynolds numbers.
+\newblock \emph{Fixed and Flapping Wing Aerodynamics for Micro Air Vehicle
+  Applications}, 2001.
+\newblock \doi{10.2514/5.9781600866654.0143.0167}.
+
+\bibitem[Skinner and Zare-Behtash(2018)]{skinner2018stateoftheart}
+S.N. Skinner and H.~Zare-Behtash.
+\newblock State-of-the-art in aerodynamic shape optimisation methods.
+\newblock \emph{Applied Soft Computing}, 2018.
+\newblock \doi{10.1016/j.asoc.2017.09.030}.
+
+\bibitem[Traub(2011)]{traub2011range}
+Lance~W. Traub.
+\newblock Range and endurance estimates for battery-powered aircraft.
+\newblock \emph{Journal of Aircraft}, 2011.
+\newblock \doi{10.2514/1.c031027}.
+
+\bibitem[Winslow et~al.(2018)Winslow, Otsuka, Govindarajan, and
+  Chopra]{winslow2018basic}
+Justin Winslow, Hikaru Otsuka, Bharath Govindarajan, and Inderjit Chopra.
+\newblock Basic understanding of airfoil characteristics at low reynolds
+  numbers (104–105).
+\newblock \emph{Journal of Aircraft}, 2018.
+\newblock \doi{10.2514/1.c034415}.
+
+\bibitem[Wu et~al.(2019)Wu, Zhang, Peng, and Wang]{wu2019benchmark}
+Xiaojing Wu, Weiwei Zhang, Xuhao Peng, and Ziyi Wang.
+\newblock Benchmark aerodynamic shape optimization with the pod-based cst
+  airfoil parametric method.
+\newblock \emph{Aerospace Science and Technology}, 2019.
+\newblock \doi{10.1016/j.ast.2018.08.005}.
+
+\end{thebibliography}
