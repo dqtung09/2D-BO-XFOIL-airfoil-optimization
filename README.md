@@ -385,7 +385,7 @@ If you use this repository, cite it as:
 @misc{airfoil_surrogate_optimization_2026,
   title        = {Constraint-Aware Surrogate-Assisted Aerodynamic Shape
                   Optimization of Low-Reynolds-Number UAV Airfoils},
-  author       = {{airfoil-surrogate-optimization contributors}},
+  author       = {{DANG QUANG TUNG}},
   year         = {2026},
   howpublished = {\url{https://github.com/dqtung09/airfoil-surrogate-optimization}},
   note         = {Code and reproducibility package}
