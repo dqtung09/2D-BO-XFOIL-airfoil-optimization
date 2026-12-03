@@ -421,3 +421,71 @@ def constraint_activation_table(
             )
 
     return pd.DataFrame(rows)
+
+def endurance_sensitivity(
+    aggregate: pd.DataFrame,
+    profile_drag_fractions: Iterable[float],
+) -> pd.DataFrame:
+    required = {
+        "constraint_label",
+        "cm_min",
+        "mean_dLD_design_pct",
+        "mean_dLD_fixed_cl_pct",
+    }
+    missing = required.difference(aggregate.columns)
+
+    if missing:
+        raise ValueError(f"aggregate is missing columns: {sorted(missing)}")
+
+    fractions = [float(value) for value in profile_drag_fractions]
+
+    if not fractions:
+        raise ValueError("At least one profile-drag fraction is required")
+
+    if any(not (0.0 < value < 1.0) for value in fractions):
+        raise ValueError("profile-drag fractions must lie strictly in (0, 1)")
+
+    rows = []
+
+    for _, study in aggregate.iterrows():
+        for fraction in fractions:
+            epsilon_alpha = float(study["mean_dLD_design_pct"]) / 100.0
+            epsilon_cl = float(study["mean_dLD_fixed_cl_pct"]) / 100.0
+            profile_reduction_alpha = epsilon_alpha / (1.0 + epsilon_alpha)
+            profile_reduction_cl = epsilon_cl / (1.0 + epsilon_cl)
+            total_alpha = (
+                fraction * profile_reduction_alpha
+                / (1.0 - fraction * profile_reduction_alpha)
+            )
+            total_cl = (
+                fraction * profile_reduction_cl
+                / (1.0 - fraction * profile_reduction_cl)
+            )
+
+            rows.append(
+                {
+                    "constraint_label": str(study["constraint_label"]),
+                    "cm_min": float(study["cm_min"]),
+                    "profile_drag_fraction": fraction,
+                    "airfoil_ld_gain_fixed_alpha_pct": 100.0 * epsilon_alpha,
+                    "airfoil_ld_gain_fixed_cl_pct": 100.0 * epsilon_cl,
+                    "profile_drag_reduction_fixed_alpha_pct": (
+                        100.0 * profile_reduction_alpha
+                    ),
+                    "profile_drag_reduction_fixed_cl_pct": (
+                        100.0 * profile_reduction_cl
+                    ),
+                    "aircraft_ld_gain_fixed_alpha_pct": 100.0 * total_alpha,
+                    "aircraft_ld_gain_fixed_cl_pct": 100.0 * total_cl,
+                    "endurance_gain_fixed_alpha_pct": 100.0 * total_alpha,
+                    "endurance_gain_fixed_cl_pct": 100.0 * total_cl,
+                    "battery_energy_saving_fixed_alpha_pct": (
+                        100.0 * total_alpha / (1.0 + total_alpha)
+                    ),
+                    "battery_energy_saving_fixed_cl_pct": (
+                        100.0 * total_cl / (1.0 + total_cl)
+                    ),
+                }
+            )
+
+    return pd.DataFrame(rows)

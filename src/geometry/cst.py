@@ -12,13 +12,13 @@ def cst_basis(x: np.ndarray, coeffs: Sequence[float]) -> np.ndarray:
         K = comb(n,i)
         y += a * K * (x ** i) * ((1.0 - x) ** (n - i))
 
-    C = np.sqrt(x) * (1 - x) #ts is for N1 = 0.5 btw 
+    C = np.sqrt(x) * (1 - x)
 
     return C * y 
 
 def new_airfoil(camber_coeffs: Sequence[float], thickness_coeffs: Sequence[float], n_points: int = 160) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     if n_points < 70: 
-        raise ValueError("MUST USE MINNIMUM 70 POINTS") #prevent the geometry to be too coarse
+        raise ValueError("MUST USE MINNIMUM 70 POINTS")
 
     anpha = np.linspace(0.0, np.pi, n_points)
     x = 0.5 * (1 - np.cos(anpha))
@@ -35,9 +35,5 @@ def new_airfoil(camber_coeffs: Sequence[float], thickness_coeffs: Sequence[float
 
     coords = np.column_stack([x_full, y_full])
     return coords, x, camber, thickness
-
-
-
-
 
 

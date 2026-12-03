@@ -1,4 +1,3 @@
-#quick check use this: python scripts/seed_check.py  --seeds 0 1 2 3 4
 from __future__ import annotations
 import argparse
 import json

@@ -16,7 +16,7 @@ def coeffsbounds(bounds: Bounds, name: str) -> None:
             raise ValueError(f"{name} bound {i} must be upper larger than lower")
 
 
-def rngcoeffs(rng: np.random.Generator, cbounds: Bounds, tbounds: Bounds) -> Tuple[list, list]: #note: c will be short for camber (ex:cbounds=camber bounds, clower=camber lower), the same thing for t and thickness
+def rngcoeffs(rng: np.random.Generator, cbounds: Bounds, tbounds: Bounds) -> Tuple[list, list]:
     coeffsbounds(cbounds, "camber")
     coeffsbounds(tbounds, "thickness")
     clower = np.array([b[0] for b in cbounds], dtype=float)
@@ -44,7 +44,6 @@ def calc1(ccoeffs: Sequence[float], tcoeffs: Sequence[float], n_points: int = 10
 
 def defthreshold() -> Dict[str, float]:
     return {"tmax_min": 0.06, "tmax_max": 0.12, "tmin_min": -1e-6, "min_Rle": 0.005}
-    #note: what im trying to interpret is max thickness should be 0.06< (max t) < 0.12, and min thickness should be at least -1e-6
 
 def validcheck(metrics: Dict[str, Any], thresholds: Dict[str, float]) -> bool: 
     required = ["t_max", "t_min", 'R_le']

@@ -47,7 +47,7 @@ def CEI(
     cheap_feasible_fn: Optional[Callable[[np.ndarray], bool]] = None,
     xi: float = 1e-3,
     use_cm_constraint: bool = True,
-) -> np.ndarray: #clarify for abbre: constraned expected improvements  
+) -> np.ndarray:
 
     X = np.atleast_2d(X)
 

@@ -1,9 +1,3 @@
-"""Shared single-candidate evaluation for BO and baseline studies.
-
-Both the optimiser and the random-search baseline must produce the same row
-schema and go through the same :func:`src.constraints1.des_check` path.  Keeping
-that logic in one place is what makes an equal-budget comparison meaningful.
-"""
 
 from __future__ import annotations
 
@@ -33,22 +27,6 @@ def evaluate_candidate(
     gp_obj: Optional[Any] = None,
     gp_cm: Optional[Any] = None,
 ) -> Dict[str, Any]:
-    """Evaluate one unit-cube candidate and return a flat result row.
-
-    Parameters
-    ----------
-    x_next:
-        Design vector in the unit hypercube.
-    runner:
-        Object exposing ``run_coords(coords)``.
-    iteration:
-        Zero-based iteration index recorded in the row.
-    acquisition_value:
-        Acquisition value used to propose the point, if any.
-    gp_obj, gp_cm:
-        Optional fitted GPs used to record the surrogate prediction alongside
-        the true evaluation.
-    """
     x_next = np.asarray(x_next, dtype=float).ravel()
 
     if x_next.size != N_VARS:

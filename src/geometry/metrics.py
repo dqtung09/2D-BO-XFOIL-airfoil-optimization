@@ -16,9 +16,9 @@ def le_radius(coords: np.ndarray, x_threshold: float = 0.03) -> float:
     if len(pts) < 8:
         return np.nan
 
-    A = np.column_stack([ pts[:, 0], pts[:, 1], np.ones(len(pts))]) #coeffs matrix btw
+    A = np.column_stack([ pts[:, 0], pts[:, 1], np.ones(len(pts))])
 
-    rhs = pts[:, 0] ** 2 + pts[:, 1] ** 2  #note: rhs is short for right hand side of the least sq equation
+    rhs = pts[:, 0] ** 2 + pts[:, 1] ** 2
     try: 
         ans =np.linalg.lstsq(A, rhs, rcond=None)
         sol = ans[0]

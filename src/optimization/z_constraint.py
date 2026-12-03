@@ -68,12 +68,6 @@ def resolve_cm_min(
     y_cm: np.ndarray,
     cm_min: Optional[float] = None,
 ) -> float:
-    """Return an explicit or automatically selected pitching-moment limit.
-
-    An explicit limit is validated before use: it must be finite and leave at
-    least one DOE sample feasible.  ``None`` preserves the original automatic
-    selection behaviour from :func:`choose_cm_min`.
-    """
     y_cm = np.asarray(y_cm, dtype=float)
 
     if cm_min is None:

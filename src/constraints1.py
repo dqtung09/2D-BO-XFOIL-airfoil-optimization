@@ -40,9 +40,7 @@ GEO_THR: Dict[str, float] = {
 
 class PolarRunner(Protocol):
     def run_coords(self, coords: np.ndarray) -> Optional[Mapping[str, Any]]:
-        """Return an XFOIL polar for ``coords`` or ``None`` on failure."""
-
-
+        pass
 
 
 def bounds_arrays() -> Tuple[np.ndarray, np.ndarray]:
@@ -64,7 +62,6 @@ def bounds_arrays() -> Tuple[np.ndarray, np.ndarray]:
 
 
 def _as_design_array(values: np.ndarray, name: str) -> np.ndarray:
-    """Validate shape and finiteness of a 1-D or 2-D design array."""
     array = np.asarray(values, dtype=float)
 
     if not np.all(np.isfinite(array)):

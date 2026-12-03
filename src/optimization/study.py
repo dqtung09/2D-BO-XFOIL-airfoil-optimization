@@ -162,7 +162,6 @@ def _summary_stats(values: Iterable[float]) -> Dict[str, float]:
 
 
 def aggregate_runs(summary: pd.DataFrame) -> Dict[str, Any]:
-    """Aggregate per-seed metrics by method."""
     if "method" not in summary.columns:
         raise ValueError("summary must contain a 'method' column")
 

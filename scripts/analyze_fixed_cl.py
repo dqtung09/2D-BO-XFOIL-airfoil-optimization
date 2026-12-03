@@ -1,24 +1,3 @@
-"""Fixed-lift analysis of the constraint-study designs.
-
-The optimizer evaluates every airfoil at a fixed angle of attack
-(``alpha = 4 deg``).  A fixed-wing UAV, however, trims at a lift coefficient
-set by its weight and cruise speed.  This script re-evaluates the DOE
-incumbent and the best BO design from every seed at a wider angle-of-attack
-range, interpolates the drag and pitching moment at the incumbent's lift
-coefficient, and reports the fixed-lift efficiency change.
-
-The output is used to translate airfoil-level L/D gains into first-order
-battery-endurance estimates for low-altitude UAVs.  The translation is
-deliberately conservative: only the profile-drag share of the aircraft drag
-budget is assumed to benefit from the airfoil shape change.
-
-Typical use::
-
-    python scripts/analyze_fixed_cl.py
-
-The script requires XFOIL and writes its results next to the constraint-study
-tables.  It does not modify the canonical Tier 1 artefacts.
-"""
 
 from __future__ import annotations
 
