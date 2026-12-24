@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 
 from src import configs as cfg
 from src.aero.xfoilauto import xfoilrunner
-from src.constraints1 import N_CAMBER, N_THICK, N_VARS, unit_to_physZ
+from src.constraints1 import N_CAMBER, N_VARS, unit_to_physZ
 from src.geometry.cst import new_airfoil
 from src.optimization.constraint_study import (
     STUDY_LEVELS,
@@ -322,8 +322,6 @@ def main() -> int:
             raise ValueError(f"{study_path} does not define any seeds")
 
         for seed in seeds:
-            key = (label, int(seed))
-
             if len(existing) > 0:
                 match = existing.loc[
                     (existing["constraint_label"] == label)

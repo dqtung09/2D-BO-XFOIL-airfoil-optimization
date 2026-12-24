@@ -73,7 +73,6 @@ def plot_constraint_tradeoff(
         raise ValueError(f"aggregate is missing columns: {sorted(missing)}")
 
     levels = _ordered_levels(aggregate["cm_min"])
-    colors = _level_colors(levels)
     x = np.arange(len(levels), dtype=float)
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
 
