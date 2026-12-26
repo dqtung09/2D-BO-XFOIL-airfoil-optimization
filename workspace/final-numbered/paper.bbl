@@ -1,4 +1,4 @@
-\begin{thebibliography}{41}
+\begin{thebibliography}{40}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -139,12 +139,6 @@ Jichao Li, Mengqi Zhang, Chien Ming~Jonathan Tay, Ningyu Liu, Yongdong Cui,
 Jacob~R. Gardner, M.~Kusner, Z.~Xu, Kilian~Q. Weinberger, and J.~Cunningham.
 \newblock Bayesian optimization with inequality constraints.
 \newblock \emph{International Conference on Machine Learning}, 2014.
-
-\bibitem[Gelbart et~al.(2014)Gelbart, Snoek, and Adams]{gelbart2014bayesian}
-Michael~A. Gelbart, Jasper Snoek, and Ryan~P. Adams.
-\newblock Bayesian optimization with unknown constraints.
-\newblock \emph{Conference on Uncertainty in Artificial Intelligence}, 2014.
-\newblock \doi{10.48550/arXiv.1403.5607}.
 
 \bibitem[Hernández-Lobato et~al.(2015)Hernández-Lobato, Gelbart, Adams,
   Hoffman, and Ghahramani]{hernndezlobato2015general}
